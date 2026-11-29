@@ -92,6 +92,8 @@ From the book's acknowledgements:
 >
 > **Lars Klint**, in the acknowledgements of *Automate Everything, Notice Nothing*
 
+@!component('components/testimonial', { t: testimonials.ezekielChang })
+
 @!component('components/testimonial', { t: testimonials.gregSvoboda })
 
 @!component('components/testimonial', { t: testimonials.pieterDenHeten })
