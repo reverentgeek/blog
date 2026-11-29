@@ -1,5 +1,17 @@
 [
 	{
+		"title": "Developer Relations Activity Patterns",
+		"credit": "Co-author and illustrator (Apress)",
+		"url": "/developer-relations-activity-patterns/",
+		"cover": "/content/images/announcing-devrel-activity-patterns-book/devrel-activity-patterns.jpg"
+	},
+	{
+		"title": "The Illustrated Book of Dad Jokes",
+		"credit": "Author and illustrator",
+		"url": "/dad-jokes/",
+		"cover": "/content/images/books/illustrated-book-of-dad-jokes-cover.jpg"
+	},
+	{
 		"title": "Automate Everything, Notice Nothing",
 		"credit": "Illustrated for Lars Klint",
 		"url": "https://larsklint.shop/products/automate-everything-notice-nothing",
@@ -24,15 +36,9 @@
 		"cover": "/content/images/portfolio/ydkjsy-scope.png"
 	},
 	{
-		"title": "Developer Relations Activity Patterns",
-		"credit": "Co-author and illustrator (Apress)",
-		"url": "/developer-relations-activity-patterns/",
-		"cover": "/content/images/announcing-devrel-activity-patterns-book/devrel-activity-patterns.jpg"
-	},
-	{
-		"title": "The Illustrated Book of Dad Jokes",
-		"credit": "Author and illustrator",
-		"url": "/dad-jokes/",
-		"cover": "/content/images/books/illustrated-book-of-dad-jokes-cover.jpg"
+		"title": "The Angular Mini-Book",
+		"credit": "Cover illustration for Matt Raible (InfoQ)",
+		"url": "https://www.amazon.com/dp/1312350741/",
+		"cover": "/content/images/books/angular-mini-book-cover.jpg"
 	}
 ]
