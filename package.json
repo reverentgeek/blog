@@ -43,7 +43,7 @@
 	"dependencies": {
 		"@tailwindcss/postcss": "^4.3.5",
 		"esbuild": "^0.28.2",
-		"postcss": "^8.5.33",
+		"postcss": "^8.5.34",
 		"postcss-cli": "^12.0.0",
 		"postcss-import": "^17.0.1",
 		"rimraf": "^6.1.4",
@@ -51,14 +51,14 @@
 	},
 	"devDependencies": {
 		"commander": "^15.1.0",
-		"eslint": "^10.15.0",
-		"eslint-config-reverentgeek": "^7.2.3",
-		"jimp": "^2.2.0",
+		"eslint": "^10.16.0",
+		"eslint-config-reverentgeek": "^7.2.4",
+		"jimp": "^2.2.1",
 		"lighthouse": "^13.6.0",
 		"markdownlint-cli": "~0.50.1",
 		"netlify-plugin-cache": "^1.0.3",
 		"probe-image-size": "^7.5.0",
-		"sharp": "^0.35.5",
+		"sharp": "^0.35.6",
 		"slug": "^12.0.1",
 		"ssqch": "0.16.4",
 		"uuid": "^14.0.3"
