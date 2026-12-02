@@ -91,7 +91,7 @@ Dealing with errors in asynchronous code before `async/await` was tricky at best
 
 Next, edit the `package.json` file and change the `"main"` property value to `"src/index.js"`. This property points Node to a file to execute when the application starts.
 
-```javscript
+```javascript
   "main": "src/index.js",
 ```
 

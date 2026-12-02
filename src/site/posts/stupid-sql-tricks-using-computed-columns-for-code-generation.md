@@ -12,7 +12,7 @@ tags:
 
 I recently had a need to drop and recreate all the default constraints on some tables so I could convert the data types of from varchar to nvarchar. The constraints were originally created allowing SQL Server to automatically name them. So, they looked something like: `DF__TableName__Colu__2BE6BFCF`. Maybe this doesn't bother you. To me, it's an abomination.
 
-```prettyprint
+```sql
 SET NOCOUNT ON;
 
 DECLARE @sql nvarchar(MAX), @executeScriptsImmediately bit, @id int;

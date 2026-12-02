@@ -25,7 +25,7 @@ If you don't already have the RabbitMQ Server installed, go to the [RabbitMQ Do
 
 Let's dive into some code that demonstrates publishing and consuming messages. Here is the code for the **server/publisher**:
 
-```prettyprint
+```cs
 // Set up the RabbitMQ connection and channel
 var connectionFactory = new ConnectionFactory
 {
@@ -70,7 +70,7 @@ Console.ReadKey(true);
 
 And here is the code for the **client/consumer**:
 
-```prettyprint
+```cs
 // Set up the RabbitMQ connection and channel
 var connectionFactory = new ConnectionFactory
 {
