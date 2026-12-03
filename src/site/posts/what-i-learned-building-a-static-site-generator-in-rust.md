@@ -108,7 +108,7 @@ I was genuinely shocked that Node.js performed so close to Rust in so many scena
 
 Even the images told the same story. This blog's cold build (every image encoded from scratch) took 94 seconds on Eleventy and 21 seconds on the Rust version. That looks like a win for Rust! But when we tested sharp on Node with the same images, it took about the same time as the Rust pipeline. The 94 seconds came from Eleventy's image plugin and its settings, not from Node.
 
-Today, with images cached, this blog (168 pages, a feed and a sitemap) rebuilds in under a second.
+Today, with images cached, this blog (161 pages, a feed, a sitemap and 4,985 image files) rebuilds in 0.92 seconds.
 
 ### Lesson 3: Use Rust where it earns its place
 
