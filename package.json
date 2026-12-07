@@ -58,6 +58,7 @@
 		"markdownlint-cli": "~0.50.1",
 		"netlify-plugin-cache": "^1.0.3",
 		"probe-image-size": "^7.5.0",
+		"reverentgeek": "3.2.6",
 		"sharp": "^0.35.6",
 		"slug": "^12.0.1",
 		"ssqch": "0.18.1",

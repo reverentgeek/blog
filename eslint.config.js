@@ -9,7 +9,7 @@ export default defineConfig( [
 	{
 		extends: [ rg.configs["node-esm"] ],
 		// Build-time code: ssqch is a dev dependency, and none of this ships.
-		files: [ "ssqch.config.js", "src/site/_data/**/*.js", "src/utils/**/*.js" ],
+		files: [ "ssqch.config.js", "scripts/build-card.js", "src/site/_data/**/*.js", "src/utils/**/*.js" ],
 		rules: {
 			"n/no-unpublished-import": "off"
 		}

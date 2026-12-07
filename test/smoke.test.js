@@ -167,3 +167,12 @@ test( "posts link to related posts, and the 404 page links to topics and the arc
 
 // Feed images and the JSON-LD publisher logo pointing at published files is the link checker's
 // job (linksPlugin reads feeds, <meta> URLs and JSON-LD), so a broken one fails the build.
+
+test( "terminal card smoke test", async () => {
+	const card = await readDistFile( "card.txt" );
+
+	// The card that `curl https://reverentgeek.com` gets: colored (chalk forced on), framed, and named.
+	assert.ok( card.includes( "\x1b[38;2;" ), "card should have truecolor escape codes" );
+	assert.match( card, /╭─/ );
+	assert.match( card, /DAVID NEAL/ );
+} );

@@ -19,7 +19,10 @@ const isPost = page => /[\\/]posts[\\/]/.test( page.inputPath );
 // The CSS and JS a build compiles into the output's assets/ folder.
 const buildAssets = env => [
 	{ run: "postcss src/assets/css/styles.css --output \"$SSQCH_OUTPUT/assets/index.css\" --no-map" },
-	{ run: `esbuild src/assets/js/index.js --bundle --outdir="$SSQCH_OUTPUT/assets"${ env === "production" ? " --minify" : "" }` }
+	{ run: `esbuild src/assets/js/index.js --bundle --outdir="$SSQCH_OUTPUT/assets"${ env === "production" ? " --minify" : "" }` },
+	// card.txt, the terminal calling card that `curl https://reverentgeek.com` gets
+	// (netlify/edge-functions/terminal-card.js).
+	{ run: "node scripts/build-card.js" }
 ];
 
 export default defineConfig( ( { env, serving } ) => ( {
