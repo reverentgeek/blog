@@ -126,6 +126,8 @@ Read their full endorsements on my [DevRel page](/devrel/#what-people-say).
 * List of presentation and workshop [abstracts](/presentations/).
 * [Bio and Headshots](/bio).
 
-Got Node.js? Try this at your command line: `npx reverentgeek`
+Get my virtual business card:
+
+> `curl https://reverentgeek.com/` <br/>- or- <br/>`npx reverentgeek`
 
 \*Metaphorically speaking. I enjoy being courageous, tackling hard problems, being entrepreneurial, and fighting for truth, justice, and the Developer Way.
