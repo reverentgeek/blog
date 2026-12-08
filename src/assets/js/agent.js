@@ -155,6 +155,12 @@ import "./agent.css";
 	let widgetId = null;
 	let token = "";
 	let tokenWaiters = [];
+	const VERIFY_ERROR = "The check that you're a person didn't finish. Reload the page and try again.";
+
+	function settleWaiters( settle ) {
+		tokenWaiters.forEach( settle );
+		tokenWaiters = [];
+	}
 
 	function loadTurnstile( container ) {
 		if ( !siteKey ) return Promise.resolve();
@@ -168,16 +174,21 @@ import "./agent.css";
 					size: "flexible",
 					callback( value ) {
 						token = value;
-						tokenWaiters.forEach( resolve => resolve( value ) );
-						tokenWaiters = [];
+						settleWaiters( waiter => waiter.resolve( value ) );
 					},
 					"expired-callback"() {
 						token = "";
+					},
+					// Turnstile retries on its own; a question waiting on it gets an answer now.
+					// Returning true marks the error handled, so it isn't thrown on the page.
+					"error-callback"() {
+						settleWaiters( waiter => waiter.reject( new Error( VERIFY_ERROR ) ) );
+						return true;
 					}
 				} );
 				resolve();
 			};
-			script.onerror = () => reject( new Error( "Turnstile didn't load" ) );
+			script.onerror = () => reject( new Error( VERIFY_ERROR ) );
 			document.head.append( script );
 		} );
 		return turnstileReady;
@@ -193,7 +204,15 @@ import "./agent.css";
 			window.turnstile.reset( widgetId ); // start on the next one
 			return value;
 		}
-		const value = await new Promise( resolve => tokenWaiters.push( resolve ) );
+		// Usually a second or two, and invisible. Give up after 20 seconds rather than wait forever.
+		const value = await new Promise( ( resolve, reject ) => {
+			const waiter = { resolve, reject };
+			tokenWaiters.push( waiter );
+			setTimeout( () => {
+				tokenWaiters = tokenWaiters.filter( w => w !== waiter );
+				reject( new Error( VERIFY_ERROR ) );
+			}, 20000 );
+		} );
 		token = "";
 		window.turnstile.reset( widgetId );
 		return value;
