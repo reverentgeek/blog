@@ -1445,3 +1445,81 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 	.resume .resume-job-dates { @apply col-start-3; }
 	.resume li { break-inside: avoid; }
 }
+
+/* The "Ask about this site" button (partials/agent.edge): David's die-cut sticker, stuck to
+   the corner of every page. Its label is a speech bubble that shows on hover and focus.
+   The panel it opens is styled in src/assets/js/agent.css, loaded with the panel. */
+.agent-launcher {
+	position: fixed;
+	z-index: 50;
+	right: 1.25rem;
+	bottom: 1.25rem;
+	display: flex;
+	align-items: center;
+	padding: 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+}
+
+.agent-launcher img {
+	width: 4rem;
+	height: 4rem;
+	border-radius: 50%;
+	rotate: -8deg;
+	filter: drop-shadow(3px 4px 0 rgb(58 58 58 / 0.45));
+	transition: rotate 150ms ease-out;
+}
+
+.agent-launcher:hover img,
+.agent-launcher:focus-visible img {
+	rotate: 4deg;
+}
+
+.agent-launcher:focus-visible {
+	outline: none;
+}
+
+.agent-launcher:focus-visible img {
+	outline: 3px solid var(--color-action);
+	outline-offset: 3px;
+}
+
+.agent-launcher-label {
+	position: absolute;
+	right: calc(100% + 0.6rem);
+	padding: 0.35rem 0.75rem;
+	border: 2px solid #3a3a3a;
+	border-radius: 1rem 1rem 0.25rem 1rem;
+	background: #fff;
+	color: var(--color-ink);
+	font-size: 0.9rem;
+	font-weight: 700;
+	white-space: nowrap;
+	opacity: 0;
+	translate: 0.4rem 0;
+	pointer-events: none;
+	transition: opacity 150ms ease-out, translate 150ms ease-out;
+}
+
+.agent-launcher:hover .agent-launcher-label,
+.agent-launcher:focus-visible .agent-launcher-label {
+	opacity: 1;
+	translate: 0 0;
+}
+
+.agent-launcher[aria-busy="true"] img {
+	opacity: 0.7;
+}
+
+/* Under the open panel, and useless without JavaScript */
+.agent-launcher.is-open,
+.no-js .agent-launcher {
+	visibility: hidden;
+}
+
+@media print {
+	.agent-launcher {
+		display: none;
+	}
+}

@@ -275,3 +275,42 @@
 		} );
 	} );
 } )();
+
+// The "Ask about this site" button. The panel's script and styles (src/assets/js/agent.js,
+// built to /agent/) load on the first click, so pages that never use it don't pay for it.
+( function () {
+	let loading = null;
+
+	function loadAgent() {
+		if ( loading ) return loading;
+		loading = new Promise( ( resolve, reject ) => {
+			const css = document.createElement( "link" );
+			css.rel = "stylesheet";
+			css.href = "/agent/agent.css";
+			const script = document.createElement( "script" );
+			script.src = "/agent/agent.js";
+			script.onload = resolve;
+			script.onerror = () => {
+				loading = null;
+				script.remove();
+				reject( new Error( "agent.js didn't load" ) );
+			};
+			document.head.append( css, script );
+		} );
+		return loading;
+	}
+
+	document.addEventListener( "click", ( e ) => {
+		const launcher = e.target.closest( "[data-agent-launcher]" );
+		if ( !launcher ) return;
+		if ( window.siteAgent ) {
+			window.siteAgent.toggle();
+			return;
+		}
+		launcher.setAttribute( "aria-busy", "true" );
+		loadAgent()
+			.then( () => window.siteAgent.open() )
+			.catch( () => {} )
+			.finally( () => launcher.removeAttribute( "aria-busy" ) );
+	} );
+} )();

@@ -16,7 +16,11 @@ export default defineConfig( [
 	},
 	{
 		files: [ "src/assets/**/*.js", "src/dev/**/*.js" ],
-		extends: [ rg.configs.browser ]
+		extends: [ rg.configs.browser ],
+		rules: {
+			// Browser code: the Node rule flags web APIs like sessionStorage as experimental Node features.
+			"n/no-unsupported-features/node-builtins": "off"
+		}
 	}
 ] );
 

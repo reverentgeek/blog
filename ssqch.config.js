@@ -20,6 +20,10 @@ const isPost = page => /[\\/]posts[\\/]/.test( page.inputPath );
 const buildAssets = env => [
 	{ run: "postcss src/assets/css/styles.css --output \"$SSQCH_OUTPUT/assets/index.css\" --no-map" },
 	{ run: `esbuild src/assets/js/index.js --bundle --outdir="$SSQCH_OUTPUT/assets"${ env === "production" ? " --minify" : "" }` },
+	// The chat panel, loaded on the first click of its button. Not in assets/: /assets/* is
+	// cached forever, and only the files below are fingerprinted, so it keeps a plain name
+	// with Netlify's default caching (revalidated on each visit).
+	{ run: `esbuild src/assets/js/agent.js --bundle --outdir="$SSQCH_OUTPUT/agent"${ env === "production" ? " --minify" : "" }` },
 	// card.txt, the terminal calling card that `curl https://reverentgeek.com` gets
 	// (netlify/edge-functions/terminal-card.js).
 	{ run: "node scripts/build-card.js" }
@@ -77,7 +81,7 @@ export default defineConfig( ( { env, serving } ) => ( {
 	// `ssqch serve` starts the CSS and JS watchers with the server and stops them with it. They
 	// write into dist/assets/, and the server picks the files up from there: a stylesheet swaps
 	// in place, and a script reloads the page.
-	serve: { run: [ "pnpm run serve:css", "pnpm run serve:js" ] },
+	serve: { run: [ "pnpm run serve:css", "pnpm run serve:js", "pnpm run serve:agent" ] },
 
 	// Passthrough sources outside the input folder, so a change to them is copied while
 	// serving. Not the rest of src/assets/: the CSS and JS watchers handle those, and a
