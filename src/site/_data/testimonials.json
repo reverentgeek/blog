@@ -33,5 +33,12 @@
 		"role": "Children’s book author",
 		"link": "https://www.linkedin.com/feed/update/urn:li:activity:7010422156064940032/",
 		"linkText": "See the book’s illustrations"
+	},
+	"justinWheeler": {
+		"quote": "David drew my avatar back in 2023 and I still use it today! It’s my absolute favorite drawing of myself.",
+		"name": "Justin Wheeler",
+		"role": "Cloud Architect and Founder of Wheeler Universe",
+		"image": "/content/images/avatars/214-justin-wheeler.jpg",
+		"imageAlt": "The black-and-white avatar David drew for Justin Wheeler"
 	}
 }
