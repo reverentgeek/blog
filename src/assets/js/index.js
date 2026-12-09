@@ -277,7 +277,8 @@
 } )();
 
 // The "Ask about this site" button. The panel's script and styles (src/assets/js/agent.js,
-// built to /agent/) load on the first click, so pages that never use it don't pay for it.
+// which sets up mongodb-site-agent's widget, built to /agent/) load on the first click, so
+// pages that never use it don't pay for it.
 ( function () {
 	let loading = null;
 

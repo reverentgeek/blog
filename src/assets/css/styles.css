@@ -1448,7 +1448,7 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 
 /* The "Ask about this site" button (partials/agent.edge): David's die-cut sticker, stuck to
    the corner of every page. Its label is a speech bubble that shows on hover and focus.
-   The panel it opens is styled in src/assets/js/agent.css, loaded with the panel. */
+   The panel it opens is styled by mongodb-site-agent's widget/agent.css, loaded with the panel. */
 .agent-launcher {
 	position: fixed;
 	z-index: 50;
@@ -1465,9 +1465,10 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 .agent-launcher img {
 	width: 4rem;
 	height: 4rem;
+	border: 2px solid #3a3a3a; /* the panel's ink, and the same outline as its header sticker */
 	border-radius: 50%;
+	box-shadow: 3px 4px 0 #3a3a3a;
 	rotate: -8deg;
-	filter: drop-shadow(3px 4px 0 rgb(58 58 58 / 0.45));
 	transition: rotate 150ms ease-out;
 }
 

@@ -1,6 +1,6 @@
 {{-- The "Ask about this site" button (the Q&A agent). Clicking it loads /agent/agent.js and
-     /agent/agent.css (src/assets/js/agent.js), which build the panel and talk to /api/ask
-     (netlify/functions/ask.js). site.agent.enabled turns it on; turnstileSitekey is
+     /agent/agent.css (src/assets/js/agent.js, which sets up mongodb-site-agent's widget).
+     They build the panel, which talks to /api/ask (netlify/functions/ask.js). site.agent.enabled turns it on; turnstileSitekey is
      Cloudflare Turnstile's public site key (its secret is TURNSTILE_SECRET on Netlify).
      The nudge is the speech bubble src/assets/js/index.js shows once a visit; it's
      aria-hidden because the label already names the button. --}}
