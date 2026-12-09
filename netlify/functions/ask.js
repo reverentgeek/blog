@@ -1,11 +1,13 @@
-// The Q&A agent at /api/ask (lib/site-agent). Netlify environment variables: MONGODB_URI,
-// MONGODB_DB, ANTHROPIC_API_KEY, TURNSTILE_SECRET, IP_HASH_SALT, AGENT_ENABLED ("true") and
-// RERANK_API_KEY and RERANK_API_ENDPOINT (an Atlas model API key and the endpoint listed with it: the free cluster runs MongoDB 8.0, which has no
-// $rerank stage, so the agent reranks through the Atlas Rerank API when the key is set).
+// The Q&A agent at /api/ask, from the mongodb-site-agent package (installed from GitHub,
+// pinned to a tag in package.json). Netlify environment variables: MONGODB_URI, MONGODB_DB,
+// ANTHROPIC_API_KEY, TURNSTILE_SECRET, IP_HASH_SALT, AGENT_ENABLED ("true"), and
+// RERANK_API_KEY and RERANK_API_ENDPOINT: an Atlas model API key and the endpoint listed
+// with it. The free cluster runs MongoDB 8.0, which has no $rerank stage, so the agent
+// reranks through the Atlas Rerank API when the key is set.
 
 import Anthropic from "@anthropic-ai/sdk";
 import { MongoClient } from "mongodb";
-import { createApiReranker, createAskHandler } from "../../lib/site-agent/index.js";
+import { createApiReranker, createAskHandler } from "mongodb-site-agent";
 
 // Created outside the handler so warm invocations reuse the connection. Assumes low,
 // bursty traffic: each function instance serves one request at a time.

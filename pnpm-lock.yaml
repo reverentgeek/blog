@@ -200,6 +200,9 @@ importers:
       mongodb:
         specifier: 7.10.0
         version: 7.10.0
+      mongodb-site-agent:
+        specifier: github:reverentgeek/mongodb-site-agent#v0.1.0
+        version: https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/8648d8ed1efc9454677db1f7d7b732e78f61fb33(zod@4.6.7)
       postcss:
         specifier: ^8.5.34
         version: 8.5.34
@@ -1922,6 +1925,11 @@ packages:
   mongodb-connection-string-url@7.0.3:
     resolution: {integrity: sha512-5I/pX3C2gPEz1EDdYMdZwBx1b/jE/f+J+KItSUJ02uQZ66bbe7kHKjv2uqCHJWaMCagem3dyfWqoAcv+XYZ6aw==}
     engines: {node: '>=20.19.0'}
+
+  mongodb-site-agent@https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/8648d8ed1efc9454677db1f7d7b732e78f61fb33:
+    resolution: {gitHosted: true, integrity: sha512-sCfaIk98JIQmNHmKid8qY4WPP/I/lTChjRyFHvqkhJ3YqNzNOOevswpZZP8gYOQZhXf0gKbtWWsSPrCYHa9xLQ==, tarball: https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/8648d8ed1efc9454677db1f7d7b732e78f61fb33}
+    version: 0.1.0
+    engines: {node: '>=24'}
 
   mongodb@7.10.0:
     resolution: {integrity: sha512-BQuCo2KC+3iqWKYDJNMX3m/v5brHryW8HFzNLhZ0JVhfAxmAYd9n7bnFrbUj01vhQB6jc3EibillgxioT9ruxw==}
@@ -4122,6 +4130,20 @@ snapshots:
     dependencies:
       '@types/whatwg-url': 13.0.0
       whatwg-url: 15.1.0
+
+  mongodb-site-agent@https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/8648d8ed1efc9454677db1f7d7b732e78f61fb33(zod@4.6.7):
+    dependencies:
+      '@anthropic-ai/sdk': 1.18.0(zod@4.6.7)
+      mongodb: 7.10.0
+    transitivePeerDependencies:
+      - '@aws-sdk/credential-providers'
+      - '@mongodb-js/zstd'
+      - gcp-metadata
+      - kerberos
+      - mongodb-client-encryption
+      - snappy
+      - socks
+      - zod
 
   mongodb@7.10.0:
     dependencies:
