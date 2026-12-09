@@ -6,7 +6,7 @@
 		"clean:all": "rimraf dist",
 		"serve:css": "postcss src/assets/css/styles.css --output dist/assets/index.css --watch",
 		"serve:js": "esbuild src/assets/js/index.js --bundle --outdir=dist/assets --watch",
-		"serve:agent": "esbuild src/assets/js/agent.js --bundle --outdir=dist/agent --watch",
+		"serve:agent": "esbuild src/assets/js/agent.js --bundle --loader:.svg=text --outdir=dist/agent --watch",
 		"serve": "scripts/ssqch.sh serve",
 		"build": "scripts/ssqch.sh build",
 		"start": "pnpm run serve",

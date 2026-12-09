@@ -3,7 +3,8 @@
    The launcher button's own styles are in styles.css, since it's on every page.
 
    Look: David's die-cut sticker sits on the panel's top edge, and answers come in
-   speech bubbles outlined in the sticker's charcoal ink, like a comic panel. */
+   speech bubbles outlined in the sticker's charcoal ink, like a comic strip, with one
+   of David's drawings beside each (waving, thinking or shrugging). */
 
 .agent-panel {
 	--agent-ink: #3a3a3a;
@@ -217,26 +218,63 @@
 	clip-path: polygon(0 0, 100% 0, 0 100%);
 }
 
-.agent-msg-bot.is-thinking {
-	color: var(--agent-muted);
+/* A bot message and its drawing: the figure stands at the bottom left, under the
+   bubble's tail, so the bubble reads as its speech */
+.agent-turn {
+	display: flex;
+	align-items: flex-end;
+	gap: 0.5rem;
+	margin: 0 0 1rem;
 }
 
-.agent-dots span {
-	display: inline-block;
-	width: 0.4rem;
-	height: 0.4rem;
-	margin-right: 0.25rem;
-	border-radius: 50%;
-	background: var(--agent-ink);
-	animation: agent-dot 1s infinite ease-in-out;
+.agent-turn > .agent-msg-bot {
+	flex: 1;
+	min-width: 0;
+	margin: 0 0 1.1rem;
 }
 
-.agent-dots span:nth-child(2) {
-	animation-delay: 0.15s;
+.agent-figure {
+	flex: none;
+	width: 3.25rem;
+	color: var(--agent-ink);
 }
 
-.agent-dots span:nth-child(3) {
-	animation-delay: 0.3s;
+.agent-figure svg,
+.agent-thinking-text svg,
+.agent-writing svg {
+	display: block;
+	width: auto;
+}
+
+.agent-figure svg {
+	width: 100%;
+	height: auto;
+}
+
+.agent-thinking-text svg {
+	height: 1.6rem;
+	color: var(--agent-ink);
+}
+
+/* Under an answer that's still streaming */
+.agent-writing svg {
+	height: 0.6rem;
+	margin-top: 0.35rem;
+	color: var(--agent-ink);
+}
+
+.agent-dot-1,
+.agent-dot-2,
+.agent-dot-3 {
+	animation: agent-dot 1.2s infinite ease-in-out;
+}
+
+.agent-dot-2 {
+	animation-delay: 0.2s;
+}
+
+.agent-dot-3 {
+	animation-delay: 0.4s;
 }
 
 @keyframes agent-dot {
@@ -399,7 +437,9 @@
 
 @media (prefers-reduced-motion: reduce) {
 	.agent-panel.is-opening,
-	.agent-dots span {
+	.agent-dot-1,
+	.agent-dot-2,
+	.agent-dot-3 {
 		animation: none;
 	}
 }

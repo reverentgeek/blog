@@ -23,7 +23,7 @@ const buildAssets = env => [
 	// The chat panel, loaded on the first click of its button. Not in assets/: /assets/* is
 	// cached forever, and only the files below are fingerprinted, so it keeps a plain name
 	// with Netlify's default caching (revalidated on each visit).
-	{ run: `esbuild src/assets/js/agent.js --bundle --outdir="$SSQCH_OUTPUT/agent"${ env === "production" ? " --minify" : "" }` },
+	{ run: `esbuild src/assets/js/agent.js --bundle --loader:.svg=text --outdir="$SSQCH_OUTPUT/agent"${ env === "production" ? " --minify" : "" }` },
 	// card.txt, the terminal calling card that `curl https://reverentgeek.com` gets
 	// (netlify/edge-functions/terminal-card.js).
 	{ run: "node scripts/build-card.js" }

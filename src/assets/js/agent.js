@@ -5,8 +5,18 @@
 //
 // Model output is never inserted as HTML: renderMarkdown() builds DOM nodes for a small
 // Markdown subset (paragraphs, lists, code, bold, links), and links must be http(s).
+//
+// David's drawings sit beside the answers, like a comic strip: waving for answers, thinking
+// while one is on its way, a shrug for questions it won't answer and for errors. They're
+// bundled as text (esbuild's --loader:.svg=text), so they inherit the ink color and their
+// dots can pulse.
 
 import "./agent.css";
+import okArt from "./agent-art/ok.svg";
+import shrugArt from "./agent-art/shrug.svg";
+import thinkingArt from "./agent-art/thinking.svg";
+import thinkingDotsArt from "./agent-art/thinking-dots.svg";
+import thinkingTextArt from "./agent-art/thinking-text.svg";
 
 ( function () {
 	const ENDPOINT = "/api/ask";
@@ -252,6 +262,18 @@ import "./agent.css";
 	panel.append( head, log, form, turnstileBox, note );
 	document.body.append( panel );
 
+	/** One of the drawings. innerHTML is safe here: the markup is our own, from the bundle. */
+	function art( svg, className ) {
+		const node = el( "span", { class: className, "aria-hidden": "true" } );
+		node.innerHTML = svg;
+		return node;
+	}
+
+	/** A bot message with the drawing beside it, under the bubble's tail. */
+	function turn( pose, bubble ) {
+		return el( "div", { class: "agent-turn" }, art( pose, "agent-figure" ), bubble );
+	}
+
 	function intro() {
 		const list = el( "ul", { class: "agent-suggestions" } );
 		for ( const question of SUGGESTIONS ) {
@@ -261,7 +283,7 @@ import "./agent.css";
 		}
 		const hello = el( "p", { text: "Hi! I can answer questions about David's blog posts, talks, illustration work and GitHub projects." } );
 		const greeting = el( "div", { class: "agent-msg agent-msg-bot" }, hello, el( "p", { text: "Try one of these, or ask your own:" } ) );
-		return el( "div", { class: "agent-intro" }, greeting, list );
+		return el( "div", { class: "agent-intro" }, turn( okArt, greeting ), list );
 	}
 
 	function sourcesList( sources ) {
@@ -277,7 +299,7 @@ import "./agent.css";
 		node.append( renderMarkdown( message.text ) );
 		const sources = sourcesList( message.sources );
 		if ( sources ) node.append( sources );
-		return node;
+		return turn( message.gated || message.error ? shrugArt : okArt, node );
 	}
 
 	function renderLog() {
@@ -286,8 +308,7 @@ import "./agent.css";
 	}
 
 	function thinking() {
-		const dots = el( "span", { class: "agent-dots", "aria-hidden": "true" }, el( "span" ), el( "span" ), el( "span" ) );
-		return el( "div", { class: "agent-msg agent-msg-bot is-thinking", "aria-label": "Thinking" }, dots );
+		return el( "div", { class: "agent-msg agent-msg-bot is-thinking", "aria-label": "Thinking" }, art( thinkingTextArt, "agent-thinking-text" ) );
 	}
 
 	const ERRORS = {
@@ -309,7 +330,8 @@ import "./agent.css";
 		state.messages.push( { role: "user", text: question } );
 		const asked = messageNode( state.messages.at( -1 ) );
 		const bubble = thinking();
-		log.append( asked, bubble );
+		const reply = turn( thinkingArt, bubble );
+		log.append( asked, reply );
 		// Follow the answer as it grows, but never past the question: a long answer is read
 		// from its start.
 		const follow = () => {
@@ -322,9 +344,14 @@ import "./agent.css";
 		let pending = false;
 		const paint = () => {
 			pending = false;
-			bubble.className = "agent-msg agent-msg-bot";
-			bubble.removeAttribute( "aria-label" );
-			bubble.replaceChildren( renderMarkdown( answer.text ) );
+			if ( bubble.classList.contains( "is-thinking" ) ) {
+				// The first words: from thinking to talking
+				bubble.className = "agent-msg agent-msg-bot";
+				bubble.removeAttribute( "aria-label" );
+				reply.firstChild.replaceWith( art( okArt, "agent-figure" ) );
+			}
+			// The dots say more is coming, until the answer is done
+			bubble.replaceChildren( renderMarkdown( answer.text ), art( thinkingDotsArt, "agent-writing" ) );
 			follow();
 		};
 
@@ -358,7 +385,10 @@ import "./agent.css";
 							requestAnimationFrame( paint );
 						}
 					} else if ( event.type === "error" ) throw new Error( event.message );
-					else if ( event.type === "done" && event.gated ) answer.sources = [];
+					else if ( event.type === "done" && event.gated ) {
+						answer.sources = [];
+						answer.gated = true;
+					}
 				}
 			}
 		} catch ( err ) {
@@ -369,7 +399,7 @@ import "./agent.css";
 
 		state.messages.push( answer );
 		save();
-		bubble.replaceWith( messageNode( answer ) );
+		reply.replaceWith( messageNode( answer ) );
 		follow();
 		log.setAttribute( "aria-busy", "false" );
 		busy = false;
