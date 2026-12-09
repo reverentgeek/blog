@@ -1,0 +1,77 @@
+# Keeps the site agent's search index current. Ingest reads the live site (through
+# llms.txt) and the GitHub account, then writes only the chunks that changed to
+# MongoDB, where Atlas embeds them.
+#
+# - After a push to main that touches src/: waits 5 minutes for Netlify to deploy.
+#   A newer push cancels a run that's still waiting, so a burst of pushes ingests once.
+# - Daily: picks up README, description, and topic changes on GitHub.
+# - On demand: Actions > Site agent ingest > Run workflow.
+#
+# Secrets: MONGODB_URI (a user with readWrite on rg-site-agent only) and
+# ANTHROPIC_API_KEY (summaries for repositories with a thin README).
+
+name: Site agent ingest
+
+on:
+  push:
+    branches: [main]
+    paths: ["src/**"]
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: site-agent-ingest
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Wait for the Netlify deploy
+        if: github.event_name == 'push'
+        run: sleep 300
+
+      - name: Read the blog's site agent version
+        uses: actions/checkout@v5
+        with:
+          sparse-checkout: package.json
+          sparse-checkout-cone-mode: false
+
+      - id: agent
+        run: echo "ref=$(jq -r '.dependencies["mongodb-site-agent"]' package.json | sed 's/.*#//')" >> "$GITHUB_OUTPUT"
+
+      - name: Check out the site agent
+        uses: actions/checkout@v5
+        with:
+          repository: reverentgeek/mongodb-site-agent
+          ref: ${{ steps.agent.outputs.ref }}
+          path: site-agent
+
+      - uses: pnpm/action-setup@v4
+        with:
+          package_json_file: site-agent/package.json
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Install
+        working-directory: site-agent
+        run: pnpm install --frozen-lockfile --prod
+
+      - name: Ingest
+        working-directory: site-agent
+        run: node scripts/ingest.js
+        env:
+          SITE_URL: https://reverentgeek.com
+          GITHUB_USER: reverentgeek
+          OWNER_NAME: David Neal
+          MONGODB_DB: rg-site-agent
+          MONGODB_URI: ${{ secrets.MONGODB_URI }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
