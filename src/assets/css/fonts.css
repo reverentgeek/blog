@@ -16,8 +16,13 @@
 	font-display: swap;
 }
 
+/* Red Hat Mono, for code: round and geometric like Figtree. One variable file covers
+   300-700. From github.com/RedHatOfficial/RedHatFont (webfonts/RedHatMono-VF.woff2),
+   SIL Open Font License (RedHatMono-OFL.txt). */
 @font-face {
-	font-family: "JetBrains Mono";
-	src: url("../fonts/JetBrainsMono-Regular.woff2") format("woff2");
+	font-family: "Red Hat Mono";
+	src: url("../fonts/RedHatMono-Variable.woff2") format("woff2");
+	font-weight: 300 700;
+	font-style: normal;
 	font-display: swap;
 }

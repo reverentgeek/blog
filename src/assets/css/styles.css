@@ -4,7 +4,7 @@
 @theme {
   --font-sans: "Figtree", "Segoe UI", "Helvetica Neue", "Arial",ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Georgia", "Cambria", ui-serif, serif;
-  --font-mono: "JetBrains Mono", "Menlo", "Monaco", "Consolas", monospace;
+  --font-mono: "Red Hat Mono", "Menlo", "Monaco", "Consolas", monospace;
   --color-rgblue: #6FC2FF;
   /* One blue for every link and button (6.7:1 on white), a darker one for hover, and
      dark ink for headings. The light brand blue (rgblue) is for backgrounds and accents. */
@@ -119,6 +119,7 @@ pre.highlight,
 	font-size: 1em;
 	line-height: 1.5;
 	tab-size: 4;
+	font-variant-ligatures: none; /* show what readers type: => and >=, not arrows */
 	@apply font-mono;
 }
 pre.highlight code,
@@ -385,11 +386,28 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 	pre {
 		@apply overflow-auto font-mono;
 	}
-	/* Long inline code (package names, paths) would otherwise refuse to wrap
-	   and push the page sideways on narrow screens. */
+	/* Inline code: a light tint of the brand blue with a thin outline, like the sticker's,
+	   a little smaller than the text, since a monospace font looks bigger than Figtree at
+	   the same size, and a little heavier (Red Hat Mono's 400 looks light beside Figtree's).
+	   Padding only at the sides, so the tint doesn't crowd the lines above and below. Long
+	   code (package names, paths) wraps rather than push the page sideways on narrow
+	   screens, and each wrapped line gets its own rounded ends. */
 	:not(pre)>code {
-		@apply bg-gray-200 p-1;
+		font-size: 0.85em;
+		font-weight: 500;
+		font-variant-ligatures: none; /* show what readers type: => and >=, not arrows */
+		padding: 0.1em 0.35em;
+		border: 1px solid #c5e6ff;
+		border-radius: 0.3em;
+		background: #ecf7ff;
+		color: #0f2e4d;
 		overflow-wrap: break-word;
+		-webkit-box-decoration-break: clone;
+		box-decoration-break: clone;
+	}
+	/* Code in a link keeps the link's blue. After the rule above, which has the same specificity. */
+	a>code {
+		color: inherit;
 	}
 	.kg-card {
 		@apply mb-8;
