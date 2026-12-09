@@ -1,11 +1,14 @@
 {{-- The "Ask about this site" button (the Q&A agent). Clicking it loads /agent/agent.js and
      /agent/agent.css (src/assets/js/agent.js), which build the panel and talk to /api/ask
      (netlify/functions/ask.js). site.agent.enabled turns it on; turnstileSitekey is
-     Cloudflare Turnstile's public site key (its secret is TURNSTILE_SECRET on Netlify). --}}
+     Cloudflare Turnstile's public site key (its secret is TURNSTILE_SECRET on Netlify).
+     The nudge is the speech bubble src/assets/js/index.js shows once a visit; it's
+     aria-hidden because the label already names the button. --}}
 @if(site.agent && site.agent.enabled)
   <button type="button" class="agent-launcher" data-agent-launcher aria-expanded="false" aria-controls="agent-panel"
     data-turnstile-sitekey="{{ site.agent.turnstileSitekey || '' }}">
     <img src="{{ site.logo }}" alt="" ssqch:widths="64,128,192" sizes="64px">
     <span class="agent-launcher-label">Ask about this site</span>
+    <span class="agent-launcher-nudge" aria-hidden="true">Psst… ask me about this site!</span>
   </button>
 @end
