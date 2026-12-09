@@ -4,8 +4,8 @@
 #
 # - After a push to main that touches src/: waits 5 minutes for Netlify to deploy.
 #   A newer push cancels a run that's still waiting, so a burst of pushes ingests once.
-# - Daily: picks up README, description, and topic changes on GitHub.
-# - On demand: Actions > Site agent ingest > Run workflow.
+# - On demand: Actions > Site agent ingest > Run workflow. Run it after changing a
+#   README, description, or topics on GitHub, since those don't push to this repo.
 #
 # Secrets: MONGODB_URI (a user with readWrite on rg-site-agent only) and
 # ANTHROPIC_API_KEY (summaries for repositories with a thin README).
@@ -16,8 +16,6 @@ on:
   push:
     branches: [main]
     paths: ["src/**"]
-  schedule:
-    - cron: "17 9 * * *"
   workflow_dispatch:
 
 concurrency:
