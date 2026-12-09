@@ -201,8 +201,8 @@ importers:
         specifier: 7.10.0
         version: 7.10.0
       mongodb-site-agent:
-        specifier: github:reverentgeek/mongodb-site-agent#v0.1.0
-        version: https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/8648d8ed1efc9454677db1f7d7b732e78f61fb33(zod@4.6.7)
+        specifier: github:reverentgeek/mongodb-site-agent#v0.2.0
+        version: https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/48d2997fbddad2bdbe06ffb66e89629a4b4d9e1e(zod@4.6.7)
       postcss:
         specifier: ^8.5.34
         version: 8.5.34
@@ -1926,9 +1926,9 @@ packages:
     resolution: {integrity: sha512-5I/pX3C2gPEz1EDdYMdZwBx1b/jE/f+J+KItSUJ02uQZ66bbe7kHKjv2uqCHJWaMCagem3dyfWqoAcv+XYZ6aw==}
     engines: {node: '>=20.19.0'}
 
-  mongodb-site-agent@https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/8648d8ed1efc9454677db1f7d7b732e78f61fb33:
-    resolution: {gitHosted: true, integrity: sha512-sCfaIk98JIQmNHmKid8qY4WPP/I/lTChjRyFHvqkhJ3YqNzNOOevswpZZP8gYOQZhXf0gKbtWWsSPrCYHa9xLQ==, tarball: https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/8648d8ed1efc9454677db1f7d7b732e78f61fb33}
-    version: 0.1.0
+  mongodb-site-agent@https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/48d2997fbddad2bdbe06ffb66e89629a4b4d9e1e:
+    resolution: {gitHosted: true, integrity: sha512-EYpBm4ncc5tyT08rKemtq1OKhnNoevbsA8q+Gcx8AfVQ5vEsX7x1OllkMsmOAfihzR2obpcjXyAoWoN954idYA==, tarball: https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/48d2997fbddad2bdbe06ffb66e89629a4b4d9e1e}
+    version: 0.2.0
     engines: {node: '>=24'}
 
   mongodb@7.10.0:
@@ -4131,7 +4131,7 @@ snapshots:
       '@types/whatwg-url': 13.0.0
       whatwg-url: 15.1.0
 
-  mongodb-site-agent@https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/8648d8ed1efc9454677db1f7d7b732e78f61fb33(zod@4.6.7):
+  mongodb-site-agent@https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/48d2997fbddad2bdbe06ffb66e89629a4b4d9e1e(zod@4.6.7):
     dependencies:
       '@anthropic-ai/sdk': 1.18.0(zod@4.6.7)
       mongodb: 7.10.0
