@@ -173,7 +173,6 @@ function start() {
 			return;
 		}
 		if ( act === "copy" ) {
-			// eslint-disable-next-line n/no-unsupported-features/node-builtins -- runs in the browser
 			window.navigator.clipboard.writeText( $( "output" ).textContent ).then( () => b.textContent = "Copied!" );
 			setTimeout( () => b.textContent = "Copy CSS", 1500 );
 			return;

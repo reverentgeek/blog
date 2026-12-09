@@ -1,0 +1,454 @@
+/* The "Ask about this site" chat panel (src/assets/js/agent.js), bundled into
+   /assets/agent.css by esbuild and loaded on the first click, with the script.
+   The launcher button's own styles are in styles.css, since it's on every page.
+
+   Look: David's die-cut sticker sits on the panel's top edge, and answers come in
+   speech bubbles outlined in the sticker's charcoal ink, like a comic strip, with one
+   of David's drawings beside each (waving, thinking or shrugging). */
+
+.agent-panel {
+	--agent-ink: #3a3a3a;
+	--agent-blue: #6fc2ff;
+	--agent-tint: #eef7ff;
+	--agent-action: #1d4ed8;
+	--agent-text: #111827;
+	--agent-muted: #4b5563;
+
+	position: fixed;
+	z-index: 60;
+	right: 1.25rem;
+	bottom: 1.25rem;
+	width: min(25rem, calc(100vw - 2.5rem));
+	height: min(40rem, calc(100dvh - 2.5rem));
+	display: flex;
+	flex-direction: column;
+	background: #fff;
+	color: var(--agent-text);
+	border: 2px solid var(--agent-ink);
+	border-radius: 1.25rem;
+	box-shadow: 6px 6px 0 var(--agent-ink);
+	font-family: var(--font-sans);
+	font-size: 16px;
+	line-height: 1.55;
+	transform-origin: bottom right;
+}
+
+.agent-panel[hidden] {
+	display: none;
+}
+
+.agent-panel.is-opening {
+	animation: agent-pop 180ms ease-out;
+}
+
+@keyframes agent-pop {
+	from {
+		opacity: 0;
+		transform: translateY(12px) scale(0.96);
+	}
+}
+
+/* The header band: site blue, with the sticker hanging over its top edge */
+.agent-head {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0.75rem 0.75rem 0.75rem 5.25rem;
+	min-height: 4rem;
+	background: var(--agent-blue);
+	border-bottom: 2px solid var(--agent-ink);
+	border-radius: 1.1rem 1.1rem 0 0;
+}
+
+.agent-head-sticker {
+	position: absolute;
+	left: 0.5rem;
+	top: -1.75rem;
+	width: 4.5rem;
+	height: 4.5rem;
+	border-radius: 50%;
+	rotate: -8deg;
+	filter: drop-shadow(2px 3px 0 rgb(58 58 58 / 0.35));
+}
+
+.agent-title {
+	margin: 0;
+	font-size: 1.05rem;
+	font-weight: 700;
+	line-height: 1.25;
+	color: var(--agent-text);
+}
+
+.agent-subtitle {
+	margin: 0;
+	font-size: 0.85rem;
+	color: #1f2937;
+}
+
+.agent-close {
+	margin-left: auto;
+	flex: none;
+	display: grid;
+	place-items: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	border: 2px solid var(--agent-ink);
+	border-radius: 50%;
+	background: #fff;
+	color: var(--agent-ink);
+	font-size: 1.4rem;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.agent-close:hover {
+	background: var(--agent-tint);
+}
+
+/* The conversation */
+.agent-log {
+	position: relative; /* offsetTop of a message is measured from here */
+	flex: 1;
+	overflow-y: auto;
+	padding: 1.25rem 1rem 0.5rem;
+	overscroll-behavior: contain;
+}
+
+.agent-msg {
+	margin: 0 0 1rem;
+	max-width: 100%;
+	overflow-wrap: anywhere;
+}
+
+.agent-msg > :first-child {
+	margin-top: 0;
+}
+
+.agent-msg > :last-child {
+	margin-bottom: 0;
+}
+
+.agent-msg p,
+.agent-msg ul,
+.agent-msg ol,
+.agent-msg pre {
+	margin: 0 0 0.6em;
+}
+
+.agent-msg ul,
+.agent-msg ol {
+	padding-left: 1.25em;
+}
+
+.agent-msg ul {
+	list-style: disc;
+}
+
+.agent-msg ol {
+	list-style: decimal;
+}
+
+.agent-msg a {
+	color: var(--agent-action);
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.agent-msg code {
+	font-family: var(--font-mono);
+	font-size: 0.85em;
+	background: var(--agent-tint);
+	padding: 0.1em 0.3em;
+	border-radius: 0.25rem;
+}
+
+.agent-msg pre {
+	padding: 0.6rem 0.75rem;
+	background: #272822;
+	color: #f8f8f2;
+	border-radius: 0.5rem;
+	overflow-x: auto;
+	font-size: 0.85rem;
+}
+
+.agent-msg pre code {
+	background: none;
+	padding: 0;
+	color: inherit;
+}
+
+/* The visitor's question: a plain tinted box on the right */
+.agent-msg-user {
+	margin-left: 2.5rem;
+	padding: 0.55rem 0.85rem;
+	background: var(--agent-tint);
+	border-radius: 1rem 1rem 0.25rem 1rem;
+}
+
+/* An answer: a speech bubble outlined in sticker ink, its tail toward the sticker */
+.agent-msg-bot {
+	position: relative;
+	margin-right: 1rem;
+	padding: 0.7rem 0.9rem;
+	background: #fff;
+	border: 2px solid var(--agent-ink);
+	border-radius: 1rem 1rem 1rem 0.25rem;
+}
+
+.agent-msg-bot::before {
+	content: "";
+	position: absolute;
+	left: -2px;
+	bottom: -10px;
+	width: 14px;
+	height: 10px;
+	background: var(--agent-ink);
+	clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.agent-msg-bot::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	bottom: -6px;
+	width: 9px;
+	height: 7px;
+	background: #fff;
+	clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+/* A bot message and its drawing: the figure stands at the bottom left, under the
+   bubble's tail, so the bubble reads as its speech */
+.agent-turn {
+	display: flex;
+	align-items: flex-end;
+	gap: 0.5rem;
+	margin: 0 0 1rem;
+}
+
+.agent-turn > .agent-msg-bot {
+	flex: 1;
+	min-width: 0;
+	margin: 0 0 1.1rem;
+}
+
+.agent-figure {
+	flex: none;
+	width: 3.25rem;
+	color: var(--agent-ink);
+}
+
+.agent-figure svg,
+.agent-thinking-text svg,
+.agent-writing svg {
+	display: block;
+	width: auto;
+}
+
+.agent-figure svg {
+	width: 100%;
+	height: auto;
+}
+
+.agent-thinking-text svg {
+	height: 1.6rem;
+	color: var(--agent-ink);
+}
+
+/* Under an answer that's still streaming */
+.agent-writing svg {
+	height: 0.6rem;
+	margin-top: 0.35rem;
+	color: var(--agent-ink);
+}
+
+.agent-dot-1,
+.agent-dot-2,
+.agent-dot-3 {
+	animation: agent-dot 1.2s infinite ease-in-out;
+}
+
+.agent-dot-2 {
+	animation-delay: 0.2s;
+}
+
+.agent-dot-3 {
+	animation-delay: 0.4s;
+}
+
+@keyframes agent-dot {
+	0%, 80%, 100% {
+		opacity: 0.25;
+	}
+	40% {
+		opacity: 1;
+	}
+}
+
+.agent-msg-error {
+	border-color: #b91c1c;
+}
+
+.agent-sources {
+	margin: 0.6rem 0 0;
+	padding: 0.5rem 0 0;
+	border-top: 1px dashed #9ca3af;
+	font-size: 0.85rem;
+	color: var(--agent-muted);
+}
+
+.agent-sources ul {
+	list-style: none;
+	padding: 0;
+	margin: 0.2rem 0 0;
+}
+
+.agent-sources li {
+	margin: 0.15rem 0;
+}
+
+/* The empty state: a greeting and a few questions to start with */
+.agent-intro p {
+	margin: 0 0 0.75rem;
+}
+
+.agent-suggestions {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.5rem;
+	margin: 0 0 1rem;
+	padding: 0;
+	list-style: none;
+}
+
+.agent-suggestion {
+	padding: 0.45rem 0.8rem;
+	border: 2px solid var(--agent-ink);
+	border-radius: 999px;
+	background: #fff;
+	color: var(--agent-text);
+	font: inherit;
+	font-size: 0.9rem;
+	text-align: left;
+	cursor: pointer;
+}
+
+.agent-suggestion:hover {
+	background: var(--agent-tint);
+}
+
+/* The question box */
+.agent-form {
+	display: flex;
+	align-items: flex-end;
+	gap: 0.5rem;
+	padding: 0.75rem;
+	border-top: 2px solid var(--agent-ink);
+}
+
+.agent-input {
+	flex: 1;
+	min-width: 0;
+	min-height: 2.75rem;
+	max-height: 8rem;
+	padding: 0.55rem 0.75rem;
+	border: 2px solid #9ca3af;
+	border-radius: 0.75rem;
+	font: inherit;
+	font-size: 16px;
+	resize: none;
+	color: var(--agent-text);
+}
+
+.agent-panel .agent-input:focus,
+.agent-panel .agent-input:focus-visible {
+	border-color: var(--agent-action);
+	outline: none;
+	box-shadow: 0 0 0 1px var(--agent-action);
+}
+
+.agent-send {
+	flex: none;
+	min-height: 2.75rem;
+	padding: 0 1rem;
+	border: 2px solid var(--agent-ink);
+	border-radius: 0.75rem;
+	background: var(--agent-action);
+	color: #fff;
+	font: inherit;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.agent-send:hover {
+	background: #1e40af;
+}
+
+.agent-send:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+.agent-note {
+	margin: 0;
+	padding: 0 0.75rem 0.6rem;
+	font-size: 0.75rem;
+	color: var(--agent-muted);
+}
+
+.agent-turnstile:empty {
+	display: none;
+}
+
+.agent-turnstile {
+	padding: 0 0.75rem 0.5rem;
+}
+
+.agent-panel :focus-visible {
+	outline: 3px solid var(--agent-action);
+	outline-offset: 2px;
+}
+
+/* Phones: a sheet that fills the screen */
+@media (max-width: 30rem) {
+	.agent-panel {
+		inset: auto 0 0 0;
+		width: 100%;
+		height: 100dvh;
+		border-radius: 0;
+		border-width: 0;
+		box-shadow: none;
+	}
+
+	.agent-head {
+		border-radius: 0;
+		padding-top: max(0.75rem, env(safe-area-inset-top));
+		padding-left: 4.75rem;
+	}
+
+	.agent-head-sticker {
+		top: 0.4rem;
+		width: 3.5rem;
+		height: 3.5rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.agent-panel.is-opening,
+	.agent-dot-1,
+	.agent-dot-2,
+	.agent-dot-3 {
+		animation: none;
+	}
+}
+
+.agent-visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}

@@ -275,3 +275,103 @@
 		} );
 	} );
 } )();
+
+// The "Ask about this site" button. The panel's script and styles (src/assets/js/agent.js,
+// built to /agent/) load on the first click, so pages that never use it don't pay for it.
+( function () {
+	let loading = null;
+
+	function loadAgent() {
+		if ( loading ) return loading;
+		loading = new Promise( ( resolve, reject ) => {
+			const css = document.createElement( "link" );
+			css.rel = "stylesheet";
+			css.href = "/agent/agent.css";
+			const script = document.createElement( "script" );
+			script.src = "/agent/agent.js";
+			script.onload = resolve;
+			script.onerror = () => {
+				loading = null;
+				script.remove();
+				reject( new Error( "agent.js didn't load" ) );
+			};
+			document.head.append( css, script );
+		} );
+		return loading;
+	}
+
+	// Once someone has opened the panel, they know it's there: no more nudges, ever
+	const OPENED_KEY = "site-agent-opened";
+	const NUDGED_KEY = "site-agent-nudged";
+
+	document.addEventListener( "click", ( e ) => {
+		const launcher = e.target.closest( "[data-agent-launcher]" );
+		if ( !launcher ) return;
+		launcher.classList.remove( "is-nudging" );
+		try {
+			localStorage.setItem( OPENED_KEY, "1" );
+		} catch {
+			// Storage blocked: the nudge just can't remember
+		}
+		if ( window.siteAgent ) {
+			window.siteAgent.toggle();
+			return;
+		}
+		launcher.setAttribute( "aria-busy", "true" );
+		loadAgent()
+			.then( () => window.siteAgent.open() )
+			.catch( () => {} )
+			.finally( () => launcher.removeAttribute( "aria-busy" ) );
+	} );
+
+	// The nudge: once a visit (per tab session), after 10 seconds of the page being visible,
+	// the sticker wiggles and a speech bubble says what it's for, then fades after 6 seconds
+	// (longer while the pointer is on it). Reduced motion skips the wiggle in CSS.
+	const NUDGE_AFTER_MS = 10000;
+	const NUDGE_FOR_MS = 6000;
+
+	function nudge( launcher ) {
+		if ( window.siteAgent || launcher.hasAttribute( "aria-busy" ) ) return;
+		try {
+			if ( localStorage.getItem( OPENED_KEY ) || sessionStorage.getItem( NUDGED_KEY ) ) return;
+			sessionStorage.setItem( NUDGED_KEY, "1" );
+		} catch {
+			return; // without storage it would nudge on every page
+		}
+		launcher.classList.add( "is-nudging" );
+		const end = () => {
+			if ( launcher.matches( ":hover" ) ) {
+				launcher.addEventListener( "mouseleave", () => setTimeout( end, 1500 ), { once: true } );
+				return;
+			}
+			launcher.classList.remove( "is-nudging" );
+		};
+		setTimeout( end, NUDGE_FOR_MS );
+	}
+
+	function scheduleNudge() {
+		const launcher = document.querySelector( "[data-agent-launcher]" );
+		if ( !launcher ) return;
+		try {
+			if ( localStorage.getItem( OPENED_KEY ) || sessionStorage.getItem( NUDGED_KEY ) ) return;
+		} catch {
+			return;
+		}
+		// Count only time the page is in front of someone
+		let timer = null;
+		const start = () => {
+			if ( !document.hidden && !timer ) timer = setTimeout( () => nudge( launcher ), NUDGE_AFTER_MS );
+		};
+		document.addEventListener( "visibilitychange", () => {
+			if ( document.hidden ) {
+				clearTimeout( timer );
+				timer = null;
+			} else {
+				start();
+			}
+		} );
+		start();
+	}
+
+	scheduleNudge();
+} )();

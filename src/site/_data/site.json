@@ -18,6 +18,10 @@
 	"cover_image": "/content/images/rg-banner-2024-min.png",
 	"twitter": "@reverentgeek",
 	"kofi": "https://ko-fi.com/reverentgeek",
+	"agent": {
+		"enabled": true,
+		"turnstileSitekey": "0x4AAAAAAGmmYeNcXOMj9NS2"
+	},
 	"lang": "en",
 	"locale": "en_US",
 	"timezone": "America/New_York",
@@ -29,23 +33,40 @@
 		{
 			"label": "Illustration",
 			"url": "/commissions/",
-			"section": ["/illustrations/", "/sketch-notes/", "/doodles/", "/tech-humor/", "/shop/"]
+			"section": [
+				"/illustrations/",
+				"/sketch-notes/",
+				"/doodles/",
+				"/tech-humor/",
+				"/shop/"
+			]
 		},
 		{
 			"label": "DevRel",
 			"url": "/devrel/",
-			"section": ["/devrel-portfolio/", "/resume/", "/speaking/", "/presentations/", "/bio/"]
+			"section": [
+				"/devrel-portfolio/",
+				"/resume/",
+				"/speaking/",
+				"/presentations/",
+				"/bio/"
+			]
 		},
 		{
 			"label": "Writing",
 			"url": "/topics/",
-			"section": ["/topics/", "/archive/"],
+			"section": [
+				"/topics/",
+				"/archive/"
+			],
 			"posts": true
 		},
 		{
 			"label": "Dad Jokes!",
 			"url": "/dad-jokes/",
-			"section": ["/the-illustrated-book-of-dad-jokes/"]
+			"section": [
+				"/the-illustrated-book-of-dad-jokes/"
+			]
 		},
 		{
 			"label": "About",
