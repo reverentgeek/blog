@@ -14,6 +14,7 @@ const mongo = new MongoClient( process.env.MONGODB_URI, {
 	minPoolSize: 0, // don't hold connections for an instance that may never be called again
 	maxIdleTimeMS: 15000, // close idle connections soon after a burst ends
 	connectTimeoutMS: 10000, // well above the network latency to Atlas, so slow starts still connect
+	serverSelectionTimeoutMS: 8000, // an unreachable database fails in 8 s with a reason, not a silent 502 when Netlify stops the function at 30 s
 	socketTimeoutMS: 30000 // vector search takes well under a second; 30 s only catches a hung socket
 } );
 
