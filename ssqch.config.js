@@ -19,11 +19,13 @@ const isPost = page => /[\\/]posts[\\/]/.test( page.inputPath );
 // The CSS and JS a build compiles into the output's assets/ folder.
 const buildAssets = env => [
 	{ run: "postcss src/assets/css/styles.css --output \"$SSQCH_OUTPUT/assets/index.css\" --no-map" },
-	{ run: `esbuild src/assets/js/index.js --bundle --outdir="$SSQCH_OUTPUT/assets"${ env === "production" ? " --minify" : "" }` },
 	// The chat panel, loaded on the first click of its button. Not in assets/: /assets/* is
-	// cached forever, and only the files below are fingerprinted, so it keeps a plain name
-	// with Netlify's default caching (revalidated on each visit).
+	// cached forever, and only the files below are fingerprinted, so it keeps a plain name.
+	// Cloudflare tells browsers to keep it for 4 hours, so index.js loads it with ?v=, a hash
+	// of both files (scripts/agent-version.js): a changed panel gets a new URL. Built first,
+	// so index.js can get the hash.
 	{ run: `esbuild src/assets/js/agent.js --bundle --loader:.svg=text --outdir="$SSQCH_OUTPUT/agent"${ env === "production" ? " --minify" : "" }` },
+	{ run: `esbuild src/assets/js/index.js --bundle --outdir="$SSQCH_OUTPUT/assets" --define:AGENT_VERSION="'$(node scripts/agent-version.js "$SSQCH_OUTPUT/agent")'"${ env === "production" ? " --minify" : "" }` },
 	// card.txt, the terminal calling card that `curl https://reverentgeek.com` gets
 	// (netlify/edge-functions/terminal-card.js).
 	{ run: "node scripts/build-card.js" }

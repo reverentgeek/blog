@@ -281,15 +281,19 @@
 // pages that never use it don't pay for it.
 ( function () {
 	let loading = null;
+	// A hash of the built panel (ssqch.config.js), so a new version gets a new URL. Not
+	// defined while serving, where nothing is cached.
+	/* global AGENT_VERSION */
+	const version = typeof AGENT_VERSION === "string" ? `?v=${ AGENT_VERSION }` : "";
 
 	function loadAgent() {
 		if ( loading ) return loading;
 		loading = new Promise( ( resolve, reject ) => {
 			const css = document.createElement( "link" );
 			css.rel = "stylesheet";
-			css.href = "/agent/agent.css";
+			css.href = `/agent/agent.css${ version }`;
 			const script = document.createElement( "script" );
-			script.src = "/agent/agent.js";
+			script.src = `/agent/agent.js${ version }`;
 			script.onload = resolve;
 			script.onerror = () => {
 				loading = null;
