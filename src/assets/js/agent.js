@@ -23,10 +23,10 @@ import thinkingTextArt from "./agent-art/thinking-text.svg";
 	const MAX_LENGTH = 500;
 	const STORE_KEY = "site-agent";
 	const SUGGESTIONS = [
-		"What is inkleaf?",
-		"How much does a custom avatar cost?",
-		"What does David speak about?",
-		"Which of David's projects use TypeScript?"
+		"Who is David Neal?",
+		"How much does a hand-drawn avatar cost?",
+		"What is SiteSquatch?",
+		"What are David's favorite projects?"
 	];
 
 	const launcher = document.querySelector( "[data-agent-launcher]" );

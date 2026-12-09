@@ -91,6 +91,8 @@ On the leadership side, I've:
 
 I'm drawn to organizations that care about community impact and want developer advocacy to be more than product promotion.
 
+Curious what I'm most excited about? Here are my [favorite projects and proud moments](/favorites/).
+
 ## What People Say
 
 [Randall Degges](https://www.linkedin.com/in/rdegges/), who led Developer Advocacy at Okta:

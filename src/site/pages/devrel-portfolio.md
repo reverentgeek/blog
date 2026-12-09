@@ -61,4 +61,4 @@ The following links are highlights from content, talks, projects, interviews, an
 
 ## More
 
-Read more [about me](/about/)!
+Read more [about me](/about/), or see my [favorite projects and proud moments](/favorites/)!
