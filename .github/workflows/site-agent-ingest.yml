@@ -7,8 +7,11 @@
 # - On demand: Actions > Site agent ingest > Run workflow. Run it after changing a
 #   README, description, or topics on GitHub, since those don't push to this repo.
 #
-# Secrets: MONGODB_URI (a user with readWrite on rg-site-agent only) and
-# ANTHROPIC_API_KEY (summaries for repositories with a thin README).
+# Secrets: MONGODB_URI (a user with readWrite on the agent's database only) and
+# ANTHROPIC_API_KEY (summaries for repositories with a thin README). The database name is
+# the MONGODB_DB repository variable, not written here: Netlify's secret scanner fails any
+# build whose files contain the value of one of its environment variables, and the site's
+# function reads MONGODB_DB too.
 
 name: Site agent ingest
 
@@ -72,7 +75,7 @@ jobs:
           SITE_URL: https://reverentgeek.com
           GITHUB_USER: reverentgeek
           OWNER_NAME: David Neal
-          MONGODB_DB: rg-site-agent
+          MONGODB_DB: ${{ vars.MONGODB_DB }}
           MONGODB_URI: ${{ secrets.MONGODB_URI }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GITHUB_TOKEN: ${{ github.token }}
