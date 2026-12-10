@@ -55,7 +55,7 @@ const handler = createAskHandler( {
 		// Saved to the messages collection, then posted to the agent-message Netlify Form (the
 		// hidden form on the review thanks page), which emails it to me
 		// No siteUrl: it posts to the site the request came to, so deploy previews work too
-		message: { deliver: netlifyFormDelivery( { path: "/leave-a-review/thanks/" } ) }
+		message: { deliver: netlifyFormDelivery( { path: "/leave-a-review/thanks/", subject: "RG Site Agent Message" } ) }
 	}
 } );
 

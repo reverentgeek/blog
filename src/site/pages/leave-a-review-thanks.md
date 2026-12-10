@@ -24,4 +24,5 @@ Your review is on its way to me. Thank you for taking the time! It means a lot.
   <input name="email">
   <input name="session">
   <input name="bot-field">
+  <input type="hidden" name="subject" data-remove-prefix>
 </form>

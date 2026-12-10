@@ -46,7 +46,7 @@
 		"@tailwindcss/postcss": "^4.3.5",
 		"esbuild": "^0.28.2",
 		"mongodb": "7.10.0",
-		"mongodb-site-agent": "github:reverentgeek/mongodb-site-agent#v0.4.5",
+		"mongodb-site-agent": "github:reverentgeek/mongodb-site-agent#v0.4.6",
 		"postcss": "^8.5.34",
 		"postcss-cli": "^12.0.0",
 		"postcss-import": "^17.0.1",
