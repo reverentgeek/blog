@@ -201,8 +201,8 @@ importers:
         specifier: 7.10.0
         version: 7.10.0
       mongodb-site-agent:
-        specifier: github:reverentgeek/mongodb-site-agent#v0.4.0
-        version: https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/8a0c1f6aa3b33e5ddbbf3d8f2f854f68b00c8135(@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(ws@8.23.1)))(@opentelemetry/api@1.10.0)(ws@8.23.1)(zod@4.6.7)
+        specifier: github:reverentgeek/mongodb-site-agent#v0.4.1
+        version: https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/2528ac74d1aa4c34d2ab58b008c0a0a4f3a2f51d(@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(ws@8.23.1)))(@opentelemetry/api@1.10.0)(ws@8.23.1)(zod@4.6.7)
       postcss:
         specifier: ^8.5.34
         version: 8.5.34
@@ -2017,9 +2017,9 @@ packages:
     resolution: {integrity: sha512-5I/pX3C2gPEz1EDdYMdZwBx1b/jE/f+J+KItSUJ02uQZ66bbe7kHKjv2uqCHJWaMCagem3dyfWqoAcv+XYZ6aw==}
     engines: {node: '>=20.19.0'}
 
-  mongodb-site-agent@https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/8a0c1f6aa3b33e5ddbbf3d8f2f854f68b00c8135:
-    resolution: {gitHosted: true, integrity: sha512-3+9MG83XRI5uvk9yYVpyTdbY2zsf9UrteBXF0+xjbWgJ7cLfBAND6t+KByEuMaZCfjOqb2TczztB4bOM9uUnKA==, tarball: https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/8a0c1f6aa3b33e5ddbbf3d8f2f854f68b00c8135}
-    version: 0.4.0
+  mongodb-site-agent@https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/2528ac74d1aa4c34d2ab58b008c0a0a4f3a2f51d:
+    resolution: {gitHosted: true, integrity: sha512-TRjNDrypDqSAYOkePEIWxNRd6JTOsLgQz2pHgcNwHiN2OV6U8dSrJCZ4lMtEQ570RNgZOb6OiGhadcRGuOtanw==, tarball: https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/2528ac74d1aa4c34d2ab58b008c0a0a4f3a2f51d}
+    version: 0.4.1
     engines: {node: '>=24'}
 
   mongodb@6.22.0:
@@ -4378,7 +4378,7 @@ snapshots:
       '@types/whatwg-url': 13.0.0
       whatwg-url: 15.1.0
 
-  mongodb-site-agent@https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/8a0c1f6aa3b33e5ddbbf3d8f2f854f68b00c8135(@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(ws@8.23.1)))(@opentelemetry/api@1.10.0)(ws@8.23.1)(zod@4.6.7):
+  mongodb-site-agent@https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/2528ac74d1aa4c34d2ab58b008c0a0a4f3a2f51d(@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.3(@opentelemetry/api@1.10.0)(ws@8.23.1)))(@opentelemetry/api@1.10.0)(ws@8.23.1)(zod@4.6.7):
     dependencies:
       '@anthropic-ai/sdk': 1.18.0(zod@4.6.7)
       '@langchain/core': 1.5.3(@opentelemetry/api@1.10.0)(ws@8.23.1)
