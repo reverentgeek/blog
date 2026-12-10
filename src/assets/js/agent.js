@@ -3,17 +3,15 @@
 // first click of the sticker button, then calls window.siteAgent.open(). The panel talks
 // to /api/ask (netlify/functions/ask.js).
 //
-// David's drawings sit beside the answers, like a comic strip: a magnifying glass while the
-// site is searched, thinking while the answer is written, a plunger box while a tool runs
-// (the quest, a message), waving for answers, and a shrug for questions it won't answer and
-// for errors.
+// David's drawings sit beside the answers, like a comic strip: thinking while an answer is
+// on its way, a plunger box while a tool runs (the quest, a message), waving for answers,
+// and a shrug for questions it won't answer and for errors.
 // They're bundled as text (esbuild's --loader:.svg=text), so they inherit the ink color
 // and their dots can pulse.
 
 import { createSiteAgent } from "mongodb-site-agent/widget";
 import "mongodb-site-agent/widget/agent.css";
 import ok from "./agent-art/ok.svg";
-import searching from "./agent-art/searching.svg";
 import shrug from "./agent-art/shrug.svg";
 import thinking from "./agent-art/thinking.svg";
 import thinkingDots from "./agent-art/thinking-dots.svg";
@@ -37,6 +35,6 @@ if ( launcher ) {
 			"What are David's favorite projects?",
 			"Can I play the avatar quest?"
 		],
-		art: { ok, shrug, thinking, thinkingDots, thinkingText, searching, working }
+		art: { ok, shrug, thinking, thinkingDots, thinkingText, working }
 	} );
 }
