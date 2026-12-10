@@ -3,11 +3,12 @@
 // ANTHROPIC_API_KEY, TURNSTILE_SECRET, IP_HASH_SALT, AGENT_ENABLED ("true"), and
 // RERANK_API_KEY and RERANK_API_ENDPOINT: an Atlas model API key and the endpoint listed
 // with it. The free cluster runs MongoDB 8.0, which has no $rerank stage, so the agent
-// reranks through the Atlas Rerank API when the key is set.
+// reranks through the Atlas Rerank API when the key is set. AVATAR_QUEST_CODE, the Shopify
+// discount code the avatar quest unlocks, turns the quest on.
 
 import Anthropic from "@anthropic-ai/sdk";
 import { MongoClient } from "mongodb";
-import { createApiReranker, createAskHandler } from "mongodb-site-agent";
+import { createApiReranker, createAskHandler, netlifyFormDelivery } from "mongodb-site-agent";
 
 // Created outside the handler so warm invocations reuse the connection. Assumes low,
 // bursty traffic: each function instance serves one request at a time.
@@ -20,6 +21,18 @@ const mongo = new MongoClient( process.env.MONGODB_URI, {
 	socketTimeoutMS: 30000 // vector search takes well under a second; 30 s only catches a hung socket
 } );
 
+// The avatar quest picks 3 of these at random; all 3 right unlocks the code. Every answer
+// is on the site, so a visitor can go look (or ask the agent).
+const questions = [
+	{ question: "How many illustrated dad jokes are in The Illustrated Book of Dad Jokes?", choices: [ "101", "250", "365", "1,000" ], answer: 1 },
+	{ question: "How many illustrated dad jokes did David draw in 2021?", choices: [ "52", "100", "250", "365" ], answer: 3 },
+	{ question: "How soon is a hand-drawn avatar usually ready?", choices: [ "Within 48 hours", "Within 2 weeks", "Within a month", "Whenever the coffee kicks in" ], answer: 0 },
+	{ question: "How much does a black-and-white avatar start at?", choices: [ "$10", "$30", "$60", "$100" ], answer: 1 },
+	{ question: "How many chapters of Developer Relations Activity Patterns did David illustrate?", choices: [ "12", "21", "39", "Just the cover" ], answer: 2 },
+	{ question: "About how many live avatars does David draw at each WordCamp?", choices: [ "15", "50", "150", "1,500" ], answer: 2 },
+	{ question: "Lars Klint's book Automate Everything, Notice Nothing, which David illustrated, tells the story of six years of automating what?", choices: [ "A farm in rural Victoria", "A smart home in Seattle", "A craft brewery", "A data center" ], answer: 0 }
+];
+
 const handler = createAskHandler( {
 	db: mongo.db( process.env.MONGODB_DB ),
 	anthropic: new Anthropic(),
@@ -29,7 +42,21 @@ const handler = createAskHandler( {
 	enabled: process.env.AGENT_ENABLED === "true",
 	reranker: process.env.RERANK_API_KEY ? createApiReranker( { apiKey: process.env.RERANK_API_KEY, endpoint: process.env.RERANK_API_ENDPOINT } ) : undefined,
 	// Hybrid search: full-text matches from the chunks_text index join the vector candidates
-	searchOptions: { textIndex: "chunks_text" }
+	searchOptions: { textIndex: "chunks_text" },
+	tools: {
+		quest: process.env.AVATAR_QUEST_CODE
+			? {
+				questions,
+				code: process.env.AVATAR_QUEST_CODE,
+				reward: "50% off a hand-drawn avatar",
+				howToUse: "Enter it at checkout when you [order an avatar](https://reverentgeek.com/avatars/#order)."
+			}
+			: undefined,
+		// Saved to the messages collection, then posted to the agent-message Netlify Form (the
+		// hidden form on the review thanks page), which emails it to me
+		// No siteUrl: it posts to the site the request came to, so deploy previews work too
+		message: { deliver: netlifyFormDelivery( { path: "/leave-a-review/thanks/" } ) }
+	}
 } );
 
 export default ( request, context ) => handler( request, { ip: context.ip } );
