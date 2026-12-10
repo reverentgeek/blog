@@ -8,3 +8,5 @@ minimumReleaseAgeExclude:
 overrides:
   # GHSA-238p-pmpm-9mq7 (markdownlint's math extension still asks for katex 0.16)
   'katex@>=0.11.0 <0.18.2': '^0.18.2'
+  # GHSA-qmhq-mh7j-xr7c: MongoDB driver SRV validation, fixed in 7.8.0 (the LangGraph.js MongoDB checkpointer still asks for driver 6)
+  'mongodb@<7.8.0': '^7.10.0'
