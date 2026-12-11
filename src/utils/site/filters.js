@@ -64,6 +64,8 @@ export function siteFilters() {
 		},
 
 		jsonLdArticle,
+		jsonLdWebSite,
+		jsonLdProfilePage,
 
 		calloutFor,
 
@@ -98,6 +100,7 @@ function jsonLdArticle( { title, description, image, datePublished, author, publ
 		datePublished: datePublished,
 		author: {
 			"@type": "Person",
+			"@id": personId( author ),
 			name: author.name,
 			url: author.url
 		},
@@ -113,6 +116,63 @@ function jsonLdArticle( { title, description, image, datePublished, author, publ
 			"@type": "WebPage",
 			"@id": pageUrl
 		}
+	};
+	return JSON.stringify( ld, null, 2 );
+}
+
+// Every JSON-LD block names David by the same @id, so search engines and AI answers can tie
+// the posts, the home page and /about/ to one person.
+function personId( author ) {
+	return `${ author.url }#person`;
+}
+
+// David as a schema.org Person, from site.author. `image` is a published (absolute) URL.
+function person( author, description, image ) {
+	return {
+		"@type": "Person",
+		"@id": personId( author ),
+		name: author.name,
+		alternateName: author.alternateName,
+		url: author.url,
+		image,
+		description,
+		jobTitle: author.jobTitle,
+		worksFor: author.worksFor && { "@type": "Organization", ...author.worksFor },
+		knowsAbout: author.knowsAbout,
+		sameAs: author.sameAs
+	};
+}
+
+// The home page: the site, published by David.
+function jsonLdWebSite( { site, image } ) {
+	const ld = {
+		"@context": "https://schema.org",
+		"@graph": [
+			{
+				"@type": "WebSite",
+				"@id": `${ site.url }/#website`,
+				url: `${ site.url }/`,
+				name: site.title,
+				description: site.description,
+				inLanguage: site.lang,
+				publisher: { "@id": personId( site.author ) }
+			},
+			person( site.author, site.description, image )
+		]
+	};
+	return JSON.stringify( ld, null, 2 );
+}
+
+// /about/: the page that answers "who is David Neal?"
+function jsonLdProfilePage( { site, image, pageUrl, dateModified } ) {
+	const ld = {
+		"@context": "https://schema.org",
+		"@type": "ProfilePage",
+		"@id": pageUrl,
+		url: pageUrl,
+		dateModified,
+		isPartOf: { "@id": `${ site.url }/#website` },
+		mainEntity: person( site.author, site.description, image )
 	};
 	return JSON.stringify( ld, null, 2 );
 }

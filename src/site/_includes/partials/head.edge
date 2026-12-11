@@ -74,3 +74,16 @@
   {{{ jsonLdArticle({ title, description: seoDescription, image: seoImage, datePublished: htmlDateString(date), author: site.author, publisher: { name: site.title, logoUrl: site.url + imageUrl(site.logo).url }, pageUrl: site.url + page.url }) }}}
   </script>
   @end
+
+  {{-- The home page and /about/ describe David himself (site.author in site.json). --}}
+  @if(page.url === '/' || page.url === '/about/')
+  @let(personImageData = imageUrl(site.author.image, { width: 800, format: 'jpeg' }))
+  @let(personImage = personImageData.url.startsWith('http') ? personImageData.url : site.url + personImageData.url)
+  <script type="application/ld+json">
+  @if(page.url === '/')
+  {{{ jsonLdWebSite({ site, image: personImage }) }}}
+  @else
+  {{{ jsonLdProfilePage({ site, image: personImage, pageUrl: site.url + page.url, dateModified: htmlDateString(date) }) }}}
+  @end
+  </script>
+  @end

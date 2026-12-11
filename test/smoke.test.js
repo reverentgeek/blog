@@ -46,6 +46,24 @@ test( "post page smoke test", async () => {
 	assert.ok( !jsonLd.dateModified, "dateModified should not be present" );
 } );
 
+test( "home page and /about/ describe David as one schema.org Person", async () => {
+	const jsonLdOf = html => JSON.parse( html.match( /<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/ )[1] );
+	const home = jsonLdOf( await readDistFile( "index.html" ) );
+	const about = jsonLdOf( await readDistFile( "about/index.html" ) );
+	const post = jsonLdOf( await readDistFile( "edgejs-template-plugin-for-11ty/index.html" ) );
+
+	const website = home["@graph"].find( node => node["@type"] === "WebSite" );
+	const person = home["@graph"].find( node => node["@type"] === "Person" );
+	assert.equal( website.publisher["@id"], person["@id"] );
+	assert.equal( person.name, "David Neal" );
+	assert.ok( person.sameAs.length > 0, "sameAs should list David's profiles" );
+	assert.match( person.image, /^https:\/\/reverentgeek\.com\/img\// );
+
+	assert.equal( about["@type"], "ProfilePage" );
+	assert.equal( about.mainEntity["@id"], person["@id"] );
+	assert.equal( post.author["@id"], person["@id"] );
+} );
+
 test( "feed smoke test", async () => {
 	const feed = await readDistFile( "feed.xml" );
 

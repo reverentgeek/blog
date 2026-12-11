@@ -11,7 +11,22 @@
 	"author": {
 		"name": "David Neal",
 		"email": "david@reverentgeek.com",
-		"url": "https://reverentgeek.com/about/"
+		"url": "https://reverentgeek.com/about/",
+		"alternateName": "ReverentGeek",
+		"jobTitle": "Senior Developer Advocate",
+		"worksFor": {
+			"name": "MongoDB",
+			"url": "https://www.mongodb.com/"
+		},
+		"image": "/content/images/headshots/headshot-rg-studio-2025.jpg",
+		"knowsAbout": [ "Developer Relations", "Illustration", "JavaScript", "Node.js", "MongoDB", "Public Speaking" ],
+		"sameAs": [
+			"https://github.com/reverentgeek",
+			"https://www.linkedin.com/in/davidneal",
+			"https://bsky.app/profile/reverentgeek.com",
+			"https://x.com/reverentgeek",
+			"https://www.instagram.com/reverentgeek/"
+		]
 	},
 	"logo": "/content/images/rg-sticker-circle.png",
 	"icon": "/favicon.ico",
