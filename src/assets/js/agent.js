@@ -25,8 +25,9 @@ if ( launcher ) {
 		launcher,
 		turnstileSiteKey: launcher.dataset.turnstileSitekey || "",
 		headerImage: sticker?.currentSrc || sticker?.src || "",
-		subtitle: "From David's posts, talks and projects",
-		greeting: "Hi! I can answer questions about David's blog posts, talks, illustration work and GitHub projects. I can also send David a message, or you can play the avatar quest for a discount.",
+		title: "DoodleBot",
+		subtitle: "Ask about David's posts, talks, and projects",
+		greeting: "Hi! I'm DoodleBot. I can answer questions about David's blog posts, talks, illustration work and GitHub projects. I can also send David a message, or you can play the avatar quest for a discount.",
 		note: "An AI writes these answers from this site's pages, so check the links. Questions are kept for 90 days to improve answers.",
 		suggestions: [
 			"Who is David Neal?",

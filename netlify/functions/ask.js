@@ -60,7 +60,7 @@ const replies = {
 	],
 	offTopicJokeIntro: [ "But since you came all this way, here's a random dad joke from David's book:", "I can't help with that one, but I can offer you a dad joke:" ],
 	help: "Try asking about a post, a talk, or one of David's projects.",
-	greeting: [ "Hi there! I've read everything on David's site, so ask away.", "Hello! I know David's posts, talks, and projects better than he does. (Don't tell him.)" ],
+	greeting: [ "Hi there! I'm DoodleBot, and I've read everything on David's site, so ask away.", "Hello! I'm DoodleBot. I know David's posts, talks, and projects better than he does. (Don't tell him.)" ],
 	thanks: [ "You're welcome!", "Anytime! I'm here all week. (Literally. I never leave.)", "Happy to help! 😄" ],
 	jokes,
 	jokeIntro: [ "Here's one from David's book:", "Okay, here's a favorite:", "You asked for it:" ],
@@ -73,7 +73,7 @@ const replies = {
 const handler = createAskHandler( {
 	db: mongo.db( process.env.MONGODB_DB ),
 	anthropic: new Anthropic(),
-	site: { siteName: "ReverentGeek", siteUrl: "https://reverentgeek.com", owner: "David Neal" },
+	site: { siteName: "ReverentGeek", siteUrl: "https://reverentgeek.com", owner: "David Neal", assistantName: "DoodleBot" },
 	turnstileSecret: process.env.TURNSTILE_SECRET ?? "",
 	ipSalt: process.env.IP_HASH_SALT ?? "",
 	enabled: process.env.AGENT_ENABLED === "true",
