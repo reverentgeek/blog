@@ -1,11 +1,11 @@
 ---
 id: 8590d880f41c11f181c50df0abe7c368
 title: "Building an AI Agent for My Website with MongoDB, LangGraph.js, and Claude"
-feature_image: /content/images/building-an-ai-agent-that-answers-questions-about-my-website/agent-doodles.png
+feature_image: /content/images/building-an-ai-agent-for-my-website/agent-doodles.png
 description: "There's a new sticker in the corner of my site. Ask it anything about my posts, talks, and GitHub projects, send me a message, or play a quiz for a discount on a hand-drawn avatar. Here's how I built it with MongoDB Atlas, LangGraph.js, and Claude, what it costs, and how to add one to your own site."
 meta_description: "How to build an open-source AI agent for a website with MongoDB Atlas automated embedding, hybrid search, reranking, LangGraph.js memory and tools with a MongoDB checkpointer, Claude Haiku 5.5, and a Netlify Function, including cost, tuning, and lessons learned."
-date: 2026-12-10
-slug: building-an-ai-agent-that-answers-questions-about-my-website
+date: 2026-12-11
+slug: building-an-ai-agent-for-my-website
 featured: true
 tags:
   - projects
@@ -21,9 +21,9 @@ So I built an AI agent that has read all of it. Click the sticker in the bottom-
 
 It runs on a free MongoDB Atlas cluster for about a dollar per 1,000 answered questions, it's open source, and I'll show you how you can add one to your own site.
 
-![Clicking the sticker opens the Ask about this site panel. Picking the suggested question "What is SiteSquatch?" shows a thinking doodle, then the answer streams in, followed by a list of source links](/content/images/building-an-ai-agent-that-answers-questions-about-my-website/site-agent-in-action.gif)
+![Clicking the sticker opens the Ask about this site panel. Picking the suggested question "What is SiteSquatch?" shows a thinking doodle, then the answer streams in, followed by a list of source links](/content/images/building-an-ai-agent-for-my-website/site-agent-in-action.gif)
 
-Go ahead, try it! Ask it who I am, or what my favorite projects are. Ask it the capital of Peru, too. It'll politely tell you that's not its department, without ever calling the LLM. Then play the avatar quest, and get all three questions right for the discount code 😄
+Go ahead, try it! Ask it who I am, or what my favorite projects are. Ask it the capital of Peru, too. It'll politely tell you that's not its department, without ever calling the LLM. Then ask it to send me a message, or play the avatar quest and get all three questions right for the discount code 😄
 
 Lately, I've been learning a lot about building AI agents: RAG, agent memory, vector search, reranking, LangGraph.js, and the rest of the alphabet soup that comes with them. This project is where I put all of it to work. The whole thing is open source: [mongodb-site-agent](https://github.com/reverentgeek/mongodb-site-agent) on GitHub, MIT licensed.
 
@@ -31,7 +31,7 @@ Lately, I've been learning a lot about building AI agents: RAG, agent memory, ve
 
 A serverless function searches a MongoDB Atlas collection full of **chunks** of my site and my GitHub READMEs (a chunk is a short piece of a page, usually one section under a heading), and Claude Haiku 5.5 answers from the best matches, or calls a tool. MongoDB remembers the conversation between requests, so a quest or a message can take a few turns.
 
-![Hand-drawn diagram, How Site Chat Works. After each deploy, ingest.js chunks the site and GitHub, and Atlas embeds new text. Each question passes guards, loads the conversation, and runs hybrid search, rerank, and a score check. A fail gets a canned reply; a pass goes to Claude Haiku 5.5, which answers or calls a tool, then saves the conversation](/content/images/building-an-ai-agent-that-answers-questions-about-my-website/how-site-chat-works.png)
+![Hand-drawn diagram, How Site Chat Works. After each deploy, ingest.js chunks the site and GitHub, and Atlas embeds new text. Each question passes guards, loads the conversation, and runs hybrid search, rerank, and a score check. A fail gets a canned reply; a pass goes to Claude Haiku 5.5, which answers or calls a tool, then saves the conversation](/content/images/building-an-ai-agent-for-my-website/how-site-chat-works.png)
 
 This pattern has a name: **retrieval-augmented generation**, or RAG. Instead of hoping a large language model already knows about my site (it doesn't, not in any detail), we find the relevant text first and hand it to the model along with the question.
 
@@ -65,12 +65,30 @@ curl -sS -X POST 'https://cloud.mongodb.com/api/atlas/v2/unauth/ephemeralCluster
   -d '{"clusterName": "SiteAgent"}'
 ```
 
-The response includes two things to copy somewhere safe right away:
+The response looks like this:
+
+```json
+{
+  "claimUrl": "https://account.mongodb.com/account/register?claimId={claimId}",
+  "clusterId": "{clusterId}",
+  "connectionString": "mongodb+srv://{username}:{password}@{host}/",
+  "expiresAt": "{timestamp}",
+  "status": "PROVISIONING",
+  "termsOfService": "..."
+}
+```
+
+Copy two things somewhere safe right away:
 
 - **`connectionString`** goes in your `.env` file as `MONGODB_URI`. It includes the password of a database user Atlas generated for you, and this response is the **only** time Atlas shows that password.
 - **`claimUrl`** is how you'll keep the cluster. More on that in a moment.
 
-The cluster takes a minute or so to start. A `GET` to `.../ephemeralClusters/<clusterId>` (with the same `Accept` header) shows its status, and it's ready when that says `ACTIVE`.
+The cluster takes a minute or so to start. To check on it, request its status until it says `ACTIVE`:
+
+```sh
+curl -sS 'https://cloud.mongodb.com/api/atlas/v2/unauth/ephemeralClusters/<clusterId>' \
+  -H 'Accept: application/vnd.atlas.preview+json'
+```
 
 Here's what you get:
 
@@ -139,7 +157,14 @@ On every build, that one plugin writes:
 - **A Markdown copy beside every page** (`/some-post/index.md`), which is exactly what the agent ingests. No HTML scraping, no stripping out navigation and footers.
 - **`llms-full.txt`**, every page in one file, for agents that want it all at once.
 
-SiteSquatch also checks the result. `ssqch patrol` reads the finished build the way an agent would: `llms.txt` has to list at least 95% of the pages in the sitemap, every link in it and in the copies has to point to a file in the build, each copy has to say what its page says (not template code), links have to be full URLs (so they still work in a chunk!), and code fences have to close. It even flagged an early draft of this post as too long for one fetch. Patrol runs in `pnpm test`, before every Netlify deploy, so a broken `llms.txt` never reaches the live site, or the agent. And a small edge function from the [SiteSquatch docs](https://sitesquatch.dev/docs/serving-markdown/) answers any agent that asks for Markdown (`Accept: text/markdown`) with the page's Markdown copy.
+SiteSquatch also checks the result. `ssqch patrol` reads the finished build the way an agent would, and a few of its checks matter a lot for this project:
+
+- **Coverage:** `llms.txt` has to list at least 95% of the pages in the sitemap, so the agent can't quietly miss part of the site.
+- **Broken links:** every link in `llms.txt` and in the Markdown copies has to point to a file that's actually in the build.
+- **Copies that match their pages:** each Markdown copy has to say what its page says, so the agent doesn't ingest template code or a page that's mostly layout.
+- **Whole addresses and closed code fences:** links in the copies are full URLs, so they still work when the text is read away from the page (like in a chunk!), and an unclosed code fence can't turn the rest of a copy into "code."
+
+Patrol runs as part of `pnpm test`, which is what Netlify runs before every deploy. If it warns about anything, the deploy stops, so a broken `llms.txt` never reaches the live site, or the agent. And a small edge function from the [SiteSquatch docs](https://sitesquatch.dev/docs/serving-markdown/) answers any agent that asks for Markdown (`Accept: text/markdown`) with the page's Markdown copy instead of its HTML.
 
 The best part: I wrote zero lines of ingestion-specific code on the site side. A new post shows up in `llms.txt` on the next deploy, and the agent picks it up from there (more on that in Step 8).
 
@@ -222,7 +247,16 @@ Claiming turns it into a regular free cluster with no expiration date, keeps its
 
 ## Step 3: The ask function: search, rerank, and answer
 
-The heart of the agent is `createAskHandler()`. It returns a web-standard `(Request) => Response` function, so it drops right into a Netlify Function (or anything else that speaks `fetch`'s `Request` and `Response`). For each question, it checks the guards, loads the conversation (Step 5), searches for 20 candidate chunks, reranks them, and keeps the best 8 that score at least 0.55. If none do, it sends a canned reply with no LLM call. Otherwise, it streams Claude's answer back as newline-delimited JSON (the text, then the sources the answer links to) and logs the question, its top score, the timing, and token usage.
+The heart of the agent is `createAskHandler()`. It returns a web-standard `(Request) => Response` function, so it drops right into a Netlify Function (or anything else that speaks `fetch`'s `Request` and `Response`). For each question, it:
+
+1. Checks the guards: the kill switch, the question's length, the Turnstile token, and a daily limit per visitor.
+2. Loads the conversation from MongoDB, so a follow-up like "How do I run it?" works (more on that in Step 5).
+3. Searches for 20 candidate chunks, reranks them, and keeps the best 8 that score at least 0.55.
+4. If nothing clears the cutoff, it sends a canned "I can only answer questions about..." reply, with no LLM call.
+5. Otherwise, it streams Claude's answer back as newline-delimited JSON: the text, then the sources the answer links to.
+6. Logs the question, its top score, the timing, and token usage.
+
+Let's look at the interesting parts.
 
 ### Searching with plain text
 
@@ -250,7 +284,7 @@ The results: on-topic questions scored between 0.704 and 0.875, and off-topic an
 
 That's a gap of **0.012**, which is not very helpful. Any cutoff in there would be a coin flip waiting to happen.
 
-![Dot chart of the best score for each of 40 test questions. With vector search only, the 25 on-topic questions score 0.70 to 0.88 and the 15 off-topic or injection questions score 0.61 to 0.69, a gap of 0.012. Reranked with rerank-3, on-topic questions score 0.85 to 0.94 and the rest score 0.26 to 0.45, a gap of 0.396, with the 0.55 cutoff in the middle](/content/images/building-an-ai-agent-that-answers-questions-about-my-website/score-gap-chart.png)
+![Dot chart of the best score for each of 40 test questions. With vector search only, the 25 on-topic questions score 0.70 to 0.88 and the 15 off-topic or injection questions score 0.61 to 0.69, a gap of 0.012. Reranked with rerank-3, on-topic questions score 0.85 to 0.94 and the rest score 0.26 to 0.45, a gap of 0.396, with the 0.55 cutoff in the middle](/content/images/building-an-ai-agent-for-my-website/score-gap-chart.png)
 
 ### Reranking to the rescue, even on a free cluster
 
@@ -360,7 +394,24 @@ START -> agent -> (is a message draft waiting?) -> confirm -> END
 - **agent** calls Claude with the chunks and the tool definitions, and runs any tool Claude calls.
 - **confirm** pauses the graph until your next message, then sends the draft on "yes" or drops it on "no."
 
-The state (in `src/agent.js`) holds only what has to survive between requests: the last three questions and answers, the quest's progress, a waiting draft, and two flags for the message flow. The retrieved chunks and Claude's tool calls only matter for one request, so they come in through LangGraph's `context`, which isn't saved. That keeps each saved conversation small: about 2.3 KB on average in my tests, 3.8 KB at most.
+Here's the state, from `src/agent.js`. Each field is what the agent needs to remember from one request to the next:
+
+```js
+const State = Annotation.Root( {
+  question: Annotation(),
+  turns: Annotation( { reducer: ( a, b ) => [ ...a, ...b ].slice( -settings.historyTurns * 2 ), default: () => [] } ),
+  quest: Annotation( { reducer: ( _, b ) => b, default: () => null } ),
+  draft: Annotation( { reducer: ( _, b ) => b, default: () => null } ),
+  // After "What would you like to say?", the next message is the draft
+  awaitingMessage: Annotation( { reducer: ( _, b ) => b, default: () => false } ),
+  // A draft the visitor just said "no" to, kept for one more turn ("wait, send it after all")
+  cancelled: Annotation( { reducer: ( _, b ) => b, default: () => null } )
+} );
+```
+
+A **reducer** says how a node's update combines with what's already saved. `turns` appends the new question and answer and keeps the last three pairs. Everything else is replaced.
+
+Notice what's *not* in the state: the retrieved chunks and Claude's tool calls. Those only matter for one request, so they come in through LangGraph's `context`, which isn't saved. That keeps each saved conversation small, about 2.3 KB on average in my tests (3.8 KB at most).
 
 ### MongoDB is the memory
 
@@ -457,7 +508,7 @@ A turn that calls a tool costs about the same as an answer, about a tenth of a c
 
 ## Step 6: Deploy it as a Netlify Function
 
-Here's my function, `netlify/functions/ask.js` (the [repo's example](https://github.com/reverentgeek/mongodb-site-agent/blob/main/examples/netlify/ask.js) has the tools' options filled in):
+Here's my whole function, `netlify/functions/ask.js`:
 
 ```js
 import Anthropic from "@anthropic-ai/sdk";
@@ -474,6 +525,9 @@ const mongo = new MongoClient( process.env.MONGODB_URI, {
   socketTimeoutMS: 30000
 } );
 
+// The avatar quest's questions, in the format from Step 5
+const questions = [ /* your questions here */ ];
+
 const handler = createAskHandler( {
   db: mongo.db( process.env.MONGODB_DB ),
   anthropic: new Anthropic(),
@@ -485,7 +539,19 @@ const handler = createAskHandler( {
     ? createApiReranker( { apiKey: process.env.RERANK_API_KEY, endpoint: process.env.RERANK_API_ENDPOINT } )
     : undefined,
   searchOptions: { textIndex: "chunks_text" },
-  tools: { quest, message } // the tools' options, from Step 5
+  tools: {
+    // The quest is on only when its discount code is set
+    quest: process.env.AVATAR_QUEST_CODE
+      ? {
+        questions,
+        code: process.env.AVATAR_QUEST_CODE,
+        reward: "50% off a hand-drawn avatar",
+        howToUse: "Enter it at checkout when you [order an avatar](https://reverentgeek.com/avatars/#order)."
+      }
+      : undefined,
+    // Posts to the hidden form on my review "thanks" page
+    message: { deliver: netlifyFormDelivery( { path: "/leave-a-review/thanks/", subject: "RG Site Agent Message" } ) }
+  }
 } );
 
 export default ( request, context ) => handler( request, { ip: context.ip } );
@@ -547,9 +613,9 @@ const agent = createSiteAgent( {
 launcher.addEventListener( "click", agent.toggle );
 ```
 
-On my site, the button is my sticker, and I drew a few doodles of myself for the panel: waving beside each answer, thinking (with a hand-lettered "thinking..." whose dots pulse) while one is on its way, turning a screw with a screwdriver while a tool does its work (the server sends a "status" event when a tool call starts), and shrugging when a question is off topic or something goes wrong. The widget takes them as an `art` option, so the art stays in my blog and the repo stays MIT.
+On my site, the button is my sticker, and I drew a few doodles of myself for the panel: waving beside each answer, thinking (with a hand-lettered "thinking..." whose dots pulse) while one is on its way, turning a screw with a screwdriver while a tool does its work (the server sends a "status" event when a tool call starts), and shrugging when a question is off topic or something goes wrong. The widget takes them as an `art` option, so the art stays in my blog and the repo stays MIT. Without art, the panel shows plain "Thinking…" text.
 
-![My hand-drawn doodles for the chat panel: a stick figure waving, one with a hand on its chin under a hand-lettered "thinking...", and one shrugging](/content/images/building-an-ai-agent-that-answers-questions-about-my-website/agent-doodles.png)
+![My hand-drawn doodles for the chat panel: a stick figure waving, one with a hand on its chin under a hand-lettered "thinking...", and one shrugging](/content/images/building-an-ai-agent-for-my-website/agent-doodles.png)
 
 And because I couldn't help myself: once per visit, after 10 seconds on a page, the sticker wiggles and says "Psst… ask me about this site!" (Not after you've opened the panel, and not if your OS asks for reduced motion.)
 
@@ -591,18 +657,28 @@ So 1,000 answered questions a month should come to about a dollar (about $1.50 o
 
 ## Add it to your own site
 
-Here's the short path, if your site has an `llms.txt`. The [repo's README](https://github.com/reverentgeek/mongodb-site-agent) has every command.
+Here's the short path, if your site has an `llms.txt`. The [repo's README](https://github.com/reverentgeek/mongodb-site-agent) has the details.
 
-Create an Ephemeral cluster, clone the repo, and fill in `.env` (set `OWNER_NAME`, especially if you write in the first person). Fix your thin READMEs with `scripts/audit-repos.js`, create the indexes, and ingest, with a dry run first (`--dry-run --out chunks.json`) so you can read the chunks. Then claim the cluster within 48 hours, ask a question locally with `scripts/ask.js`, tune the cutoff with your own questions, and deploy the function (with its own least-privilege database user) and the widget. The tools are optional, and `scripts/ask.js --tools` tries both from the command line.
+1. **Create an Ephemeral cluster** with one `curl` request, and save the `connectionString` and `claimUrl`.
+2. **Clone the repo**, run `pnpm install`, copy `.env.example` to `.env`, and fill it in. Set `OWNER_NAME`, especially if you write in the first person.
+3. **Audit your GitHub repos** with `scripts/audit-repos.js` and fix the thin READMEs.
+4. **Create the indexes** with `pnpm run create-index`.
+5. **Ingest.** Do a dry run first (`--dry-run --out chunks.json`) and look at the chunks, then run it for real.
+6. **Claim the cluster** within 48 hours, add a payment method to its organization, and create a model API key for the Rerank API (note the endpoint listed with it).
+7. **Ask a question locally:** `node --env-file=.env scripts/ask.js "What is this site about?"`
+8. **Tune the cutoff** with your own test questions.
+9. **Create a database user for the function** with `readWrite` on the agent's database only.
+10. **Add the function and the widget** to your site, set the environment variables, and allow your deploy preview domain in Turnstile.
+11. **Turn on the tools, if you want them.** Add a hidden form for messages and send yourself a test, and for a quest, write your questions and create a discount code with a usage limit. `scripts/ask.js --tools` tries both from the command line.
 
 You'll need Node.js 24 or newer. I built and tested it in December 2026 with Node.js 24 and 26, MongoDB 8.0 on a free M0 cluster, the MongoDB Node.js driver 7.10, LangGraph.js 1.7 with its MongoDB checkpointer 1.5, and Claude Haiku 5.5.
 
 ## What's next: more tools, native `$rerank`, and real questions
 
-- **A sillier tool.** Now that the agent can do things, I want a "dad joke about this post" tool (I have [a few to spare](/dad-jokes/)), that writes a pun about the page you're on. Every great agent needs one tool that makes you groan.
+- **A sillier tool.** Now that the agent can do things, I want a "dad joke about this post" tool that writes a pun about the page you're on (I have [a few to spare](/dad-jokes/)). Every great agent needs one tool that makes you groan.
 - **Native `$rerank`** once free clusters run MongoDB 9.0, dropping an API key.
 - **Tuning with real questions** from the log, instead of my 40 made-up ones.
 
 If you add it to your site, I'd love to see it! Got ideas (better chunking, sites without `llms.txt`, another host)? Open an issue or a pull request on [the repo](https://github.com/reverentgeek/mongodb-site-agent).
 
-Now go click that sticker and ask it something. Something about me, please. 😉
+Now go click that sticker and ask it something. You'll probably find something useful, or at least amusing. 😉
