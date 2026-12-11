@@ -194,3 +194,18 @@ test( "terminal card smoke test", async () => {
 	assert.match( card, /╭─/ );
 	assert.match( card, /DAVID NEAL/ );
 } );
+
+// Patrol's copy-long check (50,000) is off in test:smoke; this is the site's own limit.
+// Patrol still fails a copy over 100,000 (copy-cut-off), where Claude Code's fetch stops reading.
+const COPY_LIMIT = 60000;
+
+test( `every Markdown copy is at most ${ COPY_LIMIT.toLocaleString( "en-US" ) } characters`, async () => {
+	const files = ( await readdir( distDir, { recursive: true } ) ).filter( file => file.endsWith( "index.md" ) );
+	assert.ok( files.length > 0, "the build should have Markdown copies" );
+	const long = [];
+	for ( const file of files ) {
+		const length = ( await readDistFile( file ) ).length;
+		if ( length > COPY_LIMIT ) long.push( `${ file } (${ length.toLocaleString( "en-US" ) })` );
+	}
+	assert.deepEqual( long, [], `Markdown copies over ${ COPY_LIMIT.toLocaleString( "en-US" ) } characters` );
+} );
