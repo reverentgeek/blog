@@ -33,6 +33,43 @@ const questions = [
 	{ question: "Lars Klint's book Automate Everything, Notice Nothing, which David illustrated, tells the story of six years of automating what?", choices: [ "A farm in rural Victoria", "A smart home in Seattle", "A craft brewery", "A data center" ], answer: 0 }
 ];
 
+// From The Illustrated Book of Dad Jokes, the ones on /dad-jokes/. An off-topic question
+// gets one, and so do "Tell me a joke" and a wrong quest answer: code picks it, no LLM call.
+const jokes = [
+	{ setup: "When does a joke become a dad joke?", punchline: "When it becomes apparent." },
+	{ setup: "I named my horse Mayo...", punchline: "because Mayo neighs." },
+	{ setup: "Did you hear about the pickle that won the county fair?", punchline: "It was kind of a big dill." },
+	{ setup: "Why wouldn't the leopard play hide-and-seek?", punchline: "Because he was always spotted." },
+	{ setup: "Where do ghosts go for vacation?", punchline: "The Dead Sea." },
+	{ setup: "What do dogs say before they eat?", punchline: "Bone appétit." },
+	{ setup: "Fish are smarter than you think.", punchline: "They spend most of their time in schools." },
+	{ setup: "What does a tick and the Eiffel Tower have in common?", punchline: "They are both Paris sites." },
+	{ setup: "Working on elevators isn't so bad...", punchline: "but it does have its ups and downs." },
+	{ setup: "Which vegetable do sailors dislike the most?", punchline: "Leeks." },
+	{ setup: "I love how the Earth rotates.", punchline: "It really makes my day." },
+	{ setup: "Did you hear about Humpty Dumpty's disappointing winter?", punchline: "A real shame after having such a great fall." }
+];
+
+// The replies code writes, with no LLM call. A list means "pick one at random".
+const replies = {
+	offTopic: [
+		"That one's outside my department. I only know David's posts, talks, and projects.",
+		"Hmm, I've read everything on this site, and that's not in there.",
+		"That's above my pay grade. (I don't get paid.)",
+		"Great question! Wrong website, though."
+	],
+	offTopicJokeIntro: [ "But since you came all this way, here's a random dad joke from David's book:", "I can't help with that one, but I can offer you a dad joke:" ],
+	help: "Try asking about a post, a talk, or one of David's projects.",
+	greeting: [ "Hi there! I've read everything on David's site, so ask away.", "Hello! I know David's posts, talks, and projects better than he does. (Don't tell him.)" ],
+	thanks: [ "You're welcome!", "Anytime! I'm here all week. (Literally. I never leave.)", "Happy to help! 😄" ],
+	jokes,
+	jokeIntro: [ "Here's one from David's book:", "Okay, here's a favorite:", "You asked for it:" ],
+	consolation: "Here's a dad joke to soften the blow:",
+	jokesUrl: "https://reverentgeek.com/dad-jokes/",
+	jokesLink: "See it drawn, along with a few more",
+	dailyLimit: "I've answered so many questions today that I need a nap. Come back tomorrow?"
+};
+
 const handler = createAskHandler( {
 	db: mongo.db( process.env.MONGODB_DB ),
 	anthropic: new Anthropic(),
@@ -49,6 +86,7 @@ const handler = createAskHandler( {
 				questions,
 				code: process.env.AVATAR_QUEST_CODE,
 				reward: "50% off a hand-drawn avatar",
+				cheer: "All 3 right! You know this site better than I do. 🎉",
 				howToUse: "Enter it at checkout when you [order an avatar](https://reverentgeek.com/avatars/#order)."
 			}
 			: undefined,
@@ -56,7 +94,8 @@ const handler = createAskHandler( {
 		// hidden form on the review thanks page), which emails it to me
 		// No siteUrl: it posts to the site the request came to, so deploy previews work too
 		message: { deliver: netlifyFormDelivery( { path: "/leave-a-review/thanks/", subject: "RG Site Agent Message" } ) }
-	}
+	},
+	replies
 } );
 
 export default ( request, context ) => handler( request, { ip: context.ip } );

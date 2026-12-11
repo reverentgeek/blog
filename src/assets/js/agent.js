@@ -35,6 +35,8 @@ if ( launcher ) {
 			"What are David's favorite projects?",
 			"Can I play the avatar quest?"
 		],
-		art: { ok, shrug, thinking, thinkingDots, thinkingText, working }
+		art: { ok, shrug, thinking, thinkingDots, thinkingText, working },
+		// Netlify's per-minute limit (the function's own daily limit has its own message)
+		errors: { 429: "Whoa, that's a lot of questions at once! Give me a minute to catch my breath." }
 	} );
 }
