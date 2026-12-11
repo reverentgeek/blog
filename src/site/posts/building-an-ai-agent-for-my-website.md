@@ -552,7 +552,7 @@ const replies = { offTopic: [ /* ... */ ], jokes: [ /* { setup, punchline } */ ]
 const handler = createAskHandler( {
   db: mongo.db( process.env.MONGODB_DB ),
   anthropic: new Anthropic(),
-  site: { siteName: "ReverentGeek", siteUrl: "https://reverentgeek.com", owner: "David Neal" },
+  site: { siteName: "ReverentGeek", siteUrl: "https://reverentgeek.com", owner: "David Neal", assistantName: "DoodleBot" },
   turnstileSecret: process.env.TURNSTILE_SECRET ?? "",
   ipSalt: process.env.IP_HASH_SALT ?? "",
   enabled: process.env.AGENT_ENABLED === "true",
@@ -588,7 +588,7 @@ export const config = {
 The site installs the agent from GitHub, pinned to the release this post was written with (check the [releases](https://github.com/reverentgeek/mongodb-site-agent/tags) for newer ones):
 
 ```sh
-pnpm add github:reverentgeek/mongodb-site-agent#v0.5.0
+pnpm add github:reverentgeek/mongodb-site-agent#v0.5.1
 ```
 
 Of those connection options, the one that really matters is `serverSelectionTimeoutMS`, and there's a story behind it.
@@ -636,7 +636,7 @@ const agent = createSiteAgent( {
 launcher.addEventListener( "click", agent.toggle );
 ```
 
-On my site, the button is my sticker, and I drew a few doodles of myself for the panel: waving beside each answer, thinking (with a hand-lettered "thinking..." whose dots pulse) while one is on its way, turning a screw with a screwdriver while a tool does its work (the server sends a "status" event when a tool call starts), and shrugging when a question is off topic or something goes wrong. The widget takes them as an `art` option, so the art stays in my blog and the repo stays MIT. Without art, the panel shows plain "Thinking…" text.
+On my site, the button is my sticker, and the agent is named DoodleBot, after the doodles of myself I drew for the panel: waving beside each answer, thinking (with a hand-lettered "thinking..." whose dots pulse) while one is on its way, turning a screw with a screwdriver while a tool does its work (the server sends a "status" event when a tool call starts), and shrugging when a question is off topic or something goes wrong. The widget takes them as an `art` option, so the art stays in my blog and the repo stays MIT. Without art, the panel shows plain "Thinking…" text.
 
 ![My hand-drawn doodles for the chat panel: a stick figure waving, one with a hand on its chin under a hand-lettered "thinking...", and one shrugging](/content/images/building-an-ai-agent-for-my-website/agent-doodles.png)
 
