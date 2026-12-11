@@ -23,7 +23,7 @@ It runs on a free MongoDB Atlas cluster for about a dollar per 1,000 answered qu
 
 ![Clicking the sticker opens the Ask about this site panel. Picking the suggested question "What is SiteSquatch?" shows a thinking doodle, then the answer streams in, followed by a list of source links](/content/images/building-an-ai-agent-for-my-website/site-agent-in-action.gif)
 
-Go ahead, try it! Ask it who I am, or what my favorite projects are. Ask it the capital of Peru, too. It'll politely tell you that's not its department, without ever calling the LLM. Then ask it to send me a message, or play the avatar quest and get all three questions right for the discount code 😄
+Go ahead, try it! Ask it who I am, or what my favorite projects are. Ask it the capital of Peru, too. It'll politely tell you that's not its department (and throw in one of my dad jokes), without ever calling the LLM. Then ask it to send me a message, or play the avatar quest and get all three questions right for the discount code 😄
 
 Lately, I've been learning a lot about building AI agents: RAG, agent memory, vector search, reranking, LangGraph.js, and the rest of the alphabet soup that comes with them. This project is where I put all of it to work. The whole thing is open source: [mongodb-site-agent](https://github.com/reverentgeek/mongodb-site-agent) on GitHub, MIT licensed.
 
@@ -252,7 +252,7 @@ The heart of the agent is `createAskHandler()`. It returns a web-standard `(Requ
 1. Checks the guards: the kill switch, the question's length, the Turnstile token, and a daily limit per visitor.
 2. Loads the conversation from MongoDB, so a follow-up like "How do I run it?" works (more on that in Step 5).
 3. Searches for 20 candidate chunks, reranks them, and keeps the best 8 that score at least 0.55.
-4. If nothing clears the cutoff, it sends a canned "I can only answer questions about..." reply, with no LLM call.
+4. If nothing clears the cutoff, it sends a canned reply (with a dad joke), with no LLM call.
 5. Otherwise, it streams Claude's answer back as newline-delimited JSON: the text, then the sources the answer links to.
 6. Logs the question, its top score, the timing, and token usage.
 
@@ -352,6 +352,24 @@ The line about `<context>` matters more than it looks. The chunks include README
 When I asked a mixed question (an on-topic question plus a request for a haiku), it answered the on-topic half and politely declined the poem. 😄
 
 > **Note:** Haiku 5.5 has no server-side refusal fallback. If the model refuses, you get an empty answer unless you check `stop_reason === "refusal"` yourself. The handler checks and sends a short "Sorry, I can't help with that one" instead.
+
+### Off topic? Have a dad joke
+
+My first canned reply was correct and completely boring: "I can only answer questions about David Neal's website, writing, talks and GitHub projects..." So now the replies that code writes take a `replies` option, where each line can be a list to pick from at random, and an optional list of jokes. I gave it the 12 jokes from my [Dad Jokes](/dad-jokes/) page. Ask it the capital of Peru, and you might get:
+
+> Great question! Wrong website, though.
+>
+> But since you came all this way, here's a random dad joke from David's book:
+>
+> *Did you hear about Humpty Dumpty's disappointing winter?* **A real shame after having such a great fall.**
+>
+> [See it drawn, along with a few more](/dad-jokes/)
+>
+> Try asking about a post, a talk, or one of David's projects. You can also ask me to send David Neal a message or play the avatar quest.
+
+It still costs nothing: code picks the line and the joke, with no LLM call. Code also answers small talk now. Before, "hi" and "Thanks!" each cost an LLM call, and "Thanks!" came back with links to three random posts. Now a whole message that's a greeting, a thank-you, or "Tell me a joke" gets a reply from code, with no search at all. ("Hi, do you draw dogs?" is a question, so it's still searched for.) A wrong quest answer gets a consolation joke, too.
+
+One snag: Netlify's per-minute rate limit and the function's daily limit both answer with a 429, and the widget picked its message by status. A funny "Come back tomorrow?" would have told someone to wait a day when a minute would do. Now the daily limit's error carries a `code`, and the widget checks that first.
 
 ### Conversation history stays on the server
 
@@ -528,6 +546,9 @@ const mongo = new MongoClient( process.env.MONGODB_URI, {
 // The avatar quest's questions, in the format from Step 5
 const questions = [ /* your questions here */ ];
 
+// The canned replies and dad jokes, from Step 3 (a list means "pick one at random")
+const replies = { offTopic: [ /* ... */ ], jokes: [ /* { setup, punchline } */ ] /* ... */ };
+
 const handler = createAskHandler( {
   db: mongo.db( process.env.MONGODB_DB ),
   anthropic: new Anthropic(),
@@ -546,12 +567,14 @@ const handler = createAskHandler( {
         questions,
         code: process.env.AVATAR_QUEST_CODE,
         reward: "50% off a hand-drawn avatar",
+        cheer: "All 3 right! You know this site better than I do. 🎉",
         howToUse: "Enter it at checkout when you [order an avatar](https://reverentgeek.com/avatars/#order)."
       }
       : undefined,
     // Posts to the hidden form on my review "thanks" page
     message: { deliver: netlifyFormDelivery( { path: "/leave-a-review/thanks/", subject: "RG Site Agent Message" } ) }
-  }
+  },
+  replies
 } );
 
 export default ( request, context ) => handler( request, { ip: context.ip } );
@@ -562,10 +585,10 @@ export const config = {
 };
 ```
 
-The site installs the agent from GitHub, pinned to a release tag:
+The site installs the agent from GitHub, pinned to the release this post was written with (check the [releases](https://github.com/reverentgeek/mongodb-site-agent/tags) for newer ones):
 
 ```sh
-pnpm add github:reverentgeek/mongodb-site-agent#v0.4.7
+pnpm add github:reverentgeek/mongodb-site-agent#v0.5.0
 ```
 
 Of those connection options, the one that really matters is `serverSelectionTimeoutMS`, and there's a story behind it.
@@ -650,7 +673,7 @@ pnpm run eval -- --api --hybrid   # does each keyword question find its one righ
 | One answer from Haiku 5.5 | ~$0.001 | Five test answers: $0.0046, at $0.10 / $0.50 per million input / output tokens |
 | An off-topic question | ~$0 | Stopped at the score gate |
 | A tool call | ~$0.001 | About the same as an answer |
-| A quest answer, or "yes" to a message | $0 | Handled by code |
+| A quest answer, "yes" to a message, small talk, or a joke | $0 | Handled by code |
 | Atlas | $0 | A claimed Ephemeral cluster (M0), with a payment method on file |
 
 So 1,000 answered questions a month should come to about a dollar (about $1.50 once the free rerank tokens run out). Answers took 1.7 to 3.9 seconds end to end locally, about 5 seconds in the browser on the first deploy preview (Turnstile included), and the function averaged about 2.7 seconds on the live site's first day.
@@ -675,7 +698,7 @@ You'll need Node.js 24 or newer. I built and tested it in December 2026 with Nod
 
 ## What's next: more tools, native `$rerank`, and real questions
 
-- **A sillier tool.** Now that the agent can do things, I want a "dad joke about this post" tool that writes a pun about the page you're on (I have [a few to spare](/dad-jokes/)). Every great agent needs one tool that makes you groan.
+- **A sillier tool.** The agent already tells my [dad jokes](/dad-jokes/). Next, I want a "dad joke about this post" tool that writes a brand-new pun about the page you're on. Every great agent needs one tool that makes you groan.
 - **Native `$rerank`** once free clusters run MongoDB 9.0, dropping an API key.
 - **Tuning with real questions** from the log, instead of my 40 made-up ones.
 
