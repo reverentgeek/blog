@@ -1,7 +1,7 @@
 ---
 id: 8590d880f41c11f181c50df0abe7c368
 title: "Building an AI Agent for My Website with MongoDB, LangGraph.js, and Claude"
-feature_image: /content/images/building-an-ai-agent-for-my-website/agent-doodles.png
+feature_image: /content/images/building-an-ai-agent-for-my-website/building-an-ai-agent-for-my-website.png
 description: "There's a new sticker in the corner of my site. Ask it anything about my posts, talks, and GitHub projects, send me a message, or play a quiz for a discount on a hand-drawn avatar. Here's how I built it with MongoDB Atlas, LangGraph.js, and Claude, what it costs, and how to add one to your own site."
 meta_description: "How to build an open-source AI agent for a website with MongoDB Atlas automated embedding, hybrid search, reranking, LangGraph.js memory and tools with a MongoDB checkpointer, Claude Haiku 5.5, and a Netlify Function, including cost, tuning, and lessons learned."
 date: 2026-12-11
