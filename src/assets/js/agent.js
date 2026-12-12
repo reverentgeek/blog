@@ -1,5 +1,5 @@
 // The "Ask about this site" chat panel, from mongodb-site-agent's widget. index.js loads
-// this file (and agent.css, which esbuild writes next to it from the imports below) on the
+// this file (and agent.css, which esbuild writes next to it from the import below) on the
 // first click of the sticker button, then calls window.siteAgent.open(). The panel talks
 // to /api/ask (netlify/functions/ask.js).
 //
@@ -11,7 +11,6 @@
 
 import { createSiteAgent } from "mongodb-site-agent/widget";
 import "mongodb-site-agent/widget/agent.css";
-import "../css/agent-panel.css";
 import ok from "./agent-art/ok.svg";
 import shrug from "./agent-art/shrug.svg";
 import thinking from "./agent-art/thinking.svg";
