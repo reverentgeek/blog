@@ -83,7 +83,7 @@
   @if(page.url === '/')
   {{{ jsonLdWebSite({ site, image: personImage }) }}}
   @else
-  {{{ jsonLdProfilePage({ site, image: personImage, pageUrl: site.url + page.url, dateModified: htmlDateString(date) }) }}}
+  {{{ jsonLdProfilePage({ site, image: personImage, pageUrl: site.url + page.url, dateModified: dateToRfc3339(date) }) }}}
   @end
   </script>
   @end

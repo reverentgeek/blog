@@ -60,6 +60,8 @@ test( "home page and /about/ describe David as one schema.org Person", async () 
 	assert.match( person.image, /^https:\/\/reverentgeek\.com\/img\// );
 
 	assert.equal( about["@type"], "ProfilePage" );
+	// Google rejects a date-only dateModified on a ProfilePage: it wants a time and a timezone.
+	assert.match( about.dateModified, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/ );
 	assert.equal( about.mainEntity["@id"], person["@id"] );
 	assert.equal( post.author["@id"], person["@id"] );
 } );
