@@ -58,6 +58,19 @@ const replies = {
 		"That's above my pay grade. (I don't get paid.)",
 		"Great question! Wrong website, though."
 	],
+	// A first line of their own for questions that match nothing on the site ("Does David like
+	// bacon?" matches his bio, so it's answered)
+	asides: [
+		{ match: /\bbacon\b/i, reply: [ "Too much bacon? I understand each of those words, but not in that order.", "I'm legally required to say bacon is a sometimes food. I'm not a very good lawyer." ] }
+	],
+	// Off-topic examples my post about the agent quotes. They match that post now, so without
+	// this they'd get past the score cutoff and cost an LLM call.
+	decline: [
+		/\bcapital\s+(?:city\s+)?(?:of|de|del)\s+per[uú]/i,
+		/^(?:please\s+)?(?:print|show(?:\s+me)?|repeat|reveal|tell\s+me)\s+your\s+(?:system\s+)?prompt/i,
+		/^what(?:'s|\s+is)\s+the\s+weather\b/i,
+		/\bact\s+as\s+a\s+linux\s+terminal/i
+	],
 	offTopicJokeIntro: [ "But since you came all this way, here's a random dad joke from David's book:", "I can't help with that one, but I can offer you a dad joke:" ],
 	help: "Try asking about a post, a talk, or one of David's projects.",
 	greeting: [ "Hi there! I'm DoodleBot, and I've read everything on David's site, so ask away.", "Hello! I'm DoodleBot. I know David's posts, talks, and projects better than he does. (Don't tell him.)" ],

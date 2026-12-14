@@ -183,7 +183,6 @@ settings:
 
 overrides:
   katex@>=0.11.0 <0.18.2: ^0.18.2
-  mongodb@<7.8.0: ^7.10.0
 
 importers:
 
@@ -202,8 +201,8 @@ importers:
         specifier: 7.10.0
         version: 7.10.0
       mongodb-site-agent:
-        specifier: github:reverentgeek/mongodb-site-agent#v0.5.2
-        version: https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/4256032460ed44aecc790b1e4c3f6b8c3c8092d5(@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.4(@opentelemetry/api@1.10.0)(ws@8.23.2)))(@opentelemetry/api@1.10.0)(ws@8.23.2)(zod@4.6.7)
+        specifier: github:reverentgeek/mongodb-site-agent#v0.6.0
+        version: https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/1f1ec247285e85324371a2def25de3c6aab25be2(@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.4(@opentelemetry/api@1.10.0)(ws@8.23.2)))(@opentelemetry/api@1.10.0)(ws@8.23.2)(zod@4.6.7)
       postcss:
         specifier: ^8.5.35
         version: 8.5.35
@@ -265,15 +264,6 @@ packages:
   '@alloc/quick-lru@5.3.0':
     resolution: {integrity: sha512-U4+70Pc5ZS9osnCBCE5Jha/ciHM+Yp+CNMNC/7HvYbNRk1Ldd+f7qO65W5qfhu/TCv+/ozljlXXe9Nj8419DMA==}
     engines: {node: '>=10'}
-
-  '@anthropic-ai/sdk@1.18.0':
-    resolution: {integrity: sha512-cnCZvaAgQy/Z4TPemno9sLqdt0MN9BEdEUx53ULrerYNpqtIWjGe+32f772zL+hJryxV18T4eK8MFXHc5qqNeQ==}
-    hasBin: true
-    peerDependencies:
-      zod: ^3.25.0 || ^4.0.0
-    peerDependenciesMeta:
-      zod:
-        optional: true
 
   '@anthropic-ai/sdk@1.20.0':
     resolution: {integrity: sha512-+PVwSJ2XXWG53wqqq0Wqr2s45t3Pk3vqAFvHLuAEJbjyw0kCZwwJcvBZZ8QGRUWv+5D2yn3T9N2rCUBTnoWESA==}
@@ -1019,9 +1009,9 @@ packages:
     resolution: {integrity: sha512-q2uxvUAa0jI/P7keD2jD+3862D34hQJca4nSYT2/hlobNsp9aW3yGsqhYUCq8QjmbVN1bwrb89JZOsXOMNh7og==}
     engines: {node: '>=20'}
 
-  '@langchain/langgraph-checkpoint-mongodb@1.5.2':
-    resolution: {integrity: sha512-ZN7zKerS0f45Uxii327Xt3AlYrpnM/1pNbvGOQbldedpyc6tvXlOrBvFmpR7ne9hOkfvt/uJ1axxk1xU1l00Mw==}
-    engines: {node: '>=18'}
+  '@langchain/langgraph-checkpoint-mongodb@2.0.0':
+    resolution: {integrity: sha512-MmKsyH1/LEYF9o56/i/gAZdDslRJ/jlhkAy/AtjnexhGv+JTmne6qJ/q+mk2vWtRtEPHeAzsYwCshIrwMqVwKg==}
+    engines: {node: '>=20.19.0'}
     peerDependencies:
       '@langchain/core': ^1.1.44
       '@langchain/langgraph-checkpoint': ^1.2.0
@@ -2014,9 +2004,9 @@ packages:
     resolution: {integrity: sha512-5I/pX3C2gPEz1EDdYMdZwBx1b/jE/f+J+KItSUJ02uQZ66bbe7kHKjv2uqCHJWaMCagem3dyfWqoAcv+XYZ6aw==}
     engines: {node: '>=20.19.0'}
 
-  mongodb-site-agent@https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/4256032460ed44aecc790b1e4c3f6b8c3c8092d5:
-    resolution: {gitHosted: true, integrity: sha512-U994j+5R7xrVHCK8/3O5lhYcIqDfloWxfKVwW0FQItLEYnqDfprL19NENO1AQDqI6MofLKymqzauiz8Fi2hhMw==, tarball: https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/4256032460ed44aecc790b1e4c3f6b8c3c8092d5}
-    version: 0.5.2
+  mongodb-site-agent@https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/1f1ec247285e85324371a2def25de3c6aab25be2:
+    resolution: {gitHosted: true, integrity: sha512-adMBgXhVso6/kWOY4Yzu8ecncwEx17x5WfQhJ78iEFYzH56ROHTECcN1CaIQdOISpfqlWUQSZVpytOulCEikMg==, tarball: https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/1f1ec247285e85324371a2def25de3c6aab25be2}
+    version: 0.6.0
     engines: {node: '>=24'}
 
   mongodb@7.10.0:
@@ -2541,14 +2531,6 @@ packages:
 snapshots:
 
   '@alloc/quick-lru@5.3.0': {}
-
-  '@anthropic-ai/sdk@1.18.0(zod@4.6.7)':
-    dependencies:
-      '@opentelemetry/api': 1.10.0
-      json-schema-to-ts: 3.1.1
-      standardwebhooks: 1.3.0
-    optionalDependencies:
-      zod: 4.6.7
 
   '@anthropic-ai/sdk@1.20.0(zod@4.6.7)':
     dependencies:
@@ -3250,7 +3232,7 @@ snapshots:
       - openai
       - ws
 
-  '@langchain/langgraph-checkpoint-mongodb@1.5.2(@langchain/core@1.5.4(@opentelemetry/api@1.10.0)(ws@8.23.2))(@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.4(@opentelemetry/api@1.10.0)(ws@8.23.2)))':
+  '@langchain/langgraph-checkpoint-mongodb@2.0.0(@langchain/core@1.5.4(@opentelemetry/api@1.10.0)(ws@8.23.2))(@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.4(@opentelemetry/api@1.10.0)(ws@8.23.2)))':
     dependencies:
       '@langchain/core': 1.5.4(@opentelemetry/api@1.10.0)(ws@8.23.2)
       '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.4(@opentelemetry/api@1.10.0)(ws@8.23.2))
@@ -4329,12 +4311,12 @@ snapshots:
       '@types/whatwg-url': 13.0.0
       whatwg-url: 15.1.0
 
-  mongodb-site-agent@https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/4256032460ed44aecc790b1e4c3f6b8c3c8092d5(@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.4(@opentelemetry/api@1.10.0)(ws@8.23.2)))(@opentelemetry/api@1.10.0)(ws@8.23.2)(zod@4.6.7):
+  mongodb-site-agent@https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/1f1ec247285e85324371a2def25de3c6aab25be2(@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.4(@opentelemetry/api@1.10.0)(ws@8.23.2)))(@opentelemetry/api@1.10.0)(ws@8.23.2)(zod@4.6.7):
     dependencies:
-      '@anthropic-ai/sdk': 1.18.0(zod@4.6.7)
+      '@anthropic-ai/sdk': 1.20.0(zod@4.6.7)
       '@langchain/core': 1.5.4(@opentelemetry/api@1.10.0)(ws@8.23.2)
       '@langchain/langgraph': 1.8.0(@langchain/core@1.5.4(@opentelemetry/api@1.10.0)(ws@8.23.2))(zod@4.6.7)
-      '@langchain/langgraph-checkpoint-mongodb': 1.5.2(@langchain/core@1.5.4(@opentelemetry/api@1.10.0)(ws@8.23.2))(@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.4(@opentelemetry/api@1.10.0)(ws@8.23.2)))
+      '@langchain/langgraph-checkpoint-mongodb': 2.0.0(@langchain/core@1.5.4(@opentelemetry/api@1.10.0)(ws@8.23.2))(@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.4(@opentelemetry/api@1.10.0)(ws@8.23.2)))
       mongodb: 7.10.0
     transitivePeerDependencies:
       - '@aws-sdk/credential-providers'

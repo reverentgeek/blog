@@ -588,7 +588,7 @@ export const config = {
 The site installs the agent from GitHub, pinned to the release this post was written with (check the [releases](https://github.com/reverentgeek/mongodb-site-agent/tags) for newer ones):
 
 ```sh
-pnpm add github:reverentgeek/mongodb-site-agent#v0.5.2
+pnpm add github:reverentgeek/mongodb-site-agent#v0.6.0
 ```
 
 Of those connection options, the one that really matters is `serverSelectionTimeoutMS`, and there's a story behind it.
@@ -663,6 +663,8 @@ pnpm run eval -- --api --hybrid   # does each keyword question find its one righ
 ```
 
 ## What it costs
+
+Here's what it costs to run DoodleBot:
 
 | Item | Cost | Basis |
 | --- | --- | --- |
