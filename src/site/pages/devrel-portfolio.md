@@ -11,6 +11,7 @@ The following links are highlights from content, talks, projects, interviews, an
 
 ## Videos
 
+* [How to Build a Full-Stack AI Agent from Scratch (Complete MERN Stack Tutorial)](https://www.youtube.com/watch?v=3DCzChGCUoc) (MongoDB for Developers)
 * [What's New in MongoDB 9.0?](https://www.youtube.com/watch?v=b4vbVJDOo28) (MongoDB for Developers)
 * [Get Your Free MongoDB Atlas Cluster and Connect with Compass in 12 Minutes!](https://www.youtube.com/watch?v=8uAIQi_8LIg) (MongoDB for Developers)
 
