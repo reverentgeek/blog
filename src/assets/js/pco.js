@@ -52,6 +52,11 @@ function isComment( sectionType ) {
 	return sectionType.startsWith( "comment" );
 }
 
+// {section: Verse 1} names the section that follows it, like a {comment: ...} heading.
+function isSectionLabel( sectionType ) {
+	return sectionType === "section";
+}
+
 function isFooter( sectionType ) {
 	return sectionType === "footer";
 }
@@ -111,6 +116,7 @@ export function parse( chordProText ) {
 					openSection( section.text || SECTION_STARTS[section.type], true );
 					break;
 				case isComment( section.type ):
+				case isSectionLabel( section.type ):
 					openSection( section.text, false );
 					break;
 				default:

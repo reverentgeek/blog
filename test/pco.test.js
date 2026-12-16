@@ -60,3 +60,23 @@ test( "a section moved to a new page counts toward that page", () => {
 test( "a long first section doesn't start with a page break", () => {
 	assert.ok( !renderChartForPlanningCenter( song( 30 ) ).startsWith( "PAGE_BREAK" ) );
 } );
+
+test( "section directives start named sections", () => {
+	const parsed = parse( [
+		"{title: O Holy Night}",
+		"{key: F}",
+		"{section: Verse 1}",
+		"",
+		"[F]O holy night the [Bb]stars are brightly [F]shining",
+		"",
+		"{section: Chorus}",
+		"",
+		"[Dm]Fall on your [Am]knees"
+	].join( "\n" ) );
+
+	assert.equal( parsed.key, "F" );
+	assert.deepEqual( parsed.sections.map( section => [ section.name, section.lines ] ), [
+		[ "Verse 1", [ "[F]O holy night the [Bb]stars are brightly [F]shining" ] ],
+		[ "Chorus", [ "[Dm]Fall on your [Am]knees" ] ]
+	] );
+} );
