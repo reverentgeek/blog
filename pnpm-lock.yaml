@@ -198,11 +198,11 @@ importers:
         specifier: ^0.28.2
         version: 0.28.2
       mongodb:
-        specifier: 7.10.0
-        version: 7.10.0
+        specifier: ^7.10.1
+        version: 7.10.1
       mongodb-site-agent:
         specifier: github:reverentgeek/mongodb-site-agent#v0.7.0
-        version: https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/c28ce34e5916c2b846382a9f2fd3f9908f764259(@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.2)))(@opentelemetry/api@1.10.0)(ws@8.23.2)(zod@4.6.7)
+        version: https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/c28ce34e5916c2b846382a9f2fd3f9908f764259(@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.3)))(@opentelemetry/api@1.10.0)(ws@8.23.3)(zod@4.6.7)
       postcss:
         specifier: ^8.5.35
         version: 8.5.35
@@ -274,8 +274,8 @@ packages:
       zod:
         optional: true
 
-  '@babel/runtime@7.29.19':
-    resolution: {integrity: sha512-+JezpAGYSxs8/Yd+4fNxF/LkLzqd/YXn6RGpTsU4peX1EhXkUUYJ/A4fgEDh74BRCaznV/1jaN7ovUS+xN/Hbg==}
+  '@babel/runtime@7.29.20':
+    resolution: {integrity: sha512-Q7uQeXR2XfuvErVZpkPQR71QDIuQ7jNCDgERD8JWLWyREcNj3MGHnt8DMstJPlCnwx5SwNcDsg7ZB/5GqcW+LQ==}
     engines: {node: '>=6.9.0'}
 
   '@borewit/text-codec@0.2.3':
@@ -1123,12 +1123,12 @@ packages:
     resolution: {integrity: sha512-PdzDS/iXrRlY3eWTL8hKcqEioYZ9RCcn0IGf8BjrLvc+YWa/hNjOrE/5Sl2Ai6mOFePuDgC2y4zF0I6GUwfVUQ==}
     engines: {node: '>=22'}
 
-  brace-expansion@5.1.4:
-    resolution: {integrity: sha512-67xbBmHsLUybwUsV3GakzDq/IcaE7bdwqj3BVasf47RkxthHS8jWUTDVydoODGiIUJbsgqDlII9SAIA83YlfHQ==}
+  brace-expansion@5.1.5:
+    resolution: {integrity: sha512-+yXzsV+RwvCAGqV8W0WILg2cuoFtwpbbgup8JMlffopXf4sr/IJIewUK3tzaoO7oapMGKT4OEBFOh6bvxIy3rA==}
     engines: {node: 20 || >=22}
 
-  bson@7.3.4:
-    resolution: {integrity: sha512-eb33j2Ha6xgygjJ8bhI3sYaI9cLAbSaopZLRJQ5/rxk32XyBSoVVcbeHIzVGJx1SyQpyyoElkoEZgQrg+RVVoA==}
+  bson@7.4.0:
+    resolution: {integrity: sha512-zFNJ0eg6BmjzPzZRrwJzh67B9BIRQglcfD9TLJen6hazs2OCBo8xzpRXhcAVhJF/L+7zUlyTgceVBszLqwiHOg==}
     engines: {node: '>=20.19.0'}
 
   buffer@6.0.3:
@@ -1485,8 +1485,8 @@ packages:
   is-alphanumerical@2.0.1:
     resolution: {integrity: sha512-hmbYhX/9MUMF5uh7tOXyK/n0ZvWpad5caBA17GsC6vyuCqaWliRG5K1qS9inmUhEMaOBIW7/whAnSwveW/LtZw==}
 
-  is-core-module@2.18.0:
-    resolution: {integrity: sha512-qyax9fgaKOEC4qK8WZn7Q4IcoZC9RC1O1fFxRcRTq/oMMkWT/uXpqpXa12kzWR409zAt1drYN9N9BO26UmBCmw==}
+  is-core-module@2.19.0:
+    resolution: {integrity: sha512-9RFA8t3DI4yJRmG7MC+rbUmT7pRwW+YdIUdHqSmXgsjNdFNRqqWmlZm8iVxqL6SvuGXFK+MUhGZVPa68KUbZHw==}
     engines: {node: '>= 0.4'}
 
   is-decimal@2.0.1:
@@ -1577,8 +1577,8 @@ packages:
   keyv@5.6.0:
     resolution: {integrity: sha512-CYDD3SOtsHtyXeEORYRx2qBtpDJFjRTGXUtmNEMGyzYOKj1TE3tycdlho7kA1Ufx9OYWZzg52QFBGALTirzDSw==}
 
-  langsmith@0.14.6:
-    resolution: {integrity: sha512-vlYnp0jO4Y2nprLEw7tCDmrChOGkQm26F+DZAQsA9r8oMyCv+axg8QPVph6bVyK6E+A9vWB8y1DTf4fNUMJWdg==}
+  langsmith@0.15.0:
+    resolution: {integrity: sha512-JtSvEKsrDnIQiqEMc566tOD5kJay4bOm6OAFPLGdVCLCqmjLa8DU/x5MtAD2Pmv1nGHsC6pXtqDwWsHgfVBcNQ==}
     peerDependencies:
       '@modelcontextprotocol/sdk': '*'
       '@opentelemetry/api': '*'
@@ -1834,8 +1834,8 @@ packages:
     version: 0.7.0
     engines: {node: '>=24'}
 
-  mongodb@7.10.0:
-    resolution: {integrity: sha512-BQuCo2KC+3iqWKYDJNMX3m/v5brHryW8HFzNLhZ0JVhfAxmAYd9n7bnFrbUj01vhQB6jc3EibillgxioT9ruxw==}
+  mongodb@7.10.1:
+    resolution: {integrity: sha512-U6YbQgk4cW3Rj0JfCK/aIqIYeJiQufvj4IsLPrNY4jNyBCbxkSkkiv+Jy5sEY6lx1iWSgKAbr2yS2EL1gTWOPg==}
     engines: {node: '>=20.19.0'}
     peerDependencies:
       '@aws-sdk/credential-providers': ^3.806.0
@@ -2072,8 +2072,8 @@ packages:
   safer-buffer@2.1.2:
     resolution: {integrity: sha512-YZo3K82SD7Riyi0E1EQPojLz7kpepnSQI9IyPbHHg1XXXevb5dJI7tpyN2ADxGcQbHG7vcyRHk0cbwqcQriUtg==}
 
-  sax@1.6.1:
-    resolution: {integrity: sha512-42tBVwLWnaQvW5zc4HbZrTuWccECCZfBi92FDuwtqxasH+JbPB3/FOKb1m222K42R4WxuxzzMsTswfzgtSu64Q==}
+  sax@1.6.2:
+    resolution: {integrity: sha512-LsruXmwJLcJOFrllGfJTKFz77aqsretbvwhNhEW3Pk9t4M5WNiwT8wdxoHBnupsMVIw8LSGd/ZoXsWHo12YTew==}
     engines: {node: '>=11.0.0'}
 
   semver@7.8.6:
@@ -2194,11 +2194,11 @@ packages:
   tinygradient@1.1.5:
     resolution: {integrity: sha512-8nIfc2vgQ4TeLnk2lFj4tRLvvJwEfQuabdsmvDdQPT0xlk9TaNtpGd6nNRxXoK6vQhN6RSzj+Cnp5tTQmpxmbw==}
 
-  tldts-core@7.6.8:
-    resolution: {integrity: sha512-CChhaCa8RBvOIB7nSEntIWHyh9OBUr0ZrrBEDRhBf8BqCeXqzZcDQMEArtwdMRPrgWNXNMburI7RbkPnrcaKQg==}
+  tldts-core@7.6.9:
+    resolution: {integrity: sha512-Zg/E+Ea4gdr/IyTKRb6oZIR5e5DmtHZxwaYZTd1reO0zF68TgmFBbBlVmmewzmT+qpFZ9U9jKKR/eLlThcBhjQ==}
 
-  tldts-icann@7.6.8:
-    resolution: {integrity: sha512-e2DkJSXJWTry2jGk1aG6bKMMxsIjB4MwA7pbGNN4nR/SVOO/8G7XJi2FYEOKL7OWgKeqmNgbcICCNmcf8ylcXQ==}
+  tldts-icann@7.6.9:
+    resolution: {integrity: sha512-any4QPvwbloiDsIHbnDmau0R7fUgBlgVAUFoLKLc1ogNYZmQgt1+B3HaxhS4S2nHUh2qzZU8fK2Zf39N5+l2uA==}
 
   token-types@6.2.0:
     resolution: {integrity: sha512-s9euYHM//T3loJtbNUYdbAzsMlvKBeRS+XCLFy+UGosMQH19Hwjap5k19i4PPAEJJBsVIpMpVTxl4fIqCuNfUg==}
@@ -2280,8 +2280,8 @@ packages:
     resolution: {integrity: sha512-42AtmgqjV+X1VpdOfyTGOYRi0/zsoLqtXQckTmqTeybT+BDIbM/Guxo7x3pE2vtpr1ok6xRqM9OpBe+Jyoqyww==}
     engines: {node: '>=18'}
 
-  ws@8.23.2:
-    resolution: {integrity: sha512-k8Zc7HsqpROHbKpQHKLrwhmxCjtQjinQaM0+9KTmMvwl+kKvLKS3DZWvJYcBVcc1bRX0lo9T0zgVwmmclQ9V7g==}
+  ws@8.23.3:
+    resolution: {integrity: sha512-ezVYJPCegmCKBHT601xMRCmEkPIfkpOPwDjbAtrqG2JTYl5BlJgC5EUDoHRCq81oSMoqA0Tr0S4pns1xtL+PSg==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -2327,7 +2327,7 @@ snapshots:
     optionalDependencies:
       zod: 4.6.7
 
-  '@babel/runtime@7.29.19': {}
+  '@babel/runtime@7.29.20': {}
 
   '@borewit/text-codec@0.2.3': {}
 
@@ -2896,12 +2896,12 @@ snapshots:
 
   '@keyv/serialize@1.1.1': {}
 
-  '@langchain/core@1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.2)':
+  '@langchain/core@1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.3)':
     dependencies:
       '@cfworker/json-schema': 4.1.8
       '@standard-schema/spec': 1.1.0
       js-tiktoken: 1.0.21
-      langsmith: 0.14.6(@opentelemetry/api@1.10.0)(ws@8.23.2)
+      langsmith: 0.15.0(@opentelemetry/api@1.10.0)(ws@8.23.3)
       mustache: 4.2.0
       p-queue: 6.6.2
       zod: 4.6.7
@@ -2913,11 +2913,11 @@ snapshots:
       - openai
       - ws
 
-  '@langchain/langgraph-checkpoint-mongodb@2.0.0(@langchain/core@1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.2))(@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.2)))':
+  '@langchain/langgraph-checkpoint-mongodb@2.0.0(@langchain/core@1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.3))(@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.3)))':
     dependencies:
-      '@langchain/core': 1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.2)
-      '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.2))
-      mongodb: 7.10.0
+      '@langchain/core': 1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.3)
+      '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.3))
+      mongodb: 7.10.1
     transitivePeerDependencies:
       - '@aws-sdk/credential-providers'
       - '@mongodb-js/zstd'
@@ -2927,23 +2927,23 @@ snapshots:
       - snappy
       - socks
 
-  '@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.2))':
+  '@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.3))':
     dependencies:
-      '@langchain/core': 1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.2)
+      '@langchain/core': 1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.3)
 
-  '@langchain/langgraph-sdk@1.18.3(@langchain/core@1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.2))':
+  '@langchain/langgraph-sdk@1.18.3(@langchain/core@1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.3))':
     dependencies:
-      '@langchain/core': 1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.2)
+      '@langchain/core': 1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.3)
       '@langchain/protocol': 0.0.21
       '@types/json-schema': 7.0.15
       p-queue: 9.3.5
       p-retry: 7.1.1
 
-  '@langchain/langgraph@1.8.1(@langchain/core@1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.2))(zod@4.6.7)':
+  '@langchain/langgraph@1.8.1(@langchain/core@1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.3))(zod@4.6.7)':
     dependencies:
-      '@langchain/core': 1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.2)
-      '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.2))
-      '@langchain/langgraph-sdk': 1.18.3(@langchain/core@1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.2))
+      '@langchain/core': 1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.3)
+      '@langchain/langgraph-checkpoint': 1.2.3(@langchain/core@1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.3))
+      '@langchain/langgraph-sdk': 1.18.3(@langchain/core@1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.3))
       '@langchain/protocol': 0.0.21
       '@standard-schema/spec': 1.1.0
       zod: 4.6.7
@@ -3142,11 +3142,11 @@ snapshots:
       widest-line: 6.0.0
       wrap-ansi: 10.0.2
 
-  brace-expansion@5.1.4:
+  brace-expansion@5.1.5:
     dependencies:
       balanced-match: 4.0.4
 
-  bson@7.3.4: {}
+  bson@7.4.0: {}
 
   buffer@6.0.3:
     dependencies:
@@ -3514,7 +3514,7 @@ snapshots:
       is-alphabetical: 2.0.1
       is-decimal: 2.0.1
 
-  is-core-module@2.18.0:
+  is-core-module@2.19.0:
     dependencies:
       hasown: 2.0.4
 
@@ -3601,7 +3601,7 @@ snapshots:
 
   json-schema-to-ts@3.1.1:
     dependencies:
-      '@babel/runtime': 7.29.19
+      '@babel/runtime': 7.29.20
       ts-algebra: 2.0.0
 
   json-schema-traverse@0.4.1: {}
@@ -3620,12 +3620,12 @@ snapshots:
     dependencies:
       '@keyv/serialize': 1.1.1
 
-  langsmith@0.14.6(@opentelemetry/api@1.10.0)(ws@8.23.2):
+  langsmith@0.15.0(@opentelemetry/api@1.10.0)(ws@8.23.3):
     dependencies:
       p-queue: 6.6.2
     optionalDependencies:
       '@opentelemetry/api': 1.10.0
-      ws: 8.23.2
+      ws: 8.23.3
 
   levn@0.4.1:
     dependencies:
@@ -3659,7 +3659,7 @@ snapshots:
       robots-parser: 3.0.1
       speedline-core: 1.4.3
       third-party-web: 0.30.0
-      tldts-icann: 7.6.8
+      tldts-icann: 7.6.9
       yargs: 18.2.1
       yargs-parser: 22.0.0
     transitivePeerDependencies:
@@ -3964,7 +3964,7 @@ snapshots:
   minimatch@11.0.13:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
-      brace-expansion: 5.1.4
+      brace-expansion: 5.1.5
 
   minimist@1.2.8: {}
 
@@ -3977,13 +3977,13 @@ snapshots:
       '@types/whatwg-url': 13.0.0
       whatwg-url: 15.1.0
 
-  mongodb-site-agent@https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/c28ce34e5916c2b846382a9f2fd3f9908f764259(@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.2)))(@opentelemetry/api@1.10.0)(ws@8.23.2)(zod@4.6.7):
+  mongodb-site-agent@https://codeload.github.com/reverentgeek/mongodb-site-agent/tar.gz/c28ce34e5916c2b846382a9f2fd3f9908f764259(@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.3)))(@opentelemetry/api@1.10.0)(ws@8.23.3)(zod@4.6.7):
     dependencies:
       '@anthropic-ai/sdk': 1.21.0(zod@4.6.7)
-      '@langchain/core': 1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.2)
-      '@langchain/langgraph': 1.8.1(@langchain/core@1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.2))(zod@4.6.7)
-      '@langchain/langgraph-checkpoint-mongodb': 2.0.0(@langchain/core@1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.2))(@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.2)))
-      mongodb: 7.10.0
+      '@langchain/core': 1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.3)
+      '@langchain/langgraph': 1.8.1(@langchain/core@1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.3))(zod@4.6.7)
+      '@langchain/langgraph-checkpoint-mongodb': 2.0.0(@langchain/core@1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.3))(@langchain/langgraph-checkpoint@1.2.3(@langchain/core@1.5.5(@opentelemetry/api@1.10.0)(ws@8.23.3)))
+      mongodb: 7.10.1
     transitivePeerDependencies:
       - '@aws-sdk/credential-providers'
       - '@langchain/langgraph-checkpoint'
@@ -4003,10 +4003,10 @@ snapshots:
       - ws
       - zod
 
-  mongodb@7.10.0:
+  mongodb@7.10.1:
     dependencies:
       '@mongodb-js/saslprep': 1.6.5
-      bson: 7.3.4
+      bson: 7.4.0
       mongodb-connection-string-url: 7.0.3
 
   ms@2.1.3: {}
@@ -4021,7 +4021,7 @@ snapshots:
     dependencies:
       debug: 3.2.7
       iconv-lite: 0.4.24
-      sax: 1.6.1
+      sax: 1.6.2
     transitivePeerDependencies:
       - supports-color
 
@@ -4166,7 +4166,7 @@ snapshots:
       devtools-protocol: 0.0.1756183
       typed-query-selector: 2.12.4
       webdriver-bidi-protocol: 1.0.2
-      ws: 8.23.2
+      ws: 8.23.3
     transitivePeerDependencies:
       - bufferutil
       - proxy-agent
@@ -4188,7 +4188,7 @@ snapshots:
   resolve@1.22.14:
     dependencies:
       es-errors: 1.3.0
-      is-core-module: 2.18.0
+      is-core-module: 2.19.0
       path-parse: 1.0.7
       supports-preserve-symlinks-flag: 1.0.0
 
@@ -4214,7 +4214,7 @@ snapshots:
 
   safer-buffer@2.1.2: {}
 
-  sax@1.6.1: {}
+  sax@1.6.2: {}
 
   semver@7.8.6: {}
 
@@ -4346,11 +4346,11 @@ snapshots:
       '@types/tinycolor2': 1.4.6
       tinycolor2: 1.6.0
 
-  tldts-core@7.6.8: {}
+  tldts-core@7.6.9: {}
 
-  tldts-icann@7.6.8:
+  tldts-icann@7.6.9:
     dependencies:
-      tldts-core: 7.6.8
+      tldts-core: 7.6.9
 
   token-types@6.2.0:
     dependencies:
@@ -4425,7 +4425,7 @@ snapshots:
       string-width: 7.2.0
       strip-ansi: 7.2.0
 
-  ws@8.23.2: {}
+  ws@8.23.3: {}
 
   xdg-basedir@5.1.0: {}
 
