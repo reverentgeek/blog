@@ -25,11 +25,12 @@ export async function openPage( page, path, intercept ) {
 	await page.setRequestInterception( true );
 	page.on( "request", async ( request ) => {
 		const { origin, pathname } = new URL( request.url() );
-		if ( origin !== "https://blog.test" ) return request.abort();
 		const file = pathname.endsWith( "/" ) ? pathname + "index.html" : pathname;
 		const contentType = types[file.split( "." ).pop()];
+		// Explicit mocks (including Turnstile) can respond locally before the network block.
+		if ( intercept?.( request, pathname, contentType, origin ) ) return;
+		if ( origin !== "https://blog.test" ) return request.abort();
 		if ( !contentType || !/^\/[\w./-]+$/.test( file ) || file.includes( ".." ) ) return request.abort();
-		if ( intercept?.( request, pathname, contentType ) ) return;
 		const body = await readFile( "dist" + file ).catch( () => null );
 		if ( !body ) return request.abort();
 		return request.respond( { contentType, body } );
