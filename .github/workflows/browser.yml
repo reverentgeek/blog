@@ -44,5 +44,14 @@ jobs:
             --output "$RUNNER_TEMP/chrome.zip"
           unzip -q "$RUNNER_TEMP/chrome.zip" -d "$RUNNER_TEMP"
           echo "CHROME_PATH=$RUNNER_TEMP/chrome-linux64/chrome" >> "$GITHUB_ENV"
+      # Ubuntu 24.04 allows the system Chrome to create a sandbox, but our
+      # pinned build lives in a different directory on this disposable runner.
+      - name: Allow the pinned Chrome executable to create its sandbox
+        run: |
+          sudo apparmor_parser --replace <<EOF
+          profile chrome-for-testing "$CHROME_PATH" flags=(unconfined) {
+            userns,
+          }
+          EOF
       - name: Exercise the production build in Chrome
         run: node --test test/browser/*.test.js
