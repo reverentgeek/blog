@@ -1,3 +1,5 @@
+import { preparePosts, searchPosts } from "./post-search.js";
+
 // Analytics: a click on any element with `data-cta` sends a GA4 `cta_click` event. The
 // value names the action (e.g. "order-avatar"), and `page_path` says where it was clicked.
 // gtag sends events with sendBeacon, so they survive navigating away. Clicks inside the
@@ -194,21 +196,11 @@
 		const input = box.querySelector( "input" );
 		const status = box.querySelector( "[role=status]" );
 		const results = box.querySelector( "[data-post-search-results]" );
-		const MAX_RESULTS = 20;
+		const more = box.querySelector( "[data-search-more]" );
+		const PAGE_SIZE = 20;
 		let index = null;
-		let loading = null;
-
-		function loadIndex() {
-			loading ??= fetch( "/search.json" )
-				.then( res => res.json() )
-				.then( ( entries ) => {
-					index = entries.map( entry => ( {
-						...entry,
-						haystack: [ entry.t, entry.d, ...entry.k ].join( " " ).toLowerCase()
-					} ) );
-				} );
-			return loading;
-		}
+		let loading = false;
+		let matches = [];
 
 		function formatDate( isoDate ) {
 			return new Date( `${ isoDate }T00:00:00Z` ).toLocaleDateString( "en-US", {
@@ -219,18 +211,9 @@
 			} );
 		}
 
-		function render() {
-			const words = input.value.toLowerCase().split( /\s+/ ).filter( Boolean );
-			results.replaceChildren();
-			if ( !words.length ) {
-				status.textContent = "";
-				return;
-			}
-			const matches = index.filter( entry => words.every( word => entry.haystack.includes( word ) ) );
-			status.textContent = matches.length
-				? `${ matches.length } ${ matches.length === 1 ? "post" : "posts" } found${ matches.length > MAX_RESULTS ? `, showing the newest ${ MAX_RESULTS }` : "" }.`
-				: "No posts found. Try a different word, or browse the topics below.";
-			for ( const entry of matches.slice( 0, MAX_RESULTS ) ) {
+		function appendPage() {
+			const start = results.childElementCount;
+			for ( const entry of matches.slice( start, start + PAGE_SIZE ) ) {
 				const item = document.createElement( "li" );
 				const link = document.createElement( "a" );
 				link.href = entry.u;
@@ -243,20 +226,43 @@
 				item.append( link, date, description );
 				results.append( item );
 			}
+			const shown = results.childElementCount;
+			more.hidden = shown >= matches.length;
+			status.textContent = matches.length
+				? `${ matches.length } ${ matches.length === 1 ? "post" : "posts" } found${ more.hidden ? "" : `, showing ${ shown }` }.`
+				: "No posts found. Try a different word, or browse the topics below.";
+			// Keep keyboard users at the first new link, even when the button disappears.
+			if ( start ) results.children[start].querySelector( "a" ).focus();
 		}
 
-		input.addEventListener( "input", () => {
-			if ( index ) {
-				render();
+		more.addEventListener( "click", appendPage );
+
+		input.addEventListener( "input", async () => {
+			results.replaceChildren();
+			more.hidden = true;
+			if ( !input.value.trim() ) {
+				status.textContent = "";
 				return;
 			}
-			status.textContent = "Loading…";
-			loadIndex()
-				.then( render )
-				.catch( () => {
-					loading = null;
-					status.textContent = "Search isn't available right now. Try the topics or the archive.";
-				} );
+			if ( !index ) {
+				status.textContent = "Loading…";
+				// One fetch handles every keystroke while the index is in flight.
+				if ( loading ) return;
+				loading = true;
+				try {
+					const response = await fetch( "/search.json" );
+					if ( !response.ok ) throw new Error( "Search index unavailable" );
+					index = preparePosts( await response.json() );
+				} catch {
+					if ( input.value.trim() ) status.textContent = "Search isn't available right now. Try the topics or the archive.";
+					return;
+				} finally {
+					loading = false;
+				}
+			}
+			if ( !input.value.trim() ) return;
+			matches = searchPosts( index, input.value );
+			appendPage();
 		} );
 
 		box.hidden = false;

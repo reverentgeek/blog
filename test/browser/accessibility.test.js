@@ -12,18 +12,20 @@ test( "automated WCAG A and AA checks", async ( t ) => {
 		{ path: "/", activate: "[data-mobile-menu-button]", waitFor: "#mobile-menu", mobile: true },
 		{ path: "/", activate: "[data-agent-launcher]", waitFor: "#agent-panel" },
 		{ path: "/topics/", waitFor: "#post-search-input" },
+		{ path: "/topics/", query: "the", waitFor: "[data-search-more]", mobile: true },
 		{ path: "/building-an-ai-agent-for-my-website/" },
 		{ path: "/doodles/", activate: ".gallery-grid a", waitFor: ".lightbox.active" },
 		{ path: "/draw/", mobile: true }
 	];
 
-	for ( const { path, activate, waitFor, mobile } of cases ) {
-		await t.test( [ path, activate ].filter( Boolean ).join( " " ), async ( t ) => {
+	for ( const { path, activate, waitFor, mobile, query } of cases ) {
+		await t.test( [ path, activate, query ].filter( Boolean ).join( " " ), async ( t ) => {
 			const page = await browser.newPage();
 			t.after( () => page.close() );
 			await page.setViewport( mobile ? { width: 375, height: 812, isMobile: true } : { width: 1280, height: 900 } );
 			await openPage( page, path );
 			if ( activate ) await page.click( activate );
+			if ( query ) await page.type( "#post-search-input", query );
 			if ( waitFor ) await page.waitForSelector( waitFor, { visible: true } );
 			await page.waitForSelector( "main", { visible: true } );
 			await page.addScriptTag( { path: axePath } );

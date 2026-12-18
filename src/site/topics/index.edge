@@ -17,7 +17,8 @@ layout: layouts/default.edge
   <input class="post-search-input" id="post-search-input" type="search" autocomplete="off"
     placeholder="Try “teleprompter”, “Electron”, or “speaking”" aria-describedby="post-search-status">
   <p class="post-search-status" id="post-search-status" role="status" aria-live="polite"></p>
-  <ul class="post-search-results" data-post-search-results></ul>
+  <ul class="post-search-results" id="post-search-results" data-post-search-results></ul>
+  <button type="button" class="mt-5 px-4 py-2 rounded-lg border-2 border-action text-action font-semibold cursor-pointer hover:bg-blue-50" aria-controls="post-search-results" data-search-more hidden>Show more posts</button>
 </div>
 
 <div class="topic-list mb-12">
