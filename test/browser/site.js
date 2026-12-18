@@ -1,0 +1,38 @@
+import { readFile } from "node:fs/promises";
+import puppeteer from "puppeteer-core"; // eslint-disable-line n/no-unpublished-import
+
+export async function launchBrowser( t ) {
+	const browser = await puppeteer.launch( process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" } );
+	t.after( () => browser.close() );
+	return browser;
+}
+
+const types = {
+	html: "text/html",
+	js: "text/javascript",
+	css: "text/css",
+	json: "application/json",
+	woff2: "font/woff2",
+	webp: "image/webp",
+	avif: "image/avif",
+	jpg: "image/jpeg",
+	jpeg: "image/jpeg",
+	png: "image/png"
+};
+
+// Serve built files only. Tests can intercept individual requests to simulate failures.
+export async function openPage( page, path, intercept ) {
+	await page.setRequestInterception( true );
+	page.on( "request", async ( request ) => {
+		const { origin, pathname } = new URL( request.url() );
+		if ( origin !== "https://blog.test" ) return request.abort();
+		const file = pathname.endsWith( "/" ) ? pathname + "index.html" : pathname;
+		const contentType = types[file.split( "." ).pop()];
+		if ( !contentType || !/^\/[\w./-]+$/.test( file ) || file.includes( ".." ) ) return request.abort();
+		if ( intercept?.( request, pathname, contentType ) ) return;
+		const body = await readFile( "dist" + file ).catch( () => null );
+		if ( !body ) return request.abort();
+		return request.respond( { contentType, body } );
+	} );
+	await page.goto( "https://blog.test" + path );
+}

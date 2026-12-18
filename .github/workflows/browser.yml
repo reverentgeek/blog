@@ -1,0 +1,48 @@
+name: Browser and accessibility tests
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browser-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  chrome:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run lint
+      - name: Cache SiteSquatch image derivatives
+        uses: actions/cache@v4
+        with:
+          path: .cache/ssqch
+          key: ssqch-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml', 'src/site/content/images/**', 'src/utils/site/image-options.js') }}
+          restore-keys: ssqch-${{ runner.os }}-
+      - name: Build and run site checks
+        run: pnpm test
+      - name: Install the Chrome for Testing revision pinned by Puppeteer
+        run: |
+          version=$(node -p 'require("puppeteer-core").PUPPETEER_REVISIONS.chrome')
+          curl --fail --silent --show-error --retry 3 \
+            "https://storage.googleapis.com/chrome-for-testing-public/$version/linux64/chrome-linux64.zip" \
+            --output "$RUNNER_TEMP/chrome.zip"
+          unzip -q "$RUNNER_TEMP/chrome.zip" -d "$RUNNER_TEMP"
+          echo "CHROME_PATH=$RUNNER_TEMP/chrome-linux64/chrome" >> "$GITHUB_ENV"
+      - name: Exercise the production build in Chrome
+        run: node --test test/browser/*.test.js

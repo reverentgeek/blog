@@ -13,10 +13,14 @@ pnpm install
 pnpm run build   # production build to dist/
 pnpm run serve   # dev server with live reload on http://localhost:8080
 pnpm test        # build, patrol, smoke and deployment checks
-pnpm run test:browser  # rebuild and exercise DoodleBot in installed Chrome
+pnpm run test:browser  # rebuild and run Chrome interaction and accessibility checks
 ```
 
 The browser suite uses Puppeteer Core with local Chrome. Set `CHROME_PATH` to the browser executable for a custom installation. Tests serve the built files from disk and block external requests. The stalled script test waits for the real 15-second timeout.
+
+The Browser and accessibility tests workflow runs on pull requests and pushes to main. It reuses the production build from `pnpm test` and installs the Chrome revision pinned by Puppeteer. Run `node --test test/browser/accessibility.test.js` after a build to check just accessibility.
+
+The axe-core tests check WCAG A and AA rules through 2.2 across representative pages and open controls. Failures identify the page, rule, number of affected elements and an example selector. Manual keyboard, screen reader and visual checks still matter, especially for embedded third-party content that the suite blocks.
 
 ## DoodleBot ingestion
 
