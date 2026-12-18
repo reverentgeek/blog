@@ -1,0 +1,69 @@
+[
+	{
+		"slug": "inkleaf",
+		"title": "Inkleaf",
+		"summary": "I wanted to find a note even when I couldn’t remember the exact words. Inkleaf combines keyword and semantic search with offline Markdown editing.",
+		"image": "/content/images/featured/inkleaf-screenshot.png",
+		"alt": "Inkleaf desktop notes app showing a note and search results",
+		"repo": "https://github.com/reverentgeek/inkleaf",
+		"article": "",
+		"articleLabel": "",
+		"keywords": "Markdown notes MongoDB Atlas search offline Tauri"
+	},
+	{
+		"slug": "sitesquatch",
+		"title": "SiteSquatch",
+		"summary": "SiteSquatch turns Markdown and templates into the site you’re reading. I started in Rust, measured what slowed my builds down, and rewrote it in TypeScript.",
+		"image": "/content/images/what-i-learned-building-a-static-site-generator-in-rust/sitesquatch-head-shoulders.svg",
+		"alt": "SiteSquatch mascot illustration",
+		"repo": "https://github.com/reverentgeek/sitesquatch",
+		"article": "/what-i-learned-building-a-static-site-generator-in-rust/",
+		"articleLabel": "Why I switched from Rust to TypeScript",
+		"keywords": "static site generator blog TypeScript Node.js"
+	},
+	{
+		"slug": "mongodb-site-agent",
+		"title": "MongoDB Site Agent",
+		"summary": "Click the sticker in the corner to meet DoodleBot. It searches my writing and GitHub projects, answers questions, and links back to its sources.",
+		"image": "/content/images/building-an-ai-agent-for-my-website/how-site-chat-works.png",
+		"alt": "Diagram showing how the website agent retrieves sources and generates an answer",
+		"repo": "https://github.com/reverentgeek/mongodb-site-agent",
+		"article": "/building-an-ai-agent-for-my-website/",
+		"articleLabel": "How DoodleBot works",
+		"keywords": "DoodleBot AI chatbot Claude LangGraph.js Atlas"
+	},
+	{
+		"slug": "metermaid",
+		"title": "MeterMaid",
+		"summary": "Switching guitar patches mid-song can get loud in a hurry. MeterMaid lets me compare their loudness before I surprise the rest of the band.",
+		"image": "/content/images/leveling-guitar-patches-with-tauri/metermaid-screenshot.png",
+		"alt": "MeterMaid measuring integrated loudness and displaying a live audio spectrum",
+		"repo": "https://github.com/reverentgeek/metermaid",
+		"article": "/leveling-guitar-patches-with-tauri/",
+		"articleLabel": "How I level my guitar patches",
+		"keywords": "guitar audio loudness meter Tauri Rust music"
+	},
+	{
+		"slug": "charter",
+		"title": "Charter",
+		"summary": "Paste a song into Charter and watch the chords line up over the lyrics as you type. You can print a chart for the band right from your browser.",
+		"image": "/content/images/make-chord-charts-in-your-browser-with-charter/charter-web-app.png",
+		"alt": "Charter web app displaying a formatted chord chart",
+		"repo": "https://github.com/reverentgeek/charter",
+		"article": "/make-chord-charts-in-your-browser-with-charter/",
+		"articleLabel": "How Charter formats a song",
+		"demo": "https://charter.reverentgeek.com/",
+		"keywords": "ChordPro sheet music PDF guitar"
+	},
+	{
+		"slug": "teleprompter",
+		"title": "Desktop Teleprompter",
+		"summary": "I wanted to see the person I was interviewing and my notes at the same time. This translucent Electron app can even follow along as I speak.",
+		"image": "/content/images/open-source-desktop-teleprompter-electron/teleprompter.jpg",
+		"alt": "My desktop teleprompter setup",
+		"repo": "https://github.com/reverentgeek/electron-teleprompter",
+		"article": "/teaching-my-teleprompter-to-listen/",
+		"articleLabel": "How voice scrolling works",
+		"keywords": "Electron voice scrolling video Deepgram"
+	}
+]

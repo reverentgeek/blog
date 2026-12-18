@@ -49,13 +49,13 @@ export function adjacentPosts( collection, url ) {
 
 // Up to `limit` other posts that share the most topics with this one, newest first on
 // ties. Posts with no topic in common are left out, so a post can get fewer (or none).
-export function relatedPosts( collection, url, topics, limit = 3 ) {
+export function relatedPosts( collection, url, topics, limit = 3, skipUrl ) {
 	const wanted = new Set( topicsOnly( topics ) );
 	if ( !wanted.size || !Array.isArray( collection ) ) {
 		return [];
 	}
 	return collection
-		.filter( post => post.url !== url )
+		.filter( post => post.url !== url && post.url !== skipUrl )
 		.map( post => ( {
 			post,
 			shared: topicsOnly( post.data.tags ).filter( tag => wanted.has( tag ) ).length

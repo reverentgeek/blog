@@ -11,6 +11,8 @@ test( "automated WCAG A and AA checks", async ( t ) => {
 		{ path: "/" },
 		{ path: "/", activate: "[data-mobile-menu-button]", waitFor: "#mobile-menu", mobile: true },
 		{ path: "/", activate: "[data-agent-launcher]", waitFor: "#agent-panel" },
+		{ path: "/projects/" },
+		{ path: "/topics/", query: "inkleaf", waitFor: "[data-project-matches]", mobile: true },
 		{ path: "/topics/", waitFor: "#post-search-input" },
 		{ path: "/topics/", query: "the", waitFor: "[data-search-more]", mobile: true },
 		{ path: "/building-an-ai-agent-for-my-website/" },

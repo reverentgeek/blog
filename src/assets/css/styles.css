@@ -249,6 +249,20 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 	@apply p-4 rounded-lg bg-amber-50 border border-amber-200 text-base;
 }
 
+/* The published image can be a picture wrapper or a plain img. */
+.project-entry {
+	@apply grid sm:grid-cols-[2fr_3fr] items-center gap-5 sm:gap-8 py-7 border-t border-gray-200 scroll-mt-4;
+	img { @apply w-full rounded-lg; }
+}
+
+.reading-path {
+	@apply border-t border-gray-200 py-5 scroll-mt-4;
+}
+
+.reading-progress {
+	@apply my-8 pl-4 border-l-4 border-rgblue;
+}
+
 /* Post search on /topics/ (index.js). */
 .post-search {
 	@apply mb-10;
@@ -462,7 +476,7 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 	--reading-column: 36.5rem;
 }
 
-.content > :is(h1, .post-meta, .post-topics, .callout, .post-related, .post-nav),
+.content > :is(h1, .post-meta, .post-topics, .callout, .reading-progress, .post-related, .post-nav),
 .content-body > :is(p, ul, ol, blockquote, h1, h2, h3, h4, h5, h6, .callout, table, .about-portraits, .draw-samples, .testimonial, .review-form) {
 	max-width: var(--reading-column);
 	margin-inline: auto;

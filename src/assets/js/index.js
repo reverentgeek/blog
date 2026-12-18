@@ -197,10 +197,25 @@ import { preparePosts, searchPosts } from "./post-search.js";
 		const status = box.querySelector( "[role=status]" );
 		const results = box.querySelector( "[data-post-search-results]" );
 		const more = box.querySelector( "[data-search-more]" );
+		const projectGroup = box.querySelector( "[data-project-matches]" );
+		const projects = preparePosts( Array.from( projectGroup.querySelectorAll( "li" ), el => ( {
+			t: el.textContent,
+			d: el.dataset.keywords,
+			k: [],
+			el
+		} ) ) );
 		const PAGE_SIZE = 20;
 		let index = null;
 		let loading = false;
 		let matches = [];
+		let projectStatus = "";
+
+		function showProjects() {
+			const found = searchPosts( projects, input.value );
+			for ( const { entry } of projects ) entry.el.hidden = !found.includes( entry );
+			projectGroup.hidden = !found.length;
+			projectStatus = found.length ? `${ found.length } ${ found.length === 1 ? "project" : "projects" } found. ` : "";
+		}
 
 		function formatDate( isoDate ) {
 			return new Date( `${ isoDate }T00:00:00Z` ).toLocaleDateString( "en-US", {
@@ -228,9 +243,10 @@ import { preparePosts, searchPosts } from "./post-search.js";
 			}
 			const shown = results.childElementCount;
 			more.hidden = shown >= matches.length;
-			status.textContent = matches.length
+			const postStatus = matches.length
 				? `${ matches.length } ${ matches.length === 1 ? "post" : "posts" } found${ more.hidden ? "" : `, showing ${ shown }` }.`
-				: "No posts found. Try a different word, or browse the topics below.";
+				: projectStatus ? "No matching posts." : "No posts found. Try a different word, or browse the topics below.";
+			status.textContent = projectStatus + postStatus;
 			// Keep keyboard users at the first new link, even when the button disappears.
 			if ( start ) results.children[start].querySelector( "a" ).focus();
 		}
@@ -239,6 +255,7 @@ import { preparePosts, searchPosts } from "./post-search.js";
 
 		input.addEventListener( "input", async () => {
 			results.replaceChildren();
+			showProjects();
 			more.hidden = true;
 			if ( !input.value.trim() ) {
 				status.textContent = "";
@@ -254,7 +271,7 @@ import { preparePosts, searchPosts } from "./post-search.js";
 					if ( !response.ok ) throw new Error( "Search index unavailable" );
 					index = preparePosts( await response.json() );
 				} catch {
-					if ( input.value.trim() ) status.textContent = "Search isn't available right now. Try the topics or the archive.";
+					if ( input.value.trim() ) status.textContent = projectStatus + "Search isn't available right now. Try the topics or the archive.";
 					return;
 				} finally {
 					loading = false;

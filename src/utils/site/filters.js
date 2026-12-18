@@ -48,6 +48,21 @@ export function siteFilters() {
 
 		relatedPosts,
 
+		// Resolve from published posts so a renamed article never has two titles.
+		pathPostTitle( posts, url ) {
+			const post = posts.find( item => item.url === url );
+			if ( !post ) throw new Error( `Reading path references an unknown post: ${ url }` );
+			return post.data.title;
+		},
+
+		readingProgress( paths, url ) {
+			for ( const path of paths ) {
+				const index = path.steps.findIndex( step => step.url === url );
+				if ( index >= 0 ) return { path, index, next: path.steps[index + 1] };
+			}
+			return null;
+		},
+
 		// The /search.json index: one compact entry per post, newest first, for the
 		// search box on /topics/. Titles, descriptions, and topic names only.
 		searchIndex( posts ) {

@@ -1,0 +1,13 @@
+@if(progress)
+  <nav class="reading-progress" aria-label="Reading path">
+    <p class="text-base mb-2">
+      <a href="/topics/#{{ progress.path.slug }}" class="font-semibold text-action underline">{{ progress.path.title }}</a>
+      &middot; Part {{ progress.index + 1 }} of {{ progress.path.steps.length }}
+    </p>
+    @if(progress.next)
+      Read next &rarr; <a href="{{ progress.next.url }}" class="text-action underline">{{ pathPostTitle(collections.posts, progress.next.url) }}</a>
+    @else
+      <a href="/topics/#reading-paths" class="text-action underline">Explore another reading path</a>
+    @end
+  </nav>
+@end

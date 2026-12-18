@@ -16,6 +16,10 @@ computed:
   <a class="underline text-action" href="/topics/">all topics</a>
 </p>
 
+@if(topic.slug === 'projects')
+  <p class="mb-6"><a class="underline text-action" href="/projects/">Explore the apps and their source code</a></p>
+@end
+
 <section class="post-list">
   @each((post, index) in topic.posts)
     @!component('components/card', { post: post, eager: index === 0 })

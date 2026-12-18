@@ -36,6 +36,12 @@ pnpm post create "Title of Super-Awesome Post"
 pnpm page create "Title of Super-Awesome Page"
 ```
 
+## Projects and reading paths
+
+Edit `src/site/_data/projects.json` to feature an app on `/projects/`. Keep its slug stable so links from Topics still work. Search matches the project title and keywords. Use the optional demo URL for a working app and the article URL and label for a local write-up.
+
+Edit `src/site/_data/readingPaths.json` to group posts on `/topics/#reading-paths`. Give each step a published post URL and a short reason to read it. The site looks up the current title and adds the next step to each post. Keep each post in one path so it has a single next step.
+
 ## Updating a Photo Gallery
 
 Copy the original image(s) to `src/site/content/images/{folder}/orig`.

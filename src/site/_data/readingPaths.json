@@ -1,0 +1,29 @@
+[
+	{
+		"slug": "static-blog",
+		"title": "Build a smarter blog",
+		"steps": [
+			{ "url": "/moving-from-ghost-to-eleventy/", "note": "See how I moved years of writing from Ghost to a static site." },
+			{ "url": "/what-i-learned-building-a-static-site-generator-in-rust/", "note": "Find out why I rewrote my own site generator in TypeScript after twelve days." },
+			{ "url": "/building-an-ai-agent-for-my-website/", "note": "Give readers a way to ask questions and find the posts behind each answer." }
+		]
+	},
+	{
+		"slug": "first-tech-talk",
+		"title": "Give your first tech talk",
+		"steps": [
+			{ "url": "/please-give-public-speaking-a-try/", "note": "Set a goal for your first three talks, even if the first one terrifies you." },
+			{ "url": "/5-essential-ingredients-for-an-awesome-tech-talk/", "note": "Turn a problem you’ve solved into a talk someone else can learn from." },
+			{ "url": "/engage-with-simple-illustrations/", "note": "Trade a slide full of bullets for a drawing your audience will remember." }
+		]
+	},
+	{
+		"slug": "on-camera",
+		"title": "Get comfortable on camera",
+		"steps": [
+			{ "url": "/my-video-streaming-setup/", "note": "Take a tour of the lighting, camera, and audio gear in my office." },
+			{ "url": "/open-source-desktop-teleprompter-electron/", "note": "Keep your notes in view while looking directly into the camera." },
+			{ "url": "/teaching-my-teleprompter-to-listen/", "note": "Let your voice control the scroll speed, even when you go off script." }
+		]
+	}
+]

@@ -49,7 +49,7 @@ computed:
       </section>
 
       <section class="home-work" aria-labelledby="home-work-heading">
-        <h2 class="home-section-heading" id="home-work-heading">Selected work</h2>
+        <h2 class="home-section-heading has-marker" id="home-work-heading"><span class="ink ink-toolbox" aria-hidden="true"></span>Selected work</h2>
         <div class="home-work-list">
           <a class="home-work-item" href="/avatars/" data-cta="home-work-avatars">
             <img class="home-work-contain" src="/content/images/featured/avatars-sample.jpg" alt="Three illustrated avatars: a woman with pink hair and glasses in color, a smiling man in black and white, and a woman with long purple braids in color" loading="lazy" ssqch:widths="192,320,640" sizes="(min-width: 896px) 270px, (min-width: 640px) 33vw, 96px">
@@ -67,11 +67,15 @@ computed:
             <span class="home-work-text">The DevRel book I co-wrote and illustrated.</span>
           </a>
         </div>
+        <a class="mx-auto mt-5 flex w-fit items-center gap-2 py-2 font-semibold text-action hover:text-action-hover" href="/projects/">
+          <span class="underline underline-offset-4">See more of my projects</span>
+          <span class="ink ink-arrow-bolt h-4" aria-hidden="true"></span>
+        </a>
       </section>
 
       <div class="home-section-header" id="latest-writing">
         <h2 class="home-section-heading has-marker"><span class="ink ink-pencil" aria-hidden="true"></span>Latest writing</h2>
-        <p class="home-section-links"><a href="/topics/">Topics</a> &middot; <a href="/archive/">Archive</a> &middot; <a href="/feed.xml">RSS</a></p>
+        <p class="home-section-links"><a href="/topics/">Topics</a> &middot; <a href="/topics/#reading-paths">Reading paths</a> &middot; <a href="/archive/">Archive</a> &middot; <a href="/feed.xml">RSS</a></p>
       </div>
     @end
 

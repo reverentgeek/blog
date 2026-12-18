@@ -216,3 +216,24 @@ test( `every Markdown copy is at most ${ COPY_LIMIT.toLocaleString( "en-US" ) } 
 	}
 	assert.deepEqual( long, [], `Markdown copies over ${ COPY_LIMIT.toLocaleString( "en-US" ) } characters` );
 } );
+
+test( "every reading path links its published posts in order and has a way back", async () => {
+	const paths = JSON.parse( await readFile( path.join( __dirname, "../src/site/_data/readingPaths.json" ), "utf8" ) );
+	const topics = await readDistFile( "topics/index.html" );
+	const seen = new Set();
+	assert.ok( paths.length );
+	for ( const { slug, steps } of paths ) {
+		assert.ok( steps.length >= 2 );
+		assert.ok( topics.includes( `href="#${ slug }"` ) );
+		for ( const [ index, step ] of steps.entries() ) {
+			assert.ok( !seen.has( step.url ), `Ambiguous next step for ${ step.url }` );
+			seen.add( step.url );
+			const post = await readDistFile( step.url.slice( 1 ) + "index.html" );
+			const progress = post.match( /<nav class="reading-progress"[^>]*>(.*?)<\/nav>/s )?.[1];
+			assert.ok( progress?.includes( `href="/topics/#${ slug }"` ), step.url );
+			assert.ok( progress.includes( `Part ${ index + 1 } of ${ steps.length }` ) );
+			const next = steps[index + 1]?.url || "/topics/#reading-paths";
+			assert.ok( progress.includes( `href="${ next }"` ), step.url );
+		}
+	}
+} );

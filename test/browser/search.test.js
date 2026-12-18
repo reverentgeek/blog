@@ -36,3 +36,26 @@ test( "search exposes all results and resets paging when the query changes", asy
 	await page.keyboard.type( "the" );
 	assert.equal( ( await urls() ).length, 20 );
 } );
+
+test( "find a project by name or keyword and follow its deep link on mobile", async ( t ) => {
+	const browser = await launchBrowser( t );
+	const page = await browser.newPage();
+	await page.setViewport( { width: 375, height: 812, isMobile: true } );
+	await openPage( page, "/topics/" );
+	await page.type( "#post-search-input", "DoodleBot" );
+	await page.waitForSelector( "[data-project-matches] a[href='/projects/#mongodb-site-agent']", { visible: true } );
+	await page.keyboard.press( "Escape" );
+	assert.ok( await page.$eval( "[data-project-matches]", el => el.hidden ) );
+	await page.keyboard.type( "inkleaf" );
+	const link = "[data-project-matches] a[href='/projects/#inkleaf']";
+	await page.waitForSelector( link, { visible: true } );
+	await Promise.all( [ page.waitForNavigation(), page.click( link ) ] );
+	assert.equal( await page.$eval( ":target h2", el => el.textContent ), "Inkleaf" );
+	assert.ok( await page.$eval( "html", el => el.scrollWidth <= el.clientWidth ) );
+	await page.$$eval( ".project-entry img", async ( images ) => {
+		await Promise.all( images.map( ( image ) => {
+			image.loading = "eager";
+			return image.decode();
+		} ) );
+	} );
+} );
