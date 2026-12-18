@@ -2,7 +2,7 @@
 # llms.txt) and the GitHub account, then writes only the chunks that changed to
 # MongoDB, where Atlas embeds them.
 #
-# - After a push to main that touches src/: waits 5 minutes for Netlify to deploy.
+# - After any push to main, wait for that revision to be live on Netlify.
 #   A newer push cancels a run that's still waiting, so a burst of pushes ingests once.
 # - On demand: Actions > Site agent ingest > Run workflow. Run it after changing a
 #   README, description, or topics on GitHub, since those don't push to this repo.
@@ -18,7 +18,6 @@ name: Site agent ingest
 on:
   push:
     branches: [main]
-    paths: ["src/**"]
   workflow_dispatch:
 
 concurrency:
@@ -31,16 +30,14 @@ permissions:
 jobs:
   ingest:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
-      - name: Wait for the Netlify deploy
-        if: github.event_name == 'push'
-        run: sleep 300
-
       - name: Read the blog's site agent version
         uses: actions/checkout@v5
         with:
-          sparse-checkout: package.json
+          sparse-checkout: |
+            package.json
+            scripts/wait-for-deploy.js
           sparse-checkout-cone-mode: false
 
       - id: agent
@@ -63,6 +60,10 @@ jobs:
           # The blog's package.json (above) names pnpm, which turns on caching, and
           # its lockfile isn't checked out. A small install doesn't need the cache.
           package-manager-cache: false
+
+      - name: Verify the live production revision
+        if: github.event_name == 'push'
+        run: node scripts/wait-for-deploy.js
 
       - name: Install
         working-directory: site-agent

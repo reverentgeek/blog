@@ -243,6 +243,9 @@ importers:
       probe-image-size:
         specifier: ^7.5.0
         version: 7.5.0
+      puppeteer-core:
+        specifier: 26.2.0
+        version: 26.2.0
       reverentgeek:
         specifier: 3.2.6
         version: 3.2.6

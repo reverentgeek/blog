@@ -158,16 +158,21 @@ test( "post dates match the front matter in any timezone", async () => {
 	assert.doesNotMatch( post, /June 16, 2026/ );
 } );
 
-test( "every page has a skip link and a labeled menu button", async () => {
-	const homepage = await readDistFile( "index.html" );
-	assert.match( homepage, /<a class="?skip-link"? href="?#main"?/ );
-	assert.match( homepage, /<main id="?main"?/ );
-	assert.match( homepage, /aria-label="?Menu"?/ );
+test( "every standard page has a skip link, main target and labeled menu button", async () => {
+	for ( const file of await readdir( distDir, { recursive: true } ) ) {
+		if ( !file.endsWith( ".html" ) || [ "draw/index.html", "links/index.html" ].includes( file.split( path.sep ).join( "/" ) ) ) continue;
+		const html = await readDistFile( file );
+		assert.match( html, /<a class="?skip-link"? href="?#main"?/, file );
+		assert.match( html, /<main id="?main"?/, file );
+		assert.match( html, /<button[^>]+aria-label="?Menu"?/, file );
+	}
 } );
 
 test( "search index lists every post", async () => {
 	const index = JSON.parse( await readDistFile( "search.json" ) );
-	assert.ok( index.length > 100, "search.json should list every post" );
+	const files = await readdir( path.join( __dirname, "../src/site/posts" ) );
+	const expected = files.filter( file => file.endsWith( ".md" ) ).map( file => `/${ path.basename( file, ".md" ) }/` );
+	assert.deepEqual( index.map( entry => entry.u ).sort(), expected.sort() );
 	const teleprompter = index.find( entry => /teleprompter/i.test( entry.t ) );
 	assert.ok( teleprompter, "a teleprompter post should be in the index" );
 	assert.ok( teleprompter.t && teleprompter.u && Array.isArray( teleprompter.k ) );

@@ -16,6 +16,7 @@
 		"post": "node src/utils/content.js post",
 		"test": "pnpm run test:smoke",
 		"test:smoke": "pnpm run build && scripts/ssqch.sh patrol --allow copy-long && node --test 'test/*.test.js'",
+		"test:browser": "pnpm run build && node --test test/browser/*.test.js",
 		"test:lighthouse": "lighthouse --view https://reverentgeek.com --output html --output-path ./reports/report.html",
 		"test:lighthouse:local": "pnpm run build && node scripts/lighthouse-local.js"
 	},
@@ -62,6 +63,7 @@
 		"markdownlint-cli": "~0.50.1",
 		"netlify-plugin-cache": "^1.0.3",
 		"probe-image-size": "^7.5.0",
+		"puppeteer-core": "26.2.0",
 		"reverentgeek": "3.2.6",
 		"sharp": "^0.35.6",
 		"slug": "^12.0.1",

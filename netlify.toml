@@ -4,7 +4,8 @@
 # `pnpm test` as locally: the build (ssqch, which compiles the CSS and JS first),
 # `ssqch patrol` and the smoke tests, so a failure in any of them stops the deploy.
 [build]
-  command = "pnpm test"
+  # Publish the revision alongside the content so ingestion can verify the live deploy.
+  command = 'pnpm test && echo "${COMMIT_REF:?missing Netlify commit}" > dist/deploy.txt'
   publish = "dist/"
 
 [build.environment]

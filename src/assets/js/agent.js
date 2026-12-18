@@ -19,7 +19,8 @@ import thinkingText from "./agent-art/thinking-text.svg";
 import working from "./agent-art/working.svg";
 
 const launcher = document.querySelector( "[data-agent-launcher]" );
-if ( launcher ) {
+// A script removed after a timeout can still finish downloading. Ignore that stale attempt.
+if ( launcher && document.currentScript?.isConnected ) {
 	const sticker = launcher.querySelector( "img" );
 	window.siteAgent = createSiteAgent( {
 		launcher,

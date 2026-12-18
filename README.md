@@ -12,8 +12,15 @@ Built with [SiteSquatch](https://github.com/reverentgeek/sitesquatch) (`ssqch`),
 pnpm install
 pnpm run build   # production build to dist/
 pnpm run serve   # dev server with live reload on http://localhost:8080
-pnpm test        # build, then smoke tests
+pnpm test        # build, patrol, smoke and deployment checks
+pnpm run test:browser  # rebuild and exercise DoodleBot in installed Chrome
 ```
+
+The browser suite uses Puppeteer Core with local Chrome. Set `CHROME_PATH` to the browser executable for a custom installation. Tests serve the built files from disk and block external requests. The stalled script test waits for the real 15-second timeout.
+
+## DoodleBot ingestion
+
+After tests pass, Netlify writes the deployed commit SHA to `/deploy.txt`. On pushes to main, the Site agent ingest workflow checks that file against the expected revision before indexing the live site. If the check times out, verify the Netlify deploy and the live revision before running the workflow manually. Manual runs skip the revision check so GitHub-only changes can be indexed independently.
 
 ## Creating a New Post or Page
 

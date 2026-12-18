@@ -1545,6 +1545,7 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 	--bubble-width: 10.5rem;
 }
 
+.agent-launcher.load-failed .agent-launcher-label,
 .agent-launcher:hover .agent-launcher-label,
 .agent-launcher:focus-visible .agent-launcher-label {
 	opacity: 1;

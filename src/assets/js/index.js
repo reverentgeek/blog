@@ -280,53 +280,83 @@
 // which sets up mongodb-site-agent's widget, built to /agent/) load on the first click, so
 // pages that never use it don't pay for it.
 ( function () {
-	let loading = null;
 	// A hash of the built panel (ssqch.config.js), so a new version gets a new URL. Not
 	// defined while serving, where nothing is cached.
 	/* global AGENT_VERSION */
 	const version = typeof AGENT_VERSION === "string" ? `?v=${ AGENT_VERSION }` : "";
 
-	function loadAgent() {
-		if ( loading ) return loading;
-		loading = new Promise( ( resolve, reject ) => {
-			const css = document.createElement( "link" );
-			css.rel = "stylesheet";
-			css.href = `/agent/agent.css${ version }`;
-			const script = document.createElement( "script" );
-			script.src = `/agent/agent.js${ version }`;
-			script.onload = resolve;
-			script.onerror = () => {
-				loading = null;
-				script.remove();
-				reject( new Error( "agent.js didn't load" ) );
+	function loadAsset( element ) {
+		return new Promise( ( resolve, reject ) => {
+			const timer = setTimeout( () => reject( new Error( "Agent asset timed out" ) ), 15000 );
+			element.onload = () => {
+				clearTimeout( timer );
+				resolve();
 			};
-			document.head.append( css, script );
+			element.onerror = () => {
+				clearTimeout( timer );
+				reject( new Error( "Agent asset failed" ) );
+			};
+			document.head.append( element );
 		} );
-		return loading;
+	}
+
+	let attempts = 0;
+
+	async function loadAgent() {
+		// A browser can hold a retry behind an earlier stalled request for the same URL.
+		const suffix = attempts ? `${ version }${ version ? "&" : "?" }retry=${ attempts }` : version;
+		attempts++;
+		const css = document.createElement( "link" );
+		css.rel = "stylesheet";
+		css.href = `/agent/agent.css${ suffix }`;
+		const script = document.createElement( "script" );
+		script.src = `/agent/agent.js${ suffix }`;
+		try {
+			// The widget creates a panel on initialization. Only run it once styles are ready.
+			await loadAsset( css );
+			await loadAsset( script );
+			if ( !window.siteAgent ) throw new Error( "Agent did not initialize" );
+		} catch ( error ) {
+			css.remove();
+			script.remove();
+			throw error;
+		}
 	}
 
 	// Once someone has opened the panel, they know it's there: no more nudges, ever
 	const OPENED_KEY = "site-agent-opened";
 	const NUDGED_KEY = "site-agent-nudged";
 
-	document.addEventListener( "click", ( e ) => {
+	document.addEventListener( "click", async ( e ) => {
 		const launcher = e.target.closest( "[data-agent-launcher]" );
-		if ( !launcher ) return;
-		launcher.classList.remove( "is-nudging" );
+		if ( !launcher || launcher.hasAttribute( "aria-busy" ) ) return;
+		launcher.classList.remove( "is-nudging", "load-failed" );
+		const label = launcher.querySelector( ".agent-launcher-label" );
+		const status = document.getElementById( "agent-status" );
+		status.textContent = "";
+		label.textContent = "Ask about this site";
+		launcher.setAttribute( "aria-busy", "true" );
+		try {
+			if ( window.siteAgent ) {
+				window.siteAgent.toggle();
+			} else {
+				await loadAgent();
+				window.siteAgent.open();
+			}
+		} catch {
+			launcher.classList.add( "load-failed" );
+			label.textContent = "DoodleBot offline. Tap to retry.";
+			status.textContent = "DoodleBot couldn't open. Press the button again to retry.";
+			window.gtag?.( "event", "agent_load_failed" );
+			return;
+		} finally {
+			launcher.removeAttribute( "aria-busy" );
+		}
 		try {
 			localStorage.setItem( OPENED_KEY, "1" );
 		} catch {
 			// Storage blocked: the nudge just can't remember
 		}
-		if ( window.siteAgent ) {
-			window.siteAgent.toggle();
-			return;
-		}
-		launcher.setAttribute( "aria-busy", "true" );
-		loadAgent()
-			.then( () => window.siteAgent.open() )
-			.catch( () => {} )
-			.finally( () => launcher.removeAttribute( "aria-busy" ) );
 	} );
 
 	// The nudge: once a visit (per tab session), after 10 seconds of the page being visible,
@@ -336,7 +366,7 @@
 	const NUDGE_FOR_MS = 6000;
 
 	function nudge( launcher ) {
-		if ( window.siteAgent || launcher.hasAttribute( "aria-busy" ) ) return;
+		if ( window.siteAgent || launcher.classList.contains( "load-failed" ) || launcher.hasAttribute( "aria-busy" ) ) return;
 		try {
 			if ( localStorage.getItem( OPENED_KEY ) || sessionStorage.getItem( NUDGED_KEY ) ) return;
 			sessionStorage.setItem( NUDGED_KEY, "1" );
