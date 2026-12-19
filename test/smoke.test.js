@@ -46,6 +46,30 @@ test( "post page smoke test", async () => {
 	assert.ok( !jsonLd.dateModified, "dateModified should not be present" );
 } );
 
+test( "post Markdown and llms-full.txt include the same byline as the post", async () => {
+	const full = await readDistFile( "llms-full.txt" );
+	const posts = JSON.parse( await readDistFile( "search.json" ) );
+	for ( const { u, y } of posts ) {
+		const date = new Date( y ).toLocaleDateString( "en-US", { dateStyle: "long", timeZone: "UTC" } );
+		const byline = `By David Neal · ${ date }`;
+		const copy = await readDistFile( `${ u }index.md` );
+		assert.equal( copy.split( "\n" )[2], byline, u );
+		assert.equal( copy.split( byline ).length, 2, u );
+		assert.ok( full.includes( `url: https://reverentgeek.com${ u }\n---\n\n${ copy }` ), u );
+	}
+	assert.doesNotMatch( await readDistFile( "about/index.md" ), /^By David Neal · /m );
+} );
+
+test( "the featured image description reaches the post and social cards", async () => {
+	const post = await readDistFile( "why-use-a-static-site-generator-lets-build-a-website-with-sitesquatch/index.html" );
+	const alt = "SiteSquatch pulls the starter cord on a red generator that spits out web pages.";
+	assert.ok( post.includes( `alt="${ alt }"` ) );
+	assert.ok( post.includes( `property="og:image:alt" content="${ alt }"` ) );
+	assert.ok( post.includes( `name="twitter:image:alt" content="${ alt }"` ) );
+	const older = await readDistFile( "edgejs-template-plugin-for-11ty/index.html" );
+	assert.ok( older.includes( "alt=\"Edge.js Template Plugin for 11ty\"" ) );
+} );
+
 test( "home page and /about/ describe David as one schema.org Person", async () => {
 	const jsonLdOf = html => JSON.parse( html.match( /<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/ )[1] );
 	const home = jsonLdOf( await readDistFile( "index.html" ) );

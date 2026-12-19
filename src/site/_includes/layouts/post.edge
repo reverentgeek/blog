@@ -5,7 +5,7 @@ layout: layouts/default.edge
   <article class="content page-{{ slug }}">
     <h1 class="text-4xl font-bold mt-4">{{ title }}</h1>
     <div class="post-meta text-gray-500 uppercase text-sm mb-4">
-      {{ postDate(date) }}
+      <span class="post-byline">By {{ site.author.name }} · {{ postDate(date) }}</span>
       &middot;
       {{ readingTime(content) }} min read
     </div>
@@ -15,7 +15,7 @@ layout: layouts/default.edge
           ssqch:widths="600,900,1200,1500"
           fetchpriority="high"
           src="{{ feature_image }}"
-          alt="{{ title }}"
+          alt="{{ feature_image_alt ?? title }}"
           sizes="(min-width: 1280px) 1200px, 100vw"
           loading="eager"
           decoding="async">

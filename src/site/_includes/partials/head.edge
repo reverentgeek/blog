@@ -13,7 +13,7 @@
 
 @let(seoImage = seoImageData.url.startsWith('http') ? seoImageData.url : site.url + seoImageData.url)
 @let(displayTitle = title ? title + ' – ' + site.title : site.title)
-@let(seoImageAlt = title || site.title)
+@let(seoImageAlt = (feature_image && feature_image_alt) || title || site.title)
 @let(seoOgType = date ? 'article' : 'website')
   <meta charset="utf-8">
   <title>

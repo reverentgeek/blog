@@ -5,7 +5,7 @@ layout: layouts/default.edge
     <h1 class="text-4xl font-bold mt-4 mb-4">{{ title }}</h1>
     @if(feature_image)
       <figure class="post-feature-image">
-        <img fetchpriority="high" src="{{ feature_image }}" alt="{{ title }}" class="mx-auto">
+        <img fetchpriority="high" src="{{ feature_image }}" alt="{{ feature_image_alt ?? title }}" class="mx-auto">
       </figure>
     @end
     <section class="content-body">

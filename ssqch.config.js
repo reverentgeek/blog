@@ -10,6 +10,7 @@ import { sitemapPlugin } from "ssqch/sitemap";
 
 import { collections } from "./src/utils/site/collections.js";
 import { siteFilters } from "./src/utils/site/filters.js";
+import { addMarkdownBylines } from "./src/utils/site/markdown-bylines.js";
 import { imageOptions } from "./src/utils/site/image-options.js";
 import site from "./src/site/_data/site.json";
 
@@ -61,6 +62,7 @@ export default defineConfig( ( { env, serving } ) => ( {
 				description: "string",
 				meta_description: "string?",
 				feature_image: "file?",
+				feature_image_alt: "string?",
 				tags: "string[]",
 				// Listed under "Blog Posts" in llms.txt; the rest are "Optional" (below).
 				featured: "boolean?"
@@ -74,6 +76,7 @@ export default defineConfig( ( { env, serving } ) => ( {
 	// checker see them. Not while serving: `serve.run` has the watchers, and a hook here would
 	// make every rebuild render every page instead of the ones an edit reaches.
 	beforeBuild: serving ? [] : buildAssets( env ),
+	afterBuild: { run: addMarkdownBylines, reads: "output" },
 
 	// A page, stylesheet or script over its size fails a production build (`ssqch footprint`
 	// lists the heaviest). Images and documents have none: the 1200px PNG social cards and the

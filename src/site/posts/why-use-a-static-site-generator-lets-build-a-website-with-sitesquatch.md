@@ -2,7 +2,8 @@
 id: 43d66950fbba11f1831157d863add23d
 title: "Why Use a Static Site Generator? Let's Build a Website with SiteSquatch"
 feature_image: /content/images/why-use-a-static-site-generator-lets-build-a-website-with-sitesquatch/why-use-a-static-site-generator-lets-build-a-website-with-sitesquatch.png
-description: "How often does the punchline to a dad joke change? Believe it or not, this is a perfectly legitimate question to ask when deciding how to build a website!"
+feature_image_alt: "SiteSquatch pulls the starter cord on a red generator that spits out web pages."
+description: "How often does the punchline to a dad joke change? Let's build an interactive website with SiteSquatch and see what that has to do with static site generators!"
 meta_description: "Build an interactive dad joke site with SiteSquatch, learn how a CDN delivers static files, and see when to use browser storage or MongoDB."
 date: 2026-12-19
 slug: why-use-a-static-site-generator-lets-build-a-website-with-sitesquatch
@@ -22,13 +23,24 @@ Along the way, folks suggested I turn the illustrations into a book, a daily cal
 
 I [published the book](/dad-jokes/). Let's build the website!
 
-I'm calling it *The Daily Groan*.
+I'm calling it *The Daily Groan*. We'll use [SiteSquatch](https://sitesquatch.dev/) (`ssqch` on the command line) to build the site and a little JavaScript to serve up a different joke every day without rebuilding a single page.
 
 Let's say we'd like folks to be able to browse all the jokes, share a link to a particular joke, save their favorites, and, of course, get a different joke every day. How would you go about building that website? What would you use for a database?
 
 Here's one more question. How often does the punchline to a dad joke change?
 
+**In this post**
+
+* [What's a static site generator, and why use one?](#what-is-a-static-site-generator)
+* [Why SiteSquatch?](#why-sitesquatch)
+* [Build The Daily Groan](#lets-build-the-daily-groan)
+* [Handle a spike in traffic with a CDN](#how-does-a-cdn-make-a-website-faster)
+* [Decide when you need a database](#when-would-i-use-a-database)
+* [Explore other sites you can build](#what-else-can-you-build-with-sitesquatch)
+
 ## What is a static site generator?
+
+A **static site generator** (SSG) is a tool that combines your content and templates to create HTML files ahead of time. When someone asks for a page, all the web server has to do is send them the file.
 
 Back in the late '90s, I built an intranet application for DuPont using classic ASP and SQL Server. Folks at different manufacturing sites could log in and update documents, training materials, and safety information for their employees. I didn't realize it at the time, but I'd built a content management system (CMS).
 
@@ -38,17 +50,15 @@ So, if you'd asked me how to build a dad joke website, there's a pretty good cha
 
 If you and I both ask for the same joke, we're going to get the same HTML. For that matter, I can tell you right now what the HTML for all 365 jokes will look like.
 
-So, why don't we go ahead and generate all those pages?
-
-That's what a **static site generator** (SSG) does. You give it your content and templates, run a command, and out pops a website! You can copy the resulting files to pretty much any web server. All it has to do when someone asks for a page is send them a file.
+So, why don't we go ahead and generate all those pages? We can run one command and copy the resulting files to pretty much any web server.
 
 "But, David, didn't you say you wanted a *different* joke every day?"
 
 Yep! And I'd like you to be able to pick your favorite jokes without having to call me so I can rebuild the website.
 
-## Static is the new dynamic
+## Can a static website be dynamic?
 
-In my talk, [JAMstack Web Apps at Ludicrous Speed](https://speakerdeck.com/reverentgeek/jamstack-web-apps-at-ludicrous-speed), I like to compare a static website to a native mobile app.
+Absolutely! In my talk, [JAMstack Web Apps at Ludicrous Speed](https://speakerdeck.com/reverentgeek/jamstack-web-apps-at-ludicrous-speed), I like to compare a static website to a native mobile app.
 
 Think about the weather app on your phone. Somebody built that app before you downloaded it. It came with most of what it needs to display a forecast. Now, did they know what the weather was going to be at your house next Tuesday when they built the app?
 
@@ -66,7 +76,17 @@ Today, when I push a change to the `main` branch of [my blog's GitHub repository
 
 Of course, there's a tradeoff. If I find a typo in this post (what are the odds?), I have to fix it, build the site again, and deploy it. In my case, once I push the fix to GitHub, the rest happens automatically.
 
-I recently wrote about [building my own static site generator](/what-i-learned-building-a-static-site-generator-in-rust/), [SiteSquatch](https://sitesquatch.dev/) (`ssqch` on the command line). It's what I use to build this site, and it's what we're going to use to build our dad joke website.
+## Why SiteSquatch?
+
+Well, for one thing, [I built it](/what-i-learned-building-a-static-site-generator-in-rust/). 😁 It's also what I use to build this blog.
+
+A while back, I wrote [a plugin for Eleventy](/edgejs-template-plugin-for-11ty/) so I could use Edge.js for my templates. With SiteSquatch, Edge.js is built in. I can write my blog posts in Markdown, put all my dad jokes in a JSON file, and use the same template language for both sites.
+
+With [pagination](https://sitesquatch.dev/docs/templates/), SiteSquatch can turn each item in that JSON file into a web page. How many templates do you suppose we'll need to build a home page and 365 individual joke pages?
+
+Two!
+
+You can [browse the SiteSquatch source on GitHub](https://github.com/reverentgeek/sitesquatch) or [dig into the documentation](https://sitesquatch.dev/docs/). Let's see how this works.
 
 ## Let's build The Daily Groan
 
@@ -158,7 +178,7 @@ npx ssqch serve --port 0
 
 The `--port 0` option lets SiteSquatch pick an available port. Open the URL it prints in your browser. You should see both questions. If you click on either one, you'll quickly discover we're missing something fairly important.
 
-## Step 4: Where's the punchline?
+## Step 4: Generate a page for every joke
 
 We could create a file for each joke. As someone who's drawn 365 of these things, I'd like to suggest an alternative.
 
@@ -358,7 +378,7 @@ Let's say you upload a picture of the snow in your backyard. Once we've processe
 
 Now, if 10,000 people want to see how much snow you got, how many more times do I need to query the database and build that gallery page?
 
-## Enter the CDN
+## How does a CDN make a website faster?
 
 I'd publish the gallery pages, images, CSS, and JavaScript to a **content delivery network** (CDN). A CDN has servers in lots of locations around the world. When you request a file, the CDN routes your request to a server close to you on the network. If it has a fresh copy, it can send it to you right away. Otherwise, it can fetch the file from another cache or the original server (the *origin*) and keep a copy for the next request.
 
@@ -376,7 +396,9 @@ Other files can stick around a lot longer. On this blog, I use SiteSquatch to pu
 
 ## When would I use a database?
 
-Remember that favorite you saved? It's in one browser on one device. If you clear your site data, it's gone. If you're happy with that arrangement, we're done!
+I'd reach for a database when I need to share data across devices or between people. Then I'd ask another question. Can folks wait until the next build to see the changes?
+
+I can wait that long to publish a new joke. I'd be a little annoyed if I had to wait until the next build to see my favorites. So far, `localStorage` has worked great for that, as long as I stick to one browser on one device.
 
 Now, let's say I'm at lunch with some friends. I pull out my phone to share all the great jokes I saved on my laptop. (This may explain why I don't get invited to lunch.)
 
@@ -401,8 +423,6 @@ The API could be a serverless function. That's where I'd check permissions and r
 
 What if we want folks to submit their own jokes? I'd save those in MongoDB, too. I could review the submissions, approve the ones that make me groan, and [query MongoDB](https://www.mongodb.com/docs/drivers/node/current/crud/query/retrieve/) for the approved jokes when I build the site. A little Node.js script could write the results to the very same `jokes.json` file we're using now. We wouldn't have to change either template!
 
-That's a handy distinction. I can wait until the next build to publish a new joke. I'd be a little annoyed if I had to wait until the next build to see my favorites.
-
 ## What else can you build with SiteSquatch?
 
 Let's say you're putting together a website for a conference. Replace `jokes.json` with `sessions.json`. Our home page becomes the schedule, and our joke template becomes the session details page.
@@ -423,7 +443,7 @@ Here are a few more examples of what you can build with SiteSquatch.
 
 And if you'd like to see an example of a static website that uses MongoDB, you're looking at one! [Ask my AI agent a question](/building-an-ai-agent-for-my-website/). A Netlify Function searches MongoDB Atlas for relevant content, and MongoDB keeps up with our conversation. Meanwhile, SiteSquatch hasn't had to rebuild a single page.
 
-## One more joke
+## Add another joke and rebuild your site
 
 If you've got a few minutes, try adding a joke to `jokes.json`. Give it a unique slug and rebuild the site. You should have one more HTML file and a new link on the home page, all without touching either template!
 
