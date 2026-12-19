@@ -10,3 +10,19 @@ permalink: '_redirects'
 /watch-me-draw-live-streaming/          /illustration-streaming/  301
 /samsara/                               /a-developers-guide-to-samsara-telematics/  301
 /bunny/                                 /hopcounter-retro-page-counter-with-bunny-edge-scripting/  301
+
+# The missing bookmark moved to the SiteSquatch blog. Old feed entries link to the video and images.
+/how-a-blog-can-pass-every-link-check-and-still-break-a-bookmark/  https://sitesquatch.dev/blog/how-a-blog-can-pass-every-link-check-and-still-break-a-bookmark/  301
+/how-a-blog-can-pass-every-link-check-and-still-break-a-bookmark/index.md  https://sitesquatch.dev/blog/how-a-blog-can-pass-every-link-check-and-still-break-a-bookmark/index.md  301
+/static/field-report-01.mp4  https://sitesquatch.dev/assets/blog/field-report-01.mp4  301
+/static/field-report-01.png  https://sitesquatch.dev/assets/blog/field-report-01.webp  301
+/img/NujLp_7oEn-300.png  https://sitesquatch.dev/assets/blog/the-missing-bookmark.png  301
+/img/NujLp_7oEn-600.png  https://sitesquatch.dev/assets/blog/the-missing-bookmark.png  301
+/img/NujLp_7oEn-900.png  https://sitesquatch.dev/assets/blog/the-missing-bookmark.png  301
+/img/NujLp_7oEn-1200.png  https://sitesquatch.dev/assets/blog/the-missing-bookmark.png  301
+/img/NujLp_7oEn-1500.png  https://sitesquatch.dev/assets/blog/the-missing-bookmark.png  301
+
+{{-- The last page had one post. The next new post brings the page back. --}}
+@if(collections.posts.length === 110)
+/11/  /10/  302
+@end
