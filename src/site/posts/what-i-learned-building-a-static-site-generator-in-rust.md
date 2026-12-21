@@ -134,7 +134,7 @@ I have to admit, I got a little obsessed with driving Claude as a product and pr
 
 ## Try SiteSquatch
 
-SiteSquatch needs [Node.js](https://nodejs.org) 22.18 or newer. To add it to a site:
+SiteSquatch needs [Node.js](https://nodejs.org) 24 or higher. To add it to a site:
 
 ```sh
 npm install --save-dev ssqch

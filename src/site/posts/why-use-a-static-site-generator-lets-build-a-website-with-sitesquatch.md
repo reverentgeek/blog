@@ -86,6 +86,8 @@ With [pagination](https://sitesquatch.dev/docs/templates/), SiteSquatch can turn
 
 Two!
 
+SiteSquatch can also compare two builds and show you which pages were added, changed, or removed. We'll try that at the end of this post.
+
 You can [browse the SiteSquatch source on GitHub](https://github.com/reverentgeek/sitesquatch) or [dig into the documentation](https://sitesquatch.dev/docs/). Let's see how this works.
 
 ## Let's build The Daily Groan
@@ -104,7 +106,7 @@ From a terminal, run the following commands to create a project and install Site
 mkdir dad-jokes
 cd dad-jokes
 npm init -y
-npm install --save-dev ssqch@0.22.0
+npm install --save-dev ssqch@0.23.1
 ```
 
 SiteSquatch has [starters for blogs and documentation sites](https://sitesquatch.dev/docs/field-guide/). Surprisingly, there's no starter for dad jokes. We'll build this one from scratch.
@@ -445,6 +447,60 @@ And if you'd like to see an example of a static website that uses MongoDB, you'r
 
 ## Add another joke and rebuild your site
 
-If you've got a few minutes, try adding a joke to `jokes.json`. Give it a unique slug and rebuild the site. You should have one more HTML file and a new link on the home page, all without touching either template!
+Let's add a joke and see exactly what changes. First, build the site into a folder named `before` so we have something to compare against.
 
-And if you've got a really good dad joke, please send it my way. I'd hate to run out of material before lunch.
+```sh
+npx ssqch build --output before
+```
+
+Don't worry, SiteSquatch won't try to build the `before` folder. It only reads `src`.
+
+Now add a joke to `src/_data/jokes.json`. Give it a unique slug. Add a comma after the last joke and paste this one after it.
+
+```json
+  {
+    "slug": "bicycle",
+    "question": "Why did the bicycle fall over?",
+    "answer": "It was two tired!"
+  }
+```
+
+Rebuild the site, and then ask SiteSquatch to compare the two builds.
+
+```sh
+npx ssqch build
+npx ssqch diff before dist
+```
+
+The full report is longer, so I trimmed it a bit (that's what the `...` lines are).
+
+```text
+...
+Added (1)
+  + /jokes/bicycle/
+
+Changed (1)
+  ~ /  (text and markup)
+      @ under "The Daily Groan"
+      + <li>
+      + <a href="/jokes/bicycle/">
+      + Why did the bicycle fall over?
+      + </a>
+      + <details hidden>
+      + <summary>
+      + <strong>
+      + Joke of the day
+      + </strong>
+      +  
+      ... 16 more changed lines (--lines 0 shows all)
+...
+Changes found: 2 pages (1 changed, 1 added, 0 removed); 2 pages and 0 other files are the same. The stump has moved.
+```
+
+There's our bicycle joke! One more HTML file and a new link on the home page, all without touching either template. (The home page also picks up the joke of the day markup and the **Favorite** button for the new joke, since they're in the loop.) The two pages you didn't touch are listed as the same.
+
+Changing a slug is a good way to see the other side. Everyone who saved or shared a link to that joke is counting on that URL! Build into `before` again, rename `cheese` to `nacho`, and build into an empty folder with `npx ssqch build --output after`. Then run `npx ssqch diff before after`. There's `/jokes/nacho/` under **Added**, and `/jokes/cheese/` under **Removed**.
+
+Why the empty folder? If you rebuild into `dist`, the old cheese page is still sitting there, so the diff won't show it as removed. The build warns you about it with a `Stale` line.
+
+When you're done, delete the `before` and `after` folders. And if you've got a really good dad joke, please send it my way. I'd hate to run out of material before lunch.
