@@ -43,7 +43,7 @@
 	"homepage": "https://github.com/reverentgeek/blog#readme",
 	"type": "module",
 	"dependencies": {
-		"@anthropic-ai/sdk": "^1.23.0",
+		"@anthropic-ai/sdk": "^1.24.0",
 		"@tailwindcss/postcss": "^4.3.5",
 		"esbuild": "^0.28.2",
 		"mongodb": "^7.10.1",
@@ -51,7 +51,7 @@
 		"postcss": "^8.5.35",
 		"postcss-cli": "^12.0.0",
 		"postcss-import": "^17.0.1",
-		"rimraf": "^6.1.5",
+		"rimraf": "^6.1.6",
 		"tailwindcss": "^4.3.5"
 	},
 	"devDependencies": {
