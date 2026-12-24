@@ -229,8 +229,8 @@ importers:
         specifier: ^10.17.0
         version: 10.17.0(jiti@2.7.0)
       eslint-config-reverentgeek:
-        specifier: ^7.2.8
-        version: 7.2.8(eslint@10.17.0(jiti@2.7.0))
+        specifier: ^7.2.9
+        version: 7.2.9(eslint@10.17.0(jiti@2.7.0))
       jimp:
         specifier: ^2.3.1
         version: 2.3.1
@@ -925,8 +925,8 @@ packages:
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
-  '@stylistic/eslint-plugin@6.1.0':
-    resolution: {integrity: sha512-U6X+5shXSFpniAR4Pi4O+ccDxscyky6obXKd+O5P8pGPkGwo4vTdsXynA0ldCi4lwpEPdDLtZbAsci+AnpMvXw==}
+  '@stylistic/eslint-plugin@6.1.1':
+    resolution: {integrity: sha512-PAMvigVKqKJyZs1swJiQzp4dQ9AmsUTdx79VnQ3MSymN6fuyVEeV1nCTy0pvCW5TZJ/5YZdmnrHxT5y/Wvba2A==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
     peerDependencies:
       eslint: ^9.0.0 || ^10.0.0
@@ -1288,8 +1288,8 @@ packages:
     peerDependencies:
       eslint: '>=6.0.0'
 
-  eslint-config-reverentgeek@7.2.8:
-    resolution: {integrity: sha512-zWl4Sfgvjr7gQ9QfHXrc0vBiYj5VI/fEhzBW1df1VXbIlpkmJakRhhmEEyu8wIQM3a3lCJBg7oMx8/mfWZ6BHA==}
+  eslint-config-reverentgeek@7.2.9:
+    resolution: {integrity: sha512-k+cDfRa8z8VA5EtRK71SJJG0X5yEPPwdkiC+R2FY3CpLnPgBKAXa4Mq3AZsclm9IGL1T/JgryZT+6ajSghVgzw==}
     engines: {node: '>=20.0.0'}
     peerDependencies:
       eslint: '>=10.0.0'
@@ -2983,9 +2983,8 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@stylistic/eslint-plugin@6.1.0(eslint@10.17.0(jiti@2.7.0))':
+  '@stylistic/eslint-plugin@6.1.1(eslint@10.17.0(jiti@2.7.0))':
     dependencies:
-      '@eslint-community/eslint-utils': 4.10.1(eslint@10.17.0(jiti@2.7.0))
       '@typescript-eslint/types': 8.77.0
       '@typescript-eslint/visitor-keys': 8.77.0
       espree: 11.2.0
@@ -3315,10 +3314,10 @@ snapshots:
       eslint: 10.17.0(jiti@2.7.0)
       semver: 7.8.6
 
-  eslint-config-reverentgeek@7.2.8(eslint@10.17.0(jiti@2.7.0)):
+  eslint-config-reverentgeek@7.2.9(eslint@10.17.0(jiti@2.7.0)):
     dependencies:
       '@eslint/js': 10.0.1(eslint@10.17.0(jiti@2.7.0))
-      '@stylistic/eslint-plugin': 6.1.0(eslint@10.17.0(jiti@2.7.0))
+      '@stylistic/eslint-plugin': 6.1.1(eslint@10.17.0(jiti@2.7.0))
       eslint: 10.17.0(jiti@2.7.0)
       eslint-plugin-n: 18.6.0(eslint@10.17.0(jiti@2.7.0))
       globals: 17.15.1
