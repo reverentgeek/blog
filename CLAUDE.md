@@ -38,6 +38,16 @@ All `<img>` tags in templates are automatically processed by the `ssqch/image` p
 
 For avatar galleries, put originals in `src/site/content/images/{folder}/orig`, then run `node src/utils/avatars.js list|convert|html [folder]` to generate derived images and markup.
 
+## UI Styles
+
+Reuse these before styling something new. They're in `src/assets/css/styles.css`, with the colors in `@theme`.
+
+- **Buttons:** `.cta-button` (filled) and `.cta-button-secondary` (outlined) for a page's main actions, `.button-small` and `.button-small-outline` for controls, `.callout-button` in a callout. For another color, set `--button` and `--button-hover`; don't build a button from utilities.
+- **Form fields:** `.field-label` on the label, `.field` on the `input`, `select` or `textarea`.
+- **Text colors:** `text-ink` for headings, `text-body` for text people read, `text-secondary` for captions, notes and intros, `text-quiet` for dates, counts and small labels, `text-action` for links. Don't use `text-gray-*` for text.
+- **Page titles:** `text-4xl font-bold`.
+- **Touch targets:** buttons, fields and menu links are at least 44px tall (`min-h-11`).
+
 ## Coding Style
 
 - Content filenames: lowercase kebab-case (`my-new-post.md`); gallery images use numbered prefixes (`001-example.jpg`)

@@ -11,6 +11,11 @@
   --color-action: #1d4ed8;
   --color-action-hover: #1e40af;
   --color-ink: #111827;
+  /* Gray text has three jobs. `body`: text people read. `secondary`: captions, notes and
+     intros beside it. `quiet`: dates, counts and small labels. Headings use `ink`. */
+  --color-body: var(--color-gray-800);
+  --color-secondary: var(--color-gray-600);
+  --color-quiet: var(--color-gray-500);
   --color-xtwitter: #111111;
   --color-facebook: #1877F2;
   --color-linkedin: #0077B5;
@@ -56,6 +61,9 @@ body {
    to (aria-current="true"), set by navCurrent() in filters.js. */
 .nav-link[aria-current] {
 	@apply border-white bg-white/25;
+}
+.mobile-nav-link {
+	@apply flex items-center min-h-11;
 }
 .mobile-nav-link[aria-current] {
 	@apply bg-white underline;
@@ -173,7 +181,7 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 		@apply outline-none;
 	}
 	.post-date {
-		@apply text-gray-500 uppercase text-sm;
+		@apply text-quiet uppercase text-sm;
 	}
 	.post-title {
 		@apply text-3xl font-medium;
@@ -203,11 +211,11 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 }
 
 .topic-chip {
-	@apply inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-gray-300 bg-gray-50 text-base text-gray-800 no-underline! transition-colors duration-200 hover:border-blue-400 hover:bg-blue-50 hover:text-action;
+	@apply inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-gray-300 bg-gray-50 text-base text-body no-underline! transition-colors duration-200 hover:border-blue-400 hover:bg-blue-50 hover:text-action;
 }
 
 .topic-chip-count {
-	@apply text-xs text-gray-500 tabular-nums;
+	@apply text-xs text-quiet tabular-nums;
 }
 
 .post-topics {
@@ -236,7 +244,7 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 }
 
 .archive-date {
-	@apply text-gray-500 uppercase text-xs whitespace-nowrap;
+	@apply text-quiet uppercase text-xs whitespace-nowrap;
 }
 
 /* Post footer navigation */
@@ -263,26 +271,28 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 	@apply my-8 pl-4 border-l-4 border-rgblue;
 }
 
+/* Form fields: a label, and the input, select or textarea under it. */
+.field-label {
+	@apply block font-semibold mb-1;
+}
+.field {
+	@apply w-full min-h-11 px-4 py-2 rounded-lg border-2 border-gray-300 bg-white text-base focus:border-action focus:outline-none;
+}
+
 /* Post search on /topics/ (index.js). */
 .post-search {
 	@apply mb-10;
 }
-.post-search-label {
-	@apply block font-semibold mb-1;
-}
-.post-search-input {
-	@apply w-full px-4 py-2 rounded-lg border-2 border-gray-300 bg-white text-base focus:border-action focus:outline-none;
-}
 .post-search-status {
-	@apply mt-2 mb-0 text-sm text-gray-600 min-h-5;
+	@apply mt-2 mb-0 text-sm text-secondary min-h-5;
 }
 .post-search-results {
 	@apply mt-4 space-y-5;
 	a { @apply font-semibold text-action underline; }
-	p { @apply mt-1 mb-0 text-gray-700 text-base; }
+	p { @apply mt-1 mb-0 text-body text-base; }
 }
 .post-search-date {
-	@apply block text-sm text-gray-500;
+	@apply block text-sm text-quiet;
 }
 
 /* "Related posts" at the end of a post, picked by shared topics (relatedPosts()). */
@@ -290,22 +300,22 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 	@apply mt-12 pt-6 border-t border-gray-200;
 }
 .post-related-heading {
-	@apply text-sm font-bold uppercase tracking-wider text-gray-500 mb-3;
+	@apply text-sm font-bold uppercase tracking-wider text-quiet mb-3;
 }
 .post-related-list {
 	@apply space-y-2;
 	a { @apply font-medium text-action underline; }
 }
 .post-related-date {
-	@apply block text-sm text-gray-500;
+	@apply block text-sm text-quiet;
 }
 
 .post-nav-link {
-	@apply block p-4 rounded-lg border border-gray-200 no-underline! text-gray-800 transition-all duration-200 hover:bg-gray-50 hover:shadow-md;
+	@apply block p-4 rounded-lg border border-gray-200 no-underline! text-body transition-all duration-200 hover:bg-gray-50 hover:shadow-md;
 }
 
 .post-nav-label {
-	@apply block text-xs font-bold uppercase tracking-wider text-gray-500 mb-1;
+	@apply block text-xs font-bold uppercase tracking-wider text-quiet mb-1;
 }
 
 .post-nav-title {
@@ -454,7 +464,7 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 		@apply bg-gray-200 p-1 text-sm;
 	}
 	blockquote {
-		@apply pl-4 border-l-4 border-gray-300 text-gray-600;
+		@apply pl-4 border-l-4 border-gray-300 text-secondary;
 	}
 }
 
@@ -525,7 +535,7 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 
 /* /portfolio/: "Jump to" links above the two sections. */
 .content-body > :is(.portfolio-jump, .speaking-years) {
-	@apply text-sm text-gray-600;
+	@apply text-sm text-secondary;
 }
 
 /* /portfolio/: the same card style as Selected work (.home-work-item): no border, the
@@ -536,7 +546,7 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 }
 
 .portfolio-grid .portfolio-item {
-	@apply flex flex-col no-underline! text-gray-800!;
+	@apply flex flex-col no-underline! text-body!;
 }
 
 /* Art fills the frame, like Selected work; the icon SVGs are fitted with padding instead. */
@@ -561,12 +571,53 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 	@apply underline text-action;
 }
 
-.cta-button {
-	@apply inline-block px-6 py-3 mr-3 mb-3 bg-action text-white! no-underline! font-semibold rounded-lg transition-all duration-200 hover:bg-action-hover hover:shadow-lg;
+/* Buttons. One look in two sizes, so every button on the site matches:
+     .cta-button, .cta-button-secondary    the main action on a page, filled and outlined
+     .button-small, .button-small-outline  controls, such as pagination
+     .callout-button, .kofi-button         the small size, inside a callout
+   They all have a border, so filled and outlined ones are the same height side by side.
+   A variant changes color with --button and --button-hover.
+   text and no-underline need `!` to beat the `.content-body a` rule above. */
+.cta-button,
+.cta-button-secondary,
+.button-small,
+.button-small-outline,
+.callout-button,
+.kofi-button {
+	--button: var(--color-action);
+	--button-hover: var(--color-action-hover);
+	border-color: var(--button);
+	@apply inline-flex items-center justify-center gap-2 min-h-11 px-3.5 py-1.5 border-2 rounded-lg font-semibold text-center no-underline! cursor-pointer transition-all duration-200;
 }
 
+.cta-button,
 .cta-button-secondary {
-	@apply inline-block px-6 py-3 mr-3 mb-3 border-2 border-action text-action! no-underline! font-semibold rounded-lg transition-all duration-200 hover:bg-blue-50 hover:shadow-md;
+	@apply px-5.5 py-2.5 mr-3 mb-3;
+}
+
+.cta-button,
+.button-small,
+.callout-button,
+.kofi-button {
+	background-color: var(--button);
+	@apply text-white!;
+	&:hover {
+		border-color: var(--button-hover);
+		background-color: var(--button-hover);
+		@apply shadow-lg;
+	}
+}
+
+.cta-button-secondary,
+.button-small-outline {
+	@apply text-action! hover:bg-blue-50 hover:shadow-md;
+}
+
+/* A control with nowhere to go, such as "Prev page" on page 1. */
+.button-small[aria-disabled="true"] {
+	--button: var(--color-gray-200);
+	--button-hover: var(--color-gray-200);
+	@apply text-secondary! shadow-none cursor-not-allowed;
 }
 
 /* Homepage collage (partials/header.edge). */
@@ -597,11 +648,11 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 }
 
 .home-intro-text {
-	@apply mb-1 text-base sm:text-lg text-gray-700 leading-snug sm:leading-normal;
+	@apply mb-1 text-base sm:text-lg text-body leading-snug sm:leading-normal;
 }
 
 .home-intro-caption {
-	@apply mb-0 text-sm text-gray-600;
+	@apply mb-0 text-sm text-secondary;
 	a { @apply text-action underline; }
 }
 
@@ -634,7 +685,7 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 }
 
 .home-section-links {
-	@apply mb-0 text-sm text-gray-600;
+	@apply mb-0 text-sm text-secondary;
 	a { @apply text-action underline; }
 }
 
@@ -651,7 +702,7 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
    No card border: the art sits in a soft frame and the title underlines on hover.
    `!` beats the `.content-body a` link styles when the cards are inside a page (/commissions/). */
 .home-work-item {
-	@apply grid grid-cols-[6rem_1fr] grid-rows-[auto_1fr] no-underline! text-gray-800! sm:flex sm:flex-col;
+	@apply grid grid-cols-[6rem_1fr] grid-rows-[auto_1fr] no-underline! text-body! sm:flex sm:flex-col;
 }
 .home-work-item:hover .home-work-title {
 	@apply underline text-action;
@@ -678,7 +729,7 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 }
 
 .home-work-text {
-	@apply pl-3 pt-1 text-sm text-gray-600 sm:pl-0;
+	@apply pl-3 pt-1 text-sm text-secondary sm:pl-0;
 }
 
 .commission-samples {
@@ -690,7 +741,7 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 	@apply flex flex-wrap items-baseline gap-x-4 gap-y-1 mb-8 py-3 border-y border-gray-200 text-sm;
 }
 .on-this-page-label {
-	@apply font-semibold text-gray-700;
+	@apply font-semibold text-body;
 }
 
 /* About page: the drawn and photographed portraits, the philosophy line, and
@@ -699,11 +750,11 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 	@apply flex gap-4 mb-6;
 	figure { @apply m-0 w-28 sm:w-36 text-center; }
 	img { @apply w-full aspect-square object-cover rounded-full border-2 border-rgblue; }
-	figcaption { @apply mt-1 text-xs text-gray-600; }
+	figcaption { @apply mt-1 text-xs text-secondary; }
 }
 
 .content-body > .about-philosophy {
-	@apply my-8 py-2 pl-5 border-l-4 border-rgblue text-2xl sm:text-3xl font-bold leading-snug text-gray-900;
+	@apply my-8 py-2 pl-5 border-l-4 border-rgblue text-2xl sm:text-3xl font-bold leading-snug text-ink;
 }
 
 .content-body > .about-links {
@@ -713,7 +764,7 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 .about-paths {
 	@apply grid gap-4 sm:grid-cols-2 mb-8;
 	.callout { @apply mb-0 flex flex-col; }
-	.callout-content { @apply flex flex-col flex-1 items-start; }
+	.callout-content { @apply flex flex-col flex-1 items-start gap-3; }
 	.callout-button { @apply mt-auto; }
 }
 
@@ -738,7 +789,7 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 }
 
 .content-body > .draw-more {
-	@apply text-center text-sm text-gray-600;
+	@apply text-center text-sm text-secondary;
 }
 
 /* Testimonial component: the client's illustration beside their words. */
@@ -760,27 +811,21 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 }
 
 /* /leave-a-review/: the Netlify form. */
-.review-label {
-	@apply block font-semibold mb-1;
-}
 .review-optional {
-	@apply font-normal text-gray-600;
-}
-.review-input {
-	@apply w-full px-4 py-2 rounded-lg border-2 border-gray-300 bg-white text-base focus:border-action focus:outline-none;
+	@apply font-normal text-secondary;
 }
 .review-note {
-	@apply text-sm text-gray-600;
+	@apply text-sm text-secondary;
 }
 
 /* Two classes so it beats the content area's own blockquote styles. */
 .testimonial .testimonial-quote {
 	@apply m-0 p-0 border-0 bg-transparent not-italic;
-	p { @apply m-0 text-lg leading-relaxed text-gray-800; }
+	p { @apply m-0 text-lg leading-relaxed text-body; }
 }
 
 .testimonial-name {
-	@apply mt-2 text-sm text-gray-600;
+	@apply mt-2 text-sm text-secondary;
 }
 
 /* /avatars/: the avatar sales page above the gallery. */
@@ -833,7 +878,7 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 
 .book-strip-item {
 	/* `!` beats the `.content-body a` link styles when the strip is inside a page. */
-	@apply flex flex-col no-underline! text-gray-800!;
+	@apply flex flex-col no-underline! text-body!;
 }
 .book-strip-item:hover .book-strip-title {
 	@apply underline text-action;
@@ -848,11 +893,11 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 }
 
 .book-strip-credit {
-	@apply pt-1 text-xs text-gray-600!;
+	@apply pt-1 text-xs text-secondary!;
 }
 
 .book-strip-more {
-	@apply mt-4 mb-0 text-sm text-gray-600;
+	@apply mt-4 mb-0 text-sm text-secondary;
 	a { @apply text-action underline; }
 }
 
@@ -877,7 +922,7 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
    The inner grid is capped at the same max-w-4xl as `main` so the columns line
    up with the article text above them. */
 .site-footer {
-	@apply mt-16 border-t-4 border-rgblue/60 bg-gray-50 text-gray-700;
+	@apply mt-16 border-t-4 border-rgblue/60 bg-gray-50 text-body;
 }
 
 /* Brand column gets the extra width: it holds the tagline, which needs a
@@ -891,7 +936,7 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 }
 
 .footer-brand-link {
-	@apply inline-flex items-center gap-3 text-lg font-bold text-gray-900 no-underline;
+	@apply inline-flex items-center gap-3 text-lg font-bold text-ink no-underline;
 }
 
 .footer-logo {
@@ -899,7 +944,7 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 }
 
 .footer-tagline {
-	@apply mt-3 mb-4 text-base text-gray-600;
+	@apply mt-3 mb-4 text-base text-secondary;
 }
 
 .footer-social {
@@ -907,7 +952,7 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 }
 
 .footer-heading {
-	@apply text-xs font-bold uppercase tracking-wider text-gray-500 mb-3;
+	@apply text-xs font-bold uppercase tracking-wider text-quiet mb-3;
 }
 
 .footer-list {
@@ -919,7 +964,7 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
    plus the colour shift. `inline-block` with vertical padding gives each row a
    tap target taller than the 18px text. */
 .footer-link {
-	@apply inline-block py-1 text-gray-700 no-underline transition-colors duration-200 hover:text-action hover:underline underline-offset-4;
+	@apply inline-block py-1 text-body no-underline transition-colors duration-200 hover:text-action hover:underline underline-offset-4;
 }
 
 .footer-bottom {
@@ -927,7 +972,7 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 }
 
 .footer-bottom-inner {
-	@apply max-w-4xl mx-auto px-5 sm:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-1 text-sm text-gray-500;
+	@apply max-w-4xl mx-auto px-5 sm:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-1 text-sm text-quiet;
 }
 
 /* Lightbox styles */
@@ -986,7 +1031,7 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 .gallery-caption {
 	@apply m-0;
 	figcaption {
-		@apply mt-3 text-sm leading-relaxed text-gray-700;
+		@apply mt-3 text-sm leading-relaxed text-body;
 		strong { @apply block text-base text-ink; }
 		/* Inline, not the block display gallery image links get. */
 		a { @apply inline text-action underline; }
@@ -1309,18 +1354,19 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 	@apply mb-0;
 }
 
-.callout-button {
-	/* text-white and no-underline need `!` to beat the `.content-body a` rule above. */
-	@apply inline-block mt-3 px-4 py-2 rounded-lg font-bold text-white! bg-action no-underline! transition-all duration-200 hover:bg-action-hover hover:shadow-lg;
+.callout-button,
+.kofi-button {
+	@apply mt-3;
 }
 
 .callout-devrel .callout-button {
-	@apply bg-violet-700 hover:bg-violet-800;
+	--button: var(--color-violet-700);
+	--button-hover: var(--color-violet-800);
 }
 
 .kofi-button {
-	/* text-white and no-underline need `!` to beat the `.content-body a` rule above. */
-	@apply inline-flex items-center gap-2 mt-3 px-4 py-2 rounded-lg font-bold text-white! bg-kofi-dark no-underline! transition-all duration-300 hover:scale-105 hover:shadow-lg;
+	--button: var(--color-kofi-dark);
+	--button-hover: var(--color-kofi-dark);
 }
 
 .kofi-button svg {
@@ -1330,10 +1376,10 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 
 /* /resume/: an online résumé that also prints cleanly to PDF. */
 .resume {
-	@apply max-w-3xl mx-auto my-8 text-base leading-relaxed text-gray-800;
+	@apply max-w-3xl mx-auto my-8 text-base leading-relaxed text-body;
 	a { @apply text-action underline decoration-blue-300 underline-offset-2 hover:decoration-action; }
 	h2 {
-		@apply text-sm font-bold uppercase tracking-widest text-gray-900 border-b-2 border-rgblue pb-1 mt-10 mb-4;
+		@apply text-sm font-bold uppercase tracking-widest text-ink border-b-2 border-rgblue pb-1 mt-10 mb-4;
 	}
 	p { @apply mb-3; }
 	ul:not(.resume-contact) {
@@ -1357,15 +1403,15 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
 }
 
 .resume-name {
-	@apply text-4xl sm:text-5xl font-bold text-gray-900 leading-tight;
+	@apply text-4xl sm:text-5xl font-bold text-ink leading-tight;
 }
 
 .resume-tagline {
-	@apply text-lg font-semibold text-gray-700 mb-3!;
+	@apply text-lg font-semibold text-body mb-3!;
 }
 
 .resume-contact {
-	@apply flex flex-wrap gap-x-4 gap-y-1 text-sm text-gray-600;
+	@apply flex flex-wrap gap-x-4 gap-y-1 text-sm text-secondary;
 }
 
 .resume-print-action {
@@ -1384,24 +1430,24 @@ pre.highlight .line.highlighted { background: var(--hl-line-bg); }
    share one row (see the print styles). */
 .resume-job-heading {
 	@apply grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 items-baseline;
-	h3 { @apply text-lg font-bold text-gray-900 col-start-1 row-start-1; }
-	h3 a { @apply text-gray-900 no-underline hover:underline; }
+	h3 { @apply text-lg font-bold text-ink col-start-1 row-start-1; }
+	h3 a { @apply text-ink no-underline hover:underline; }
 }
 
 .resume .resume-job-dates {
-	@apply text-sm text-gray-500 mb-0 tabular-nums col-start-2 row-start-1;
+	@apply text-sm text-quiet mb-0 tabular-nums col-start-2 row-start-1;
 }
 
 .resume-job-note {
-	@apply text-sm font-normal text-gray-500;
+	@apply text-sm font-normal text-quiet;
 }
 
 .resume .resume-job-role {
-	@apply italic font-semibold text-gray-700 mb-2 col-span-2 row-start-2;
+	@apply italic font-semibold text-body mb-2 col-span-2 row-start-2;
 }
 
 .resume-job-location {
-	@apply not-italic font-normal text-sm text-gray-500 before:content-['·'] before:mx-2;
+	@apply not-italic font-normal text-sm text-quiet before:content-['·'] before:mx-2;
 }
 
 @media print {

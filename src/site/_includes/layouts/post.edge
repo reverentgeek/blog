@@ -4,7 +4,7 @@ layout: layouts/default.edge
   @let(postTopics = topicsOnly(tags))
   <article class="content page-{{ slug }}">
     <h1 class="text-4xl font-bold mt-4">{{ title }}</h1>
-    <div class="post-meta text-gray-500 uppercase text-sm mb-4">
+    <div class="post-meta text-quiet uppercase text-sm mb-4">
       <span class="post-byline">By {{ site.author.name }} · {{ postDate(date) }}</span>
       &middot;
       {{ readingTime(content) }} min read
@@ -27,7 +27,7 @@ layout: layouts/default.edge
 
     @if(postTopics.length)
       <nav class="post-topics" aria-label="Topics">
-        <span class="text-gray-500 uppercase text-sm">Topics</span>
+        <span class="text-quiet uppercase text-sm">Topics</span>
         @each(topic in postTopics)
           @!component('components/topic-chip', { slug: topic })
         @end

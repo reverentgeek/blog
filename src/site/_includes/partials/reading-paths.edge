@@ -1,6 +1,6 @@
 <section id="reading-paths" aria-labelledby="paths-title" class="mb-10 scroll-mt-6">
   <h2 id="paths-title" class="home-section-heading has-marker"><span class="ink ink-road-fork" aria-hidden="true"></span>Reading paths</h2>
-  <p class="text-gray-700 mb-5">Pick a goal and I’ll walk you through the posts in the order I’d read them.</p>
+  <p class="text-body mb-5">Pick a goal and I’ll walk you through the posts in the order I’d read them.</p>
   <nav class="flex flex-wrap gap-x-5 gap-y-2 mb-6 text-base" aria-label="Jump to a reading path">
     @each(path in readingPaths)
       <a href="#{{ path.slug }}" class="text-action underline">{{ path.title }}</a>
@@ -13,7 +13,7 @@
         @each(step in path.steps)
           <li>
             <a href="{{ step.url }}" class="font-semibold text-action underline">{{ pathPostTitle(collections.posts, step.url) }}</a>
-            <p class="text-gray-700 text-base mb-0">{{ step.note }}</p>
+            <p class="text-body text-base mb-0">{{ step.note }}</p>
           </li>
         @end
       </ol>
