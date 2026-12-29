@@ -43,7 +43,7 @@
 	"homepage": "https://github.com/reverentgeek/blog#readme",
 	"type": "module",
 	"dependencies": {
-		"@anthropic-ai/sdk": "^1.24.0",
+		"@anthropic-ai/sdk": "^1.25.0",
 		"@tailwindcss/postcss": "^4.3.5",
 		"esbuild": "^0.28.2",
 		"mongodb": "^7.10.1",
@@ -58,8 +58,8 @@
 		"axe-core": "4.14.1",
 		"commander": "^15.1.0",
 		"eslint": "^10.17.0",
-		"eslint-config-reverentgeek": "^7.2.9",
-		"jimp": "^2.3.1",
+		"eslint-config-reverentgeek": "^7.2.10",
+		"jimp": "^2.4.0",
 		"lighthouse": "^13.9.1",
 		"markdownlint-cli": "~0.50.1",
 		"netlify-plugin-cache": "^1.0.3",
@@ -67,7 +67,7 @@
 		"puppeteer-core": "^26.3.0",
 		"reverentgeek": "3.2.6",
 		"sharp": "^0.35.6",
-		"slug": "^12.0.1",
+		"slug": "^12.0.2",
 		"ssqch": "0.23.2",
 		"uuid": "^14.0.3"
 	},

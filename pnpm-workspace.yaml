@@ -4,7 +4,7 @@ allowBuilds:
 minimumReleaseAgeExclude:
   - eslint-config-reverentgeek
   - ssqch
-  - globals@17.15.0
+  - '@stylistic/eslint-plugin@6.1.2'
 overrides:
   # GHSA-238p-pmpm-9mq7 (markdownlint's math extension still asks for katex 0.16)
   'katex@>=0.11.0 <0.18.2': '^0.18.2'
