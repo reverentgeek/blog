@@ -51,7 +51,7 @@
 		"postcss": "^8.5.35",
 		"postcss-cli": "^12.0.0",
 		"postcss-import": "^17.0.1",
-		"rimraf": "^6.1.6",
+		"rimraf": "^6.1.7",
 		"tailwindcss": "^4.3.5"
 	},
 	"devDependencies": {
@@ -63,7 +63,7 @@
 		"lighthouse": "^13.9.1",
 		"markdownlint-cli": "~0.50.1",
 		"netlify-plugin-cache": "^1.0.3",
-		"probe-image-size": "^7.5.0",
+		"probe-image-size": "^7.6.0",
 		"puppeteer-core": "^26.3.0",
 		"reverentgeek": "3.2.6",
 		"sharp": "^0.35.6",
