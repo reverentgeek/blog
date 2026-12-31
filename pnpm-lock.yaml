@@ -259,8 +259,8 @@ importers:
         specifier: ^12.0.2
         version: 12.0.2
       ssqch:
-        specifier: 0.24.0
-        version: 0.24.0(@types/node@26.6.12)
+        specifier: 0.24.2
+        version: 0.24.2(@types/node@26.6.12)
       uuid:
         specifier: ^14.0.3
         version: 14.0.3
@@ -2136,8 +2136,8 @@ packages:
     resolution: {integrity: sha512-9aFKBzcyKkQ5eedwGMrTWCyrTzceSK9S42MwmJzZmupJVz5IuKyQEaoZ8mciRU93klKIlsjdVXSEJtEYcNpk7A==}
     engines: {node: '>=22'}
 
-  ssqch@0.24.0:
-    resolution: {integrity: sha512-DAj9amhIrF5d1MzXy2XOt2McRROuTymM/FfguJlZDUNpSQ0EYZ9+cP+yhPRv52j9MjvDFK2B7t5bCa6gBGKfig==}
+  ssqch@0.24.2:
+    resolution: {integrity: sha512-3LOTG/g3swiAZEG0r5n25NzwUIVn0LB2fIyHaAz+bTN8N3PL/mcx14HlV0WdqR3tEq5i8MdzuhCmmCV8IFAZnQ==}
     engines: {node: '>=24'}
     hasBin: true
 
@@ -4293,7 +4293,7 @@ snapshots:
       image-ssim: 0.2.0
       jpeg-js: 0.4.4
 
-  ssqch@0.24.0(@types/node@26.6.12):
+  ssqch@0.24.2(@types/node@26.6.12):
     dependencies:
       sharp: 0.35.6(@types/node@26.6.12)
     transitivePeerDependencies:
